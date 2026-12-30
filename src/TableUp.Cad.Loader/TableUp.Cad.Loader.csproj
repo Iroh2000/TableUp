@@ -23,6 +23,8 @@
        ani ClosedXML, więc bez ALC (ładowany od razu z TableUp.Cad.Loader.dll, nie z TableUp.Cad.dll) -->
   <ItemGroup>
     <Compile Include="..\TableUp\Diagnostics.cs" Link="Shared\Diagnostics.cs" />
+    <!-- teksty wstążki i komunikatów: ładowacz ma własną kopię słowników (nie sięga do TableUp.Cad.dll) -->
+    <Compile Include="..\TableUp\Lang.cs" Link="Shared\Lang.cs" />
   </ItemGroup>
 
   <ItemGroup Condition="'$(TargetFramework)' != 'net48'">
@@ -34,5 +36,8 @@
     <PackageReference Include="AutoCAD.NET" Version="24.0.0" ExcludeAssets="runtime" PrivateAssets="all" />
     <PackageReference Include="PolySharp" Version="1.14.1" PrivateAssets="all" />
   </ItemGroup>
+
+  <!-- słowniki interfejsu pl / en (Lang.cs) -->
+  <Import Project="..\TableUp\lang\Lang.props" />
 
 </Project>

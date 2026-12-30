@@ -145,6 +145,26 @@ Shift("jest tylko podobna tabela (inny pręt)", "brak", p10, Sheet((p11, 50, 5))
 Shift("dwie kopie: bliższa", "52,5", p10, Sheet((p10, 52, 5), (p10, 90, 5)), 49, 5);
 Shift("prawie pusta tabela", "brak", new[] { new[] { "x", "1" }, new[] { "", "" } }, Sheet((new[] { new[] { "x", "1" } }, 5, 5)), 4, 5);
 
+// --- Localize: znak dziesiętny i tysiące; wzór = teksty z DATALINK (AutoCAD 2021, Windows ru-RU, 2026-12-30) ---
+void Loc(string name, string expected, string s, double v, string dec = ",", string grp = " ") =>
+    Check("Localize: " + name, expected, ExcelNumber.Localize(s, v, dec, grp));
+Loc("tysiące", "12 345,6", "12 345.6", 12345.6);
+Loc("procent", "12,5%", "12.5%", 0.125);
+Loc("zwykła", "3,75", "3.75", 3.75);
+Loc("dwa miejsca", "1234,50", "1234.50", 1234.5);
+Loc("naukowa", "1,50E+04", "1.50E+04", 15000);
+Loc("jednostka", "12,5 m", "12.5 m", 12.5);
+Loc("ujemna", "-1 234,5", "-1 234.5", -1234.5);
+Loc("ułamek", " 1/2", " 1/2", 0.5);
+Loc("dopisek z kropką zostaje", "12,5 v1.2", "12.5 v1.2", 12.5);
+Loc("dopisek przed liczbą", "B500.1 12,5", "B500.1 12.5", 12.5);
+Loc("całkowita", "1000", "1000", 1000);
+Loc("USA", "12,345.6", "12 345.6", 12345.6, ".", ",");
+Loc("Niemcy", "1.234.567,89", "1 234 567.89", 1234567.891, ",", ".");
+Loc("kropka bez zmian", "12 345.6", "12 345.6", 12345.6, ".", " ");
+Check("Group: twarda spacja", " ", ExcelNumber.Group("\u00A0"));
+Check("Group: przecinek", ",", ExcelNumber.Group(","));
+
 // --- Migration: przejście z UPDTABLE na TableUp ---
 const string OB = ";; >>> UPDTABLE", OE = ";; <<< UPDTABLE";
 string oldBlock = ";; >>> UPDTABLE (dopisane przez instalator UPDTABLE — nie zmieniać)\r\n(if (findfile \"x\") (load \"x\"))\r\n;; <<< UPDTABLE\r\n";
@@ -159,6 +179,9 @@ Check("Migration: obraz spoza folderu", @"headerimage=D:\UPDTABLE\most.jpg", Set
 Check("Migration: obraz wbudowany", "headerimage=wbudowany:1915", Set("headerimage=wbudowany:1915"));
 Check("Migration: zaufane foldery", @"P1|C:\sup;P2|C:\sup", string.Join(";", TableUp.Migration.Trusted(
     new[] { @"P1|C:\sup", @"P2|C:\sup", @"P1|C:\L\UPDTABLE", @"P1|C:\A\UPDTABLE.bundle\Contents" }, new[] { @"P1|C:\sup" }, @"C:\L\UPDTABLE", @"C:\A\UPDTABLE.bundle")));
+
+// --- słowniki interfejsu (Lang.cs, lang\pl, lang\en) ---
+LangTests.Run(Check);
 
 Console.WriteLine();
 Console.WriteLine(failures == 0 ? "Wszystkie testy OK." : $"BŁĘDY: {failures}");

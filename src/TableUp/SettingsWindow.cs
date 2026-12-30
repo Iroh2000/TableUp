@@ -41,6 +41,10 @@ public sealed class SettingsWindow : Window
 
     static string Key(ComboBox cb) => (cb.SelectedItem as ComboBoxItem)?.Tag as string ?? "";
     readonly ComboBox _scale = new() { Width = 110, HorizontalAlignment = HorizontalAlignment.Left };
+    readonly ComboBox _decimal = Combo(("dot", "kropka: 1 234.5"), ("comma", "przecinek: 1 234,5"), ("windows", WindowsNumber()));
+
+    /// <summary>"jak w Windows: 1 234,5" — z przykładem z tego komputera.</summary>
+    static string WindowsNumber() { var (dec, grp) = Settings.SeparatorsFor("windows"); return $"jak w Windows: 1{grp}234{dec}5"; }
     readonly CheckBox _changes = new() { Content = "podświetlaj komórki zmienione w Excelu (żółte)" };
     readonly CheckBox _notify = new() { Content = "po otwarciu rysunku powiadamiaj o zmianach w Excelu i brakujących plikach" };
     readonly CheckBox _update = new() { Content = "sprawdzaj, czy na serwerze jest nowsza wersja" };
@@ -99,6 +103,13 @@ public sealed class SettingsWindow : Window
         root.Children.Add(_scale);
         root.Children.Add(Hint("Większe napisy i przyciski (jak powiększenie w przeglądarce), np. na dużym monitorze. To okno zmienia się od razu " +
                                "i samo rośnie / maleje w tej samej proporcji; panel — od następnego otwarcia."));
+
+        root.Children.Add(Section("LICZBY W TABELACH"));
+        var decRow = new WrapPanel();
+        decRow.Children.Add(Lbl("Znak dziesiętny:")); decRow.Children.Add(_decimal);
+        root.Children.Add(decRow);
+        root.Children.Add(Hint("Tak liczby są zapisywane w rysunku. „Jak w Windows” pisze tak samo jak zwykły DATALINK. " +
+                               "Po zmianie tabele z ułamkami pokażą się jako zmienione — „Aktualizuj wszystko” zapisze je na nowo. W zespole ustawcie tak samo."));
 
         root.Children.Add(Section("PRACA"));
         foreach (var cb in new[] { _changes, _notify, _update }) { cb.Foreground = Fg; cb.Margin = new Thickness(0, 3, 0, 3); root.Children.Add(cb); }
@@ -177,6 +188,7 @@ public sealed class SettingsWindow : Window
         Pick(_imgFog, fog <= 75 ? "70" : fog <= 88 ? "85" : "93");
         int i = Array.IndexOf(Scales, Settings.Scale);
         _scale.SelectedIndex = i >= 0 ? i : 1;
+        Pick(_decimal, Settings.Decimal);
         _changes.IsChecked = Settings.ShowChanges;
         _notify.IsChecked = Settings.Notify;
         _update.IsChecked = Settings.UpdateCheck;
@@ -192,6 +204,7 @@ public sealed class SettingsWindow : Window
         Settings.SetCrop("header", _cropHeader); Settings.SetCrop("window", _cropWindow);
         if (int.TryParse(Key(_imgFog), out int fogv)) Settings.ImageFog = fogv;
         Settings.Scale = Scales[Math.Max(0, _scale.SelectedIndex)];
+        Settings.Decimal = Key(_decimal);
         Settings.ShowChanges = _changes.IsChecked == true;
         Settings.Notify = _notify.IsChecked == true;
         Settings.UpdateCheck = _update.IsChecked == true;

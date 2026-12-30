@@ -239,7 +239,9 @@ public sealed class Books : IDisposable
     {
         lock (_lock)
         {
-            var key = path + "|" + sheet;
+            // separatory w kluczu: po zmianie w ustawieniach (także z innego procesu) arkusz przelicza się od nowa
+            var sep = Settings.Separators();
+            var key = path + "|" + sheet + "|" + sep.dec + sep.grp;
             if (!_models.TryGetValue(key, out var m))
                 _models[key] = m = SheetModel.Load(GetCore(path).Worksheet(sheet));
             return m;

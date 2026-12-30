@@ -22,6 +22,8 @@
   <ItemGroup>
     <Compile Include="..\TableUp\Args.cs" Link="Shared\Args.cs" />
     <Compile Include="..\TableUp\Hex.cs" Link="Shared\Hex.cs" />
+    <Compile Include="..\TableUp\Lang.cs" Link="Shared\Lang.cs" />
+    <Compile Include="..\TableUp\Tr.cs" Link="Shared\Tr.cs" />
     <Compile Include="..\TableUp\ExcelOpen.cs" Link="Shared\ExcelOpen.cs" />
     <Compile Include="..\TableUp\Glyphs.cs" Link="Shared\Glyphs.cs" />
     <Compile Include="..\TableUp\Exporter.cs" Link="Shared\Exporter.cs" />
@@ -77,5 +79,8 @@
     <!-- atrybuty i typy języka (init, zakresy, nullable), których nie ma w .NET Framework -->
     <PackageReference Include="PolySharp" Version="1.14.1" PrivateAssets="all" />
   </ItemGroup>
+
+  <!-- słowniki interfejsu pl / en (Lang.cs) -->
+  <Import Project="..\TableUp\lang\Lang.props" />
 
 </Project>

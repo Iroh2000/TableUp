@@ -1,0 +1,73 @@
+TableUp: what's new
+(after an update, the “What's new” window shows the sections newer than the version you had before)
+
+== 1.5.9 ==
+- The TableUp toolbar has new icons that match the ribbon. The order of the buttons is the same.
+- Full AutoCAD 2021 and newer: the toolbar is hidden after the first installation, because the same buttons are on the ribbon.
+  If you already use it, it stays.
+
+== 1.5.8 ==
+- New TableUp ribbon tab (full AutoCAD 2021 and newer): four groups with one large button in each, and new icons.
+  The first small button shows the state of the tables, for example “Changed in Excel: 3”. Click it to open the tables that need attention.
+- Settings: “no image” is now remembered (the default image used to come back).
+
+== 1.5.7 ==
+- The TableUp installer replaces the older program UPDTABLE: it moves the settings and removes the old program,
+  so that the two do not run in AutoCAD together. Type TU instead of UT.
+
+== 1.5.6 ==
+- “Update all” no longer shows “updated · 1” for tables in which nothing changed.
+
+== 1.5.5 ==
+- The panel and the message shown after opening a drawing no longer say “Changed in Excel”
+  when the table has the same data as Excel. They now agree with the main window.
+
+== 1.5.4 ==
+- Main window: “Changed in Excel” appears only when cells really differ.
+  You can see how many, and the changed cells are highlighted.
+
+== 1.5.3 ==
+- AutoCAD 2015–2020: updating no longer turns “ø” (or characters such as “²”) into another letter (“ø12” → “ř12”),
+  and such tables are no longer wrongly marked “Changed in Excel”.
+  If “ř” has appeared in a table, update it once (“Update all”).
+
+== 1.5.2 ==
+- The window detects that a table has moved in Excel (for example, a row was inserted above it). Instead of
+  “almost all cells changed” it shows “moved” and a “Fix range” button.
+  Such a table has no ⟳ button, and “Update all” warns you first.
+
+== 1.5.1 ==
+- Rounding fix: numbers exactly halfway (for example 32.25 with one decimal place)
+  were shown as 32.2 instead of 32.3 as in Excel. The table was wrongly marked
+  “Changed in Excel”, and saving put the wrong number in the drawing.
+  The preview and the saved values are now rounded exactly as in Excel.
+  If a drawing already has a wrong number, click “Update” once.
+
+== 1.5.0 ==
+- Settings (⚙ at the top of the window): light / dark / same as AutoCAD theme, interface size,
+  highlighting of changed cells, messages, checking for updates, extra folders
+  to search for Excel files that have been moved.
+- “Same as AutoCAD” theme: the window follows the light or dark AutoCAD theme.
+- Window color themes (Graphite, Midnight blue, Forest, Teal, Sand, Raspberry) in the settings.
+- Background image: your own .png / .jpg file, chosen in the settings.
+  You can set where it appears (header / window background / both), how faded it is, and crop it with a frame.
+- Keyboard shortcuts: Ctrl+S: save, Ctrl+F: search, F5: read the Excel file again,
+  Ctrl+Z: undo unsaved changes to the current table, Esc: close.
+- You can drag an Excel file into the window (to change the file or create a new link).
+- ▾ arrow next to “Browse”: recently used Excel files.
+- After saving, a short message in the window says how many tables and cells were saved.
+- A message after opening a drawing if tables have changed in Excel or a file is missing, even when the panel is closed.
+- Notice of a new version on the server: when the window opens (green bar) and once a day when you open a drawing (“Update…” message).
+- You can change the command (for example TU) in the settings. It takes effect after you restart AutoCAD.
+- You can drag the message window. The next one appears in the same place.
+- The window remembers its size and position, even after you restart the computer.
+- Search in the panel also looks at Excel file and sheet names.
+
+== 1.4.15 ==
+- AutoCAD 2015–2020: the diameter sign “∅” no longer disappears from tables; Polish letters are correct in command line messages.
+
+== 1.4.14 ==
+- Clear messages when an Excel file cannot be read (password, old .xls, damaged file, network drive not available…).
+
+== 1.4.13 ==
+- The main window shows which cells have changed in Excel (yellow highlighting, ‹ › to move between changes).

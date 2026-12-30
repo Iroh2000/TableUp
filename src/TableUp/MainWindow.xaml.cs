@@ -362,6 +362,7 @@ public partial class MainWindow : Window
         double wa = RootCard.ActualHeight > 0 ? RootCard.ActualWidth / RootCard.ActualHeight : 1.4;
         var w = new SettingsWindow(_dark, ha, wa) { Owner = this };
         int oldScale = Settings.Scale;
+        var oldSep = Settings.Separators();
         if (w.ShowDialog() != true) return;
         Settings.Reload();
         _skin = Skins.Current(_args.CadTheme);
@@ -370,6 +371,7 @@ public partial class MainWindow : Window
         ApplyScale();
         if (Settings.Scale != oldScale) ResizeForScale(Settings.Scale / (double)oldScale);
         ChangeShowBox.IsChecked = Settings.ShowChanges;
+        if (Settings.Separators() != oldSep) ReloadExcel(force: true);   // inne liczby w podglądzie i w porównaniu z rysunkiem
         RebuildList();
         UpdateChanges(View.Selection);
         ShowToast(w.CommandChanged ? $"Zapisano ustawienia · komenda {CommandName.Current} — po ponownym uruchomieniu AutoCAD" : "Zapisano ustawienia", Toast.Kind.Ok);

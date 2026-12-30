@@ -1,0 +1,53 @@
+# Karta TableUp na wstążce pełnego AutoCAD (TableUp.Cad.Loader\Ribbon.cs, RibbonText)
+# Duże przyciski: napis w dwóch wierszach (\n)
+
+ribbon.group.update = Update
+ribbon.group.tables = Tables
+ribbon.group.help = Help
+
+# --- Aktualizacja ---
+ribbon.updateAll = Update\nall
+ribbon.updateAll.title = Update all
+ribbon.updateAll.help = All tables in the drawing get their data from Excel. Table formatting is kept.
+ribbon.updateSelected = Update selected
+ribbon.updateSelected.help = Only the tables you pick (select them before clicking, or pick them afterwards).
+
+# --- wskaźnik stanu (napis zmienia się w trakcie pracy) ---
+ribbon.status.title = Table status
+ribbon.status.help = Result of comparing the tables in the drawing with their Excel files:\n• green — all tables are up to date,\n• pink row — the data of some tables has changed in Excel,\n• red — an Excel file or sheet was not found,\n• gray — checking, no tables, or status unknown.\nClick to open the tables that need attention.
+ribbon.status.unknown = Status unknown
+ribbon.status.checking = Checking Excel…
+ribbon.status.noTables = No Excel tables
+ribbon.status.ok = All up to date
+ribbon.status.changed = Changed in Excel: {0}
+ribbon.status.problems = File problems: {0}
+ribbon.status.problemsChanged = Problems: {0}, changed: {1}
+
+# --- Tabele ---
+ribbon.manager = Table\nmanager
+ribbon.manager.title = Excel table manager
+ribbon.manager.help = List of the tables in the drawing linked to Excel: see what changed in Excel, update one or all, show a table in the drawing.
+ribbon.new = New table
+ribbon.new.title = New table from Excel
+ribbon.new.help = Choose an Excel file, sheet and range — a data link (DATALINK) and a table are created in the drawing.
+ribbon.edit = Edit selected
+ribbon.edit.help = Large window opened on the selected table: sheet preview, change of file, sheet and range. With nothing selected — a list of all tables.
+ribbon.editor = Table editor
+ribbon.editor.help = Large window with a list of all tables in the drawing: Excel sheet preview, change of file, sheet and range, new links.
+
+# --- Excel ---
+ribbon.openExcel = Open\nin Excel
+ribbon.openExcel.title = Open in Excel
+ribbon.openExcel.help = Opens the Excel file of the table you pick — on its sheet, with the range selected. Save the file after editing (Ctrl+S).
+ribbon.relink = Change file location…
+ribbon.relink.title = Change file location
+ribbon.relink.help = The Excel file was moved or renamed: point to its new location — for all tables from that file at once.
+
+# --- Pomoc ---
+ribbon.manual = Manual
+ribbon.manual.help = Short TableUp manual.
+ribbon.about = About
+ribbon.about.help = Program version and folder.
+ribbon.log = Save report
+ribbon.log.title = Save diagnostic report
+ribbon.log.help = If something does not work: one file with the program logs (%TEMP%) to send to the person helping you.

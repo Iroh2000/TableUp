@@ -10,7 +10,7 @@ namespace TableUp.Loader;
 /// Wstążka może jeszcze nie istnieć przy wczytaniu wtyczki (albo być zamknięta w widoku klasycznym) i jest tworzona
 /// od nowa przy zmianie obszaru roboczego / CUILOAD — wtedy dodajemy kartę jeszcze raz (zawsze bez duplikatów).
 /// Przyciski wysyłają komendy (jak makra CUI), nie wołają kodu bezpośrednio.
-/// Teksty — w klasie RibbonText na końcu pliku, ikony — RibbonIcons.cs.
+/// Teksty — słowniki lang\pl\ribbon.txt i lang\en\ribbon.txt (klasa RibbonText na końcu pliku), ikony — RibbonIcons.cs.
 /// </summary>
 static class Ribbon
 {
@@ -218,53 +218,42 @@ static class Ribbon
 /// <summary>Teksty jednego przycisku: napis, tytuł i treść podpowiedzi.</summary>
 sealed record ButtonText(string Label, string Title, string Help);
 
-/// <summary>Wszystkie teksty karty — jedno miejsce do tłumaczenia.</summary>
+/// <summary>Wszystkie teksty karty; treść w słownikach lang\pl\ribbon.txt i lang\en\ribbon.txt.
+/// Właściwości, nie pola: tekst brany przy budowaniu karty, nie raz przy wczytaniu klasy.</summary>
 static class RibbonText
 {
-    public const string Tab = "TableUp";
-    public const string GroupUpdate = "Aktualizacja", GroupTables = "Tabele", GroupExcel = "Excel", GroupHelp = "Pomoc";
+    // nazwy własne — bez tłumaczenia
+    public const string Tab = "TableUp", GroupExcel = "Excel";
+    public static string GroupUpdate => Lang.S("ribbon.group.update");
+    public static string GroupTables => Lang.S("ribbon.group.tables");
+    public static string GroupHelp => Lang.S("ribbon.group.help");
 
     // --- Aktualizacja ---
-    public static readonly ButtonText UpdateAll = new("Aktualizuj\nwszystko", "Aktualizuj wszystko",
-        "Wszystkie tabele rysunku dostają dane z Excela. Format tabel zostaje.");
-    public static readonly ButtonText UpdateSelected = new("Aktualizuj zaznaczone", "Aktualizuj zaznaczone",
-        "Tylko wskazane tabele (zaznacz przed kliknięciem albo wskaż potem).");
+    public static ButtonText UpdateAll => new(Lang.S("ribbon.updateAll"), Lang.S("ribbon.updateAll.title"), Lang.S("ribbon.updateAll.help"));
+    public static ButtonText UpdateSelected => new(Lang.S("ribbon.updateSelected"), Lang.S("ribbon.updateSelected"), Lang.S("ribbon.updateSelected.help"));
 
     // --- wskaźnik stanu (napis zmienia się w trakcie pracy) ---
-    public static readonly ButtonText Status = new(StatusUnknown, "Stan tabel",
-        "Wynik porównania tabel w rysunku z plikami Excel:\n" +
-        "• zielony — wszystkie tabele mają aktualne dane,\n" +
-        "• różowy wiersz — w Excelu zmieniły się dane części tabel,\n" +
-        "• czerwony — nie znaleziono pliku albo arkusza Excel,\n" +
-        "• szary — trwa sprawdzanie, brak tabel albo stan nieznany.\n" +
-        "Kliknij, aby otworzyć tabele, które wymagają uwagi.");
-    public const string StatusUnknown = "Stan nieznany";
-    public const string StatusChecking = "Sprawdzanie Excela…";
-    public const string StatusNoTables = "Brak tabel z Excelem";
-    public const string StatusOk = "Wszystko aktualne";
-    public static string StatusChanged(int changed) => $"Zmienione w Excelu: {changed}";
+    public static ButtonText Status => new(StatusUnknown, Lang.S("ribbon.status.title"), Lang.S("ribbon.status.help"));
+    public static string StatusUnknown => Lang.S("ribbon.status.unknown");
+    public static string StatusChecking => Lang.S("ribbon.status.checking");
+    public static string StatusNoTables => Lang.S("ribbon.status.noTables");
+    public static string StatusOk => Lang.S("ribbon.status.ok");
+    public static string StatusChanged(int changed) => Lang.S("ribbon.status.changed", changed);
     public static string StatusProblems(int problems, int changed) =>
-        changed > 0 ? $"Problemy: {problems}, zmienione: {changed}" : $"Problemy z plikiem: {problems}";
+        changed > 0 ? Lang.S("ribbon.status.problemsChanged", problems, changed) : Lang.S("ribbon.status.problems", problems);
 
     // --- Tabele ---
-    public static readonly ButtonText Manager = new("Menedżer\ntabel", "Menedżer tabel Excel",
-        "Lista tabel rysunku połączonych z Excelem: co zmieniło się w Excelu, aktualizacja jednej albo wszystkich, pokazanie tabeli w rysunku.");
-    public static readonly ButtonText New = new("Nowa tabela", "Nowa tabela z Excela",
-        "Wybierz plik Excel, arkusz i zakres — powstaje łącze danych (DATALINK) i tabela w rysunku.");
-    public static readonly ButtonText Edit = new("Edytuj wybraną", "Edytuj wybraną",
-        "Duże okno na zaznaczonej tabeli: podgląd arkusza, zmiana pliku, arkusza i zakresu. Bez zaznaczenia — lista wszystkich tabel.");
-    public static readonly ButtonText Editor = new("Edytor tabel", "Edytor tabel",
-        "Duże okno z listą wszystkich tabel rysunku: podgląd arkusza Excel, zmiana pliku, arkusza i zakresu, nowe połączenia.");
+    public static ButtonText Manager => new(Lang.S("ribbon.manager"), Lang.S("ribbon.manager.title"), Lang.S("ribbon.manager.help"));
+    public static ButtonText New => new(Lang.S("ribbon.new"), Lang.S("ribbon.new.title"), Lang.S("ribbon.new.help"));
+    public static ButtonText Edit => new(Lang.S("ribbon.edit"), Lang.S("ribbon.edit"), Lang.S("ribbon.edit.help"));
+    public static ButtonText Editor => new(Lang.S("ribbon.editor"), Lang.S("ribbon.editor"), Lang.S("ribbon.editor.help"));
 
     // --- Excel ---
-    public static readonly ButtonText OpenExcel = new("Otwórz\nw Excelu", "Otwórz w Excelu",
-        "Plik Excel wskazanej tabeli — na jej arkuszu, z zaznaczonym zakresem. Po poprawkach zapisz plik (Ctrl+S).");
-    public static readonly ButtonText Relink = new("Zmień lokalizację pliku…", "Zmień lokalizację pliku",
-        "Plik Excel przeniesiono albo zmieniono jego nazwę: wskaż nowe miejsce — dla wszystkich tabel z tego pliku naraz.");
+    public static ButtonText OpenExcel => new(Lang.S("ribbon.openExcel"), Lang.S("ribbon.openExcel.title"), Lang.S("ribbon.openExcel.help"));
+    public static ButtonText Relink => new(Lang.S("ribbon.relink"), Lang.S("ribbon.relink.title"), Lang.S("ribbon.relink.help"));
 
     // --- Pomoc ---
-    public static readonly ButtonText Help = new("Instrukcja", "Instrukcja", "Krótka instrukcja TableUp.");
-    public static readonly ButtonText About = new("O programie", "O programie", "Wersja i folder programu.");
-    public static readonly ButtonText Log = new("Zapisz raport", "Zapisz raport diagnostyczny",
-        "Gdy coś nie działa: jeden plik z dziennikami programu (%TEMP%) do przesłania osobie, która pomaga.");
+    public static ButtonText Help => new(Lang.S("ribbon.manual"), Lang.S("ribbon.manual"), Lang.S("ribbon.manual.help"));
+    public static ButtonText About => new(Lang.S("ribbon.about"), Lang.S("ribbon.about"), Lang.S("ribbon.about.help"));
+    public static ButtonText Log => new(Lang.S("ribbon.log"), Lang.S("ribbon.log.title"), Lang.S("ribbon.log.help"));
 }

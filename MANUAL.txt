@@ -1,0 +1,153 @@
+﻿TableUp: Excel tables in AutoCAD
+================================
+
+Quickly updates the tables in a drawing from Excel files, without the slow DATALINK window.
+Requires AutoCAD LT 2024 or newer, or full AutoCAD 2015 or newer (details below).
+The installer detects which AutoCAD you have. Administrator rights are NOT needed.
+
+
+SUPPORTED VERSIONS AND FILES
+----------------------------
+AutoCAD:
+- AutoCAD LT 2024 or newer. Older LT versions (2023 and earlier) have no AutoLISP, so TableUp does not work there.
+- Full AutoCAD 2015 or newer:
+    2015–2020: separate window, buttons on the TableUp toolbar (no ribbon tab),
+    2021 and newer: choose “Built into AutoCAD” (with a ribbon tab) or “Separate window”.
+- Windows 10 or 11, 64-bit.
+
+Excel files:
+- TableUp reads .xlsx and .xlsm files (Excel 2007 and newer save in this format by default).
+- It does NOT read the old .xls format (Excel 97–2003) or .xlsb (binary workbook).
+  You will see a message such as “old .xls format” or “only an .xls version exists”.
+  What to do: open the file in Excel and save it as .xlsx under the same name in the same folder
+  (“File -> Save As -> Excel Workbook (*.xlsx)”). If the table in the drawing was linked
+  to an .xlsx file, it will reconnect by itself.
+- Old drawings: AutoCAD can also link tables to .xls files, so older drawings may point to an .xls file.
+  The drawing works normally (so does the standard DATALINK window), but TableUp cannot update such a table.
+  Save the file as .xlsx, then click “Change file location…” in the TableUp window and select the new .xlsx file.
+- These are not a problem:
+    the file is open in Excel (TableUp reads the last SAVED version, so press Ctrl+S in Excel first),
+    a protected sheet, a protected workbook structure, a password needed only for editing.
+- This is a problem: a password needed to open the file. TableUp shows “file is password-protected”.
+  Remove the password in Excel (“File -> Info -> Protect Workbook -> Encrypt with Password”, leave the box empty).
+- Hidden Excel rows and columns appear in the table, just as with the standard DATALINK
+  (in the TableUp preview they are gray and hatched).
+
+
+INSTALLATION
+------------
+1. Close AutoCAD (save your drawings).
+2. Double-click TableUp.exe in this folder.
+3. If you like, enter your own command name (the default is TU), then click “Install”.
+   In full AutoCAD 2021 or newer you can choose “Built into AutoCAD” (recommended)
+   or “Separate window” (as in AutoCAD LT). Both work the same way; the built-in version saves faster.
+4. Start AutoCAD, open a drawing and type the command (for example TU).
+
+If the older program UPDTABLE is on the computer, the installer moves its settings to TableUp and removes it.
+Use TU instead of the UT command.
+
+If Windows shows a blue “Windows protected your PC” window:
+click “More info” -> “Run anyway” (the program has no digital signature).
+
+
+UPDATING THE PROGRAM
+--------------------
+When a new version appears on the server: close AutoCAD, double-click TableUp.exe
+on the server and choose “Update”.
+
+TableUp tells you about a new version: a green bar at the top of the window and, once a day, a small message
+after you open a drawing. “Update…” starts the installer from the server. It waits until you close AutoCAD,
+then installs by itself (it never closes AutoCAD for you, so unsaved drawings are safe).
+
+For this to work:
+- install the program STRAIGHT FROM THE SERVER (not from a copy on the desktop): TableUp remembers that folder
+  and looks for new versions there;
+- put each new version in the SAME folder on the server (not in a new one such as TABLEUP_1.6).
+If TableUp does not notice a newer version, install it once more from the server so that it remembers the folder.
+After an update, “What's new” appears the first time you open the window.
+
+
+UNINSTALLING
+------------
+Close AutoCAD, double-click TableUp.exe and choose “Uninstall”
+(or: Windows Settings -> Apps -> TableUp -> Uninstall).
+Your drawings do not change: the tables are ordinary data links (DATALINK) and work without TableUp too.
+
+
+USING TABLEUP
+-------------
+- AutoCAD LT: use the “TableUp” ribbon tab. In the classic view (no ribbon) the same buttons are
+  on the TableUp toolbar, which you can drag and dock anywhere.
+- Full AutoCAD 2021 and newer (built-in version): the “TableUp” ribbon tab has four groups: “Update”, “Tables”, “Excel” and “Help”.
+  The first small button in the “Update” group shows the state of the tables, for example “All up to date”,
+  “Changed in Excel: 3” or “File problems: 1” (Excel file or sheet not found). Click it to open the tables that need attention.
+- Full AutoCAD 2021 and newer: the TableUp toolbar is hidden after the first installation, because its buttons are on the ribbon.
+  To show it, type _-TOOLBAR, then TABLEUP, then _Show. If you already use the toolbar, an update does not hide it.
+- “Update selected”: select one or more tables in the drawing and click. They get the data from Excel at once, with no window.
+- TU (or your own command): opens the panel, a list of the tables linked to Excel. If several tables are selected, it updates them at once.
+  If one table is selected, it opens the main window on that table.
+- Red cross in the panel: deletes a link that has no table in the drawing (it asks first). These links are at the top of the list.
+  “Delete unused links (N)” deletes all of them at once (U in AutoCAD undoes the whole operation).
+- “+” in the panel: a new table. Choose the Excel file, sheet and range, then click “Insert into drawing”.
+- “Table editor”: opens the main window with a list of all tables in the drawing (command TABLEUPLIST).
+  It is the second button on the toolbar and on the LT ribbon tab; in AutoCAD 2021 and newer it is in the “Tables” group.
+- AutoCAD LT, no TableUp tab on the ribbon (but the toolbar is there): open a drawing with the ribbon turned on
+  and the tab will appear. If it still does not, type TABLEUPRIBBON.
+- “Save” saves the changes to the drawing and keeps the window open. “OK” saves and closes.
+- ⟳ next to a table: saves only that table, right away.
+- ⌖ next to a table: shows the table in the drawing (Enter returns to the window).
+- Yellow warning: the table in Excel has grown or shrunk. “Fit range” corrects the range.
+- “The table has moved in Excel” (for example, someone inserted a row above it): click “Fix range”, then “Save”.
+  In the list, such a table has a yellow “moved” label. The panel does not detect this yet.
+- Blue bar “Cells changed in Excel: N”: these cells are yellow in the preview. Point to a cell to see
+  its value in the drawing and in Excel. ‹ › go to the previous or next change. The highlighting disappears after “Save”.
+- “Open in Excel”: opens the file at the table's sheet with the range selected.
+  After making changes, save the file in Excel (Ctrl+S). The preview in TableUp refreshes by itself.
+- “Change file location…”: use it when the Excel file has been moved or renamed.
+- “Update all”: updates all tables with the data from Excel.
+- TABLEUPALL: does the same without opening a window.
+
+
+SETTINGS (⚙ icon at the top of the main window)
+-----------------------------------------------
+- Language: automatic / Polish / English. Automatic means Polish if Windows or AutoCAD is in Polish, otherwise English.
+- Theme: window color (Purple, Graphite, Midnight blue, Forest, Teal, Sand, Raspberry) and mode:
+  light / dark / “same as AutoCAD”. The sun / moon switch at the top of the window changes only the mode.
+- Background image: your own file (.png / .jpg).
+  “Where”: in the header, behind the whole window (faded), or both. “Fade”: how strongly the image is covered.
+  “Crop header…” and “Crop background…”: use a frame to choose which part of the image is visible. “no image”: colors only.
+- Interface size 90–150 % (like zoom in a web browser), useful on a large monitor.
+- Numbers in tables, decimal separator: point (1 234.5), comma (1 234,5) or “same as Windows” (as the standard DATALINK does).
+  This is how numbers are written in the drawing. After you change it, tables with decimals are shown as changed;
+  “Update all” writes them again. Everyone in a team should use the same setting.
+  A new installation starts with “same as Windows”. If you update from an older version, the point stays until you change it.
+- Highlighting of cells changed in Excel, messages after opening a drawing, checking for a new version.
+- Extra folders where TableUp looks for Excel files that have been moved.
+- AutoCAD command (default TU): a change takes effect after you restart AutoCAD.
+
+Keyboard shortcuts in the main window: Ctrl+S: save, Ctrl+F: search, F5: read the Excel file again,
+Ctrl+Z: undo unsaved changes to the current table, Esc: close.
+You can also drag an Excel file into the window. The ▾ arrow next to “Browse” shows recent files.
+
+
+IF SOMETHING DOES NOT WORK
+--------------------------
+The easiest way: click “Report” in the TableUp panel. TableUp saves one file with its logs
+(on the desktop by default). Send it to the person responsible for TableUp and describe what happened.
+If AutoCAD does not start: double-click TableUp.exe. At the bottom of the installer window there is a link,
+“Save diagnostic report”.
+
+You can also open the log file itself, tableup_log.txt:
+
+1. Press Win + R (the “Run” window opens).
+2. Paste this and press Enter:
+
+      %TEMP%\tableup_log.txt
+
+The file opens in Notepad. The newest entries are AT THE END of the file (Ctrl + End).
+Send the whole file to the person responsible for TableUp and describe what happened.
+
+If the file does not exist, AutoCAD has not loaded the program
+(most often because AutoCAD was open during installation). Close AutoCAD and install again.
+
+If the program had an error, there is also a file %TEMP%\tableup_error.txt. Send it together with the log.

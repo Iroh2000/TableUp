@@ -37,4 +37,7 @@
     <PackageReference Include="System.Text.Encoding.CodePages" Version="8.0.0" />
   </ItemGroup>
 
+  <!-- słowniki interfejsu pl / en (Lang.cs) -->
+  <Import Project="lang\Lang.props" />
+
 </Project>

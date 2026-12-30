@@ -1,0 +1,11 @@
+<Project>
+
+  <!-- Słowniki interfejsu (Lang.cs) — import w TableUp, TableUp.Cad, TableUp.Cad.Loader i TableUp.Tests.
+       Nowy plik *.txt w pl / en wchodzi sam. LogicalName jak przy obrazach tła: niezależny od nazwy zestawu.
+       WithCulture=false: zwykły zasób w tym samym pliku dll/exe, nigdy osobna biblioteka językowa. -->
+  <ItemGroup>
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)pl\*.txt" LogicalName="TABLEUP.lang.pl.%(Filename)" WithCulture="false" Visible="false" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)en\*.txt" LogicalName="TABLEUP.lang.en.%(Filename)" WithCulture="false" Visible="false" />
+  </ItemGroup>
+
+</Project>

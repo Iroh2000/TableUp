@@ -79,4 +79,32 @@ public static class ExcelNumber
         }
         return s.Substring(0, start) + ip + (d > 0 ? expected.Substring(eInt) : "") + s.Substring(last + 1);
     }
+
+    static readonly Regex Runs = new(@"[0-9]{1,3}(?: [0-9]{3})+(?![0-9])(?:\.[0-9]+)?|[0-9]+(?:\.[0-9]+)?", RegexOptions.Compiled);
+    static readonly Regex DotInNumber = new(@"(?<=[0-9])\.(?=[0-9])", RegexOptions.Compiled);
+
+    /// <summary>
+    /// Separatory według ustawień: gotowy tekst komórki liczbowej (kropka, tysiące po spacji) -> znak dziesiętny <paramref name="dec"/>
+    /// i separator tysięcy <paramref name="grp"/>. Zmieniana jest tylko sama liczba (ta, która zgadza się z wartością komórki
+    /// <paramref name="v"/>), nie dopisek z formatu (np. 0.0" v1.2"). Notacja naukowa i formaty skalowane — tylko znak dziesiętny.
+    /// </summary>
+    public static string Localize(string s, double v, string dec, string grp)
+    {
+        if (s.Length == 0 || (dec == "." && grp == " ")) return s;
+        double target = Math.Abs(v) * (s.IndexOf('%') >= 0 ? 100 : 1);
+        foreach (Match m in Runs.Matches(s))
+        {
+            int dot = m.Value.IndexOf('.');
+            int d = dot < 0 ? 0 : m.Length - dot - 1;
+            if (!double.TryParse(m.Value.Replace(" ", ""), NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out double x)) continue;
+            if (Math.Abs(x - target) > 0.5000001 * Math.Pow(10, -d) + target * 1e-12) continue;
+            string ip = (dot < 0 ? m.Value : m.Value.Substring(0, dot)).Replace(" ", grp);
+            return s.Substring(0, m.Index) + ip + (dot < 0 ? "" : dec + m.Value.Substring(dot + 1)) + s.Substring(m.Index + m.Length);
+        }
+        return DotInNumber.Replace(s, dec);
+    }
+
+    /// <summary>Separator tysięcy z Windows tak, jak pisze go DATALINK w tabeli: twarda spacja -> zwykła
+    /// (sprawdzone 2026-12-30, AutoCAD 2021, Windows ru-RU: "12 345,6" z U+0020).</summary>
+    public static string Group(string windows) => windows is "\u00A0" or "\u202F" ? " " : windows;
 }

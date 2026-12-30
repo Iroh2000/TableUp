@@ -63,6 +63,7 @@ public sealed class SheetModel
     public static SheetModel Load(IXLWorksheet ws)
     {
         var m = new SheetModel { Name = ws.Name };
+        _sep = Settings.Separators();
         var theme = ws.Workbook.Theme;
 
         int lastR = 1, lastC = 1;
@@ -327,6 +328,9 @@ public sealed class SheetModel
         return c;
     }
 
+    /// <summary>Znak dziesiętny i separator tysięcy z ustawień (⚙) — podstawiane na końcu, po zaokrągleniu.</summary>
+    static (string dec, string grp) _sep = (".", " ");
+
     public static string DisplayText(IXLCell cell)
     {
         try
@@ -338,7 +342,7 @@ public sealed class SheetModel
             {
                 double v;
                 try { v = cell.GetDouble(); } catch { return s; }
-                s = ExcelNumber.HalfUp(s, v);
+                s = ExcelNumber.Localize(ExcelNumber.HalfUp(s, v), v, _sep.dec, _sep.grp);
             }
             return s;
         }

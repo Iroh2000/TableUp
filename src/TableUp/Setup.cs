@@ -199,7 +199,13 @@ public static partial class Setup
         // pierwsza instalacja (także bez poprzedniego programu): pasek narzędzi przy wstążce schowany — FirstRunToolbar we wtyczce
         bool fresh = InstalledVersion() == null && !OldInstalled();
         Directory.CreateDirectory(InstallDir);
-        if (fresh) File.WriteAllText(Path.Combine(InstallDir, "hide_toolbar.txt"), "");
+        if (fresh)
+        {
+            File.WriteAllText(Path.Combine(InstallDir, "hide_toolbar.txt"), "");
+            // nowy użytkownik: liczby jak w Windows, czyli jak w tabelach z DATALINK, które już ma w rysunkach
+            var settings = Path.Combine(InstallDir, "settings.txt");
+            if (!File.Exists(settings)) File.WriteAllText(settings, "decimal=windows\r\n");
+        }
         File.WriteAllText(CommandFile, command.Trim().ToUpperInvariant());
         // aktualizacja: zapamiętaj, z której wersji — okno "Co nowego" pokaże zmiany od niej (Settings.UpdatedFrom)
         var before = InstalledVersion();

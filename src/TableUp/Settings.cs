@@ -39,6 +39,7 @@ public static class Settings
 
     static void Set(string key, string value)
     {
+        _cache = null;       // plik mógł zmienić inny proces (panel LT, okno, wtyczka) — nie nadpisujemy jego zmian starą kopią
         var d = Load();
         d[key] = value;
         try
@@ -115,6 +116,45 @@ public static class Settings
     {
         get => int.TryParse(Get("scale", "100"), out int s) && s >= 80 && s <= 175 ? s : 100;
         set => Set("scale", value.ToString());
+    }
+
+    /// <summary>Znak dziesiętny w tabelach: "dot", "comma" albo "windows" (jak DATALINK). Bez wpisu — kropka: tak pisał program do 1.5.9,
+    /// a zmiana sama z siebie oznaczyłaby wszystkie tabele jako "Excel zmieniony". Pierwsza instalacja zapisuje "windows" (Setup).</summary>
+    public static string Decimal
+    {
+        get => Get("decimal", "dot") is "comma" or "windows" ? Get("decimal", "dot") : "dot";
+        set => Set("decimal", value);
+    }
+
+    static DateTime _sepStamp = DateTime.MinValue;
+    static (string dec, string grp) _sep = (".", " ");
+
+    /// <summary>Znak dziesiętny i separator tysięcy do tekstów komórek. Czyta settings.txt od nowa, gdy plik się zmienił —
+    /// panel LT i okno to osobne procesy, a wszystkie muszą porównywać i zapisywać tak samo.</summary>
+    public static (string dec, string grp) Separators()
+    {
+        DateTime stamp;
+        try { stamp = File.Exists(FileName) ? File.GetLastWriteTimeUtc(FileName) : DateTime.MaxValue; } catch { return _sep; }
+        if (stamp == _sepStamp) return _sep;
+        Reload();
+        _sep = SeparatorsFor(Decimal);
+        _sepStamp = stamp;
+        return _sep;
+    }
+
+    public static (string dec, string grp) SeparatorsFor(string mode)
+    {
+        if (mode == "comma") return (",", " ");
+        if (mode != "windows") return (".", " ");
+        try
+        {
+            // z rejestru, nie z CultureInfo: AutoCAD może mieć w swoim procesie inną kulturę niż Windows
+            using var k = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(@"Control Panel\International");
+            var dec = k?.GetValue("sDecimal") as string;
+            var grp = k?.GetValue("sThousand") as string;
+            return (string.IsNullOrEmpty(dec) ? "." : dec!, ExcelNumber.Group(grp ?? " "));
+        }
+        catch { return (".", " "); }
     }
 
     /// <summary>Żółte podświetlenie zmienionych komórek włączone na starcie.</summary>

@@ -78,13 +78,19 @@ PRACA
 -----
 - W AutoCAD LT: karta „TableUp” na wstążce. W widoku klasycznym (bez wstążki) te same przyciski są
   na pasku narzędzi TableUp — można go przeciągnąć i zadokować w dowolnym miejscu.
+- W pełnym AutoCAD 2021 i nowszym (wersja wbudowana): karta „TableUp” na wstążce ma cztery grupy: „Aktualizacja”, „Tabele”, „Excel” i „Pomoc”.
+  Pierwszy mały przycisk w grupie „Aktualizacja” pokazuje stan tabel, np. „Wszystko aktualne”, „Zmienione w Excelu: 3”
+  albo „Problemy z plikiem: 1” (nie znaleziono pliku lub arkusza Excel). Kliknięcie otwiera tabele, które wymagają uwagi.
+  Przycisk „Aktualizuj wybrane” nazywa się na tej karcie „Aktualizuj zaznaczone”.
+- Pełny AutoCAD 2021 i nowszy: po pierwszej instalacji pasek narzędzi TableUp jest schowany, bo te same przyciski są na wstążce.
+  Żeby go pokazać, wpisz _-TOOLBAR, potem TABLEUP, potem _Show. Kto już używa paska, po aktualizacji ma go dalej.
 - „Aktualizuj wybrane” — zaznacz w rysunku jedną lub kilka tabel i kliknij: od razu dostają dane z Excela, bez okna.
 - TU (albo Twoja komenda) — panel z listą tabel połączonych z Excelem. Kilka zaznaczonych tabel: od razu ich aktualizacja.
   Jedna tabela zaznaczona przed komendą: duże okno od razu na niej.
 - Czerwony krzyżyk w panelu — usuwa łącze, które nie ma tabeli w rysunku (najpierw pyta). Takie łącza są na górze listy.
   „Usuń łącza bez tabeli (N)” — usuwa wszystkie takie łącza naraz (U w AutoCAD cofa całość).
 - „+” w panelu — nowa tabela: od razu okno wyboru pliku Excel, arkusza i zakresu, potem „Wstaw do rysunku”.
-- „Edytor tabel” (drugi przycisk na pasku i karcie) — od razu duże okno z listą wszystkich tabel rysunku (komenda TABLEUPLIST).
+- „Edytor tabel” (drugi przycisk na pasku i karcie LT, w AutoCAD 2021 i nowszym w grupie „Tabele”) — od razu duże okno z listą wszystkich tabel rysunku (komenda TABLEUPLIST).
 - AutoCAD LT: nie widać karty TableUp na wstążce (choć pasek narzędzi jest) — otwórz rysunek przy włączonej wstążce,
   karta pojawi się sama. Jeśli nadal jej nie ma: wpisz TABLEUPRIBBON.
 - Zapisz — zapisuje zmiany w rysunku, okno zostaje otwarte. OK — zapisuje i zamyka.
@@ -104,12 +110,17 @@ PRACA
 
 USTAWIENIA (ikona ⚙ w nagłówku dużego okna)
 -------------------------------------------
+- Język: automatycznie / polski / angielski. Automatycznie — polski, jeśli Windows albo AutoCAD jest po polsku, w innym razie angielski.
 - Motyw: kolor okna (Fioletowy, Grafit, Nocny granat, Leśny, Morski, Piaskowy, Malinowy) i tryb
   jasny / ciemny / „jak w AutoCAD”. Przełącznik słońce / księżyc w nagłówku zmienia sam tryb.
 - Obraz w tle (tapeta): własny plik (.png / .jpg).
   „Gdzie” — w nagłówku, w tle całego okna (za mgłą) albo w obu miejscach; „Mgła” — jak mocno obraz jest przykryty;
   „Kadr…” — ramką wybierasz, którą część obrazu widać. „bez obrazu” — same kolory.
 - Wielkość interfejsu 90–150 % (jak powiększenie w przeglądarce) — na dużym monitorze.
+- Liczby w tabelach, znak dziesiętny: kropka (1 234.5), przecinek (1 234,5) albo „jak w Windows” (tak samo jak zwykły DATALINK).
+  Tak liczby są zapisywane w rysunku. Po zmianie tabele z ułamkami pokażą się jako zmienione — „Aktualizuj wszystko”
+  zapisze je na nowo. W zespole ustawcie tak samo.
+  Nowa instalacja zaczyna od „jak w Windows”; po aktualizacji ze starszej wersji zostaje kropka, dopóki tego nie zmienisz.
 - Podświetlanie komórek zmienionych w Excelu, powiadomienia po otwarciu rysunku, sprawdzanie nowej wersji.
 - Dodatkowe foldery, w których program ma szukać przeniesionych plików Excel.
 - Komenda w AutoCAD (domyślnie TU) — działa po ponownym uruchomieniu AutoCAD.

@@ -10,10 +10,14 @@
   <ItemGroup>
     <!-- nie ProjectReference: TableUp.csproj jest self-contained/single-file (NETSDK1151) — wystarczy sam Hex.cs -->
     <Compile Include="..\TableUp\Hex.cs" />
+    <Compile Include="..\TableUp\Lang.cs" />
     <Compile Include="..\TableUp\ExcelNumber.cs" />
     <Compile Include="..\TableUp\ShiftFinder.cs" />
     <Compile Include="..\TableUp\Migration.cs" />
     <PackageReference Include="System.Text.Encoding.CodePages" Version="8.0.0" />
   </ItemGroup>
+
+  <!-- słowniki interfejsu pl / en (Lang.cs) -->
+  <Import Project="..\TableUp\lang\Lang.props" />
 
 </Project>

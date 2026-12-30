@@ -1,0 +1,53 @@
+# Karta TableUp na wstążce pełnego AutoCAD (TableUp.Cad.Loader\Ribbon.cs, RibbonText)
+# Duże przyciski: napis w dwóch wierszach (\n)
+
+ribbon.group.update = Aktualizacja
+ribbon.group.tables = Tabele
+ribbon.group.help = Pomoc
+
+# --- Aktualizacja ---
+ribbon.updateAll = Aktualizuj\nwszystko
+ribbon.updateAll.title = Aktualizuj wszystko
+ribbon.updateAll.help = Wszystkie tabele rysunku dostają dane z Excela. Format tabel zostaje.
+ribbon.updateSelected = Aktualizuj zaznaczone
+ribbon.updateSelected.help = Tylko wskazane tabele (zaznacz przed kliknięciem albo wskaż potem).
+
+# --- wskaźnik stanu (napis zmienia się w trakcie pracy) ---
+ribbon.status.title = Stan tabel
+ribbon.status.help = Wynik porównania tabel w rysunku z plikami Excel:\n• zielony — wszystkie tabele mają aktualne dane,\n• różowy wiersz — w Excelu zmieniły się dane części tabel,\n• czerwony — nie znaleziono pliku albo arkusza Excel,\n• szary — trwa sprawdzanie, brak tabel albo stan nieznany.\nKliknij, aby otworzyć tabele, które wymagają uwagi.
+ribbon.status.unknown = Stan nieznany
+ribbon.status.checking = Sprawdzanie Excela…
+ribbon.status.noTables = Brak tabel z Excelem
+ribbon.status.ok = Wszystko aktualne
+ribbon.status.changed = Zmienione w Excelu: {0}
+ribbon.status.problems = Problemy z plikiem: {0}
+ribbon.status.problemsChanged = Problemy: {0}, zmienione: {1}
+
+# --- Tabele ---
+ribbon.manager = Menedżer\ntabel
+ribbon.manager.title = Menedżer tabel Excel
+ribbon.manager.help = Lista tabel rysunku połączonych z Excelem: co zmieniło się w Excelu, aktualizacja jednej albo wszystkich, pokazanie tabeli w rysunku.
+ribbon.new = Nowa tabela
+ribbon.new.title = Nowa tabela z Excela
+ribbon.new.help = Wybierz plik Excel, arkusz i zakres — powstaje łącze danych (DATALINK) i tabela w rysunku.
+ribbon.edit = Edytuj wybraną
+ribbon.edit.help = Duże okno na zaznaczonej tabeli: podgląd arkusza, zmiana pliku, arkusza i zakresu. Bez zaznaczenia — lista wszystkich tabel.
+ribbon.editor = Edytor tabel
+ribbon.editor.help = Duże okno z listą wszystkich tabel rysunku: podgląd arkusza Excel, zmiana pliku, arkusza i zakresu, nowe połączenia.
+
+# --- Excel ---
+ribbon.openExcel = Otwórz\nw Excelu
+ribbon.openExcel.title = Otwórz w Excelu
+ribbon.openExcel.help = Plik Excel wskazanej tabeli — na jej arkuszu, z zaznaczonym zakresem. Po poprawkach zapisz plik (Ctrl+S).
+ribbon.relink = Zmień lokalizację pliku…
+ribbon.relink.title = Zmień lokalizację pliku
+ribbon.relink.help = Plik Excel przeniesiono albo zmieniono jego nazwę: wskaż nowe miejsce — dla wszystkich tabel z tego pliku naraz.
+
+# --- Pomoc ---
+ribbon.manual = Instrukcja
+ribbon.manual.help = Krótka instrukcja TableUp.
+ribbon.about = O programie
+ribbon.about.help = Wersja i folder programu.
+ribbon.log = Zapisz raport
+ribbon.log.title = Zapisz raport diagnostyczny
+ribbon.log.help = Gdy coś nie działa: jeden plik z dziennikami programu (%TEMP%) do przesłania osobie, która pomaga.
