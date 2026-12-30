@@ -4,6 +4,10 @@
 
 Fast updating of Excel tables in AutoCAD and AutoCAD LT drawings: a replacement for the slow built-in DATALINK window.
 
+## [⬇ Download TableUp for Windows](../../releases/latest)
+
+On that page, under **Assets**, choose the file named `TableUp-….zip`. The “Source code” files and the green **Code** button do not contain the program.
+
 ![Updating 30 Excel tables: AutoCAD DATALINK 142.7 s, TableUp 1.7 s](docs/img/speed.gif)
 
 The interface is available in English and Polish.
