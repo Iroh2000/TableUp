@@ -99,7 +99,7 @@ public sealed class Plugin : IExtensionApplication
     [CommandMethod("TABLEUP", "TABLEUPHELP", CommandFlags.Modal)]
     public static void HelpCmd()
     {
-        var f = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TABLEUP", "INSTRUKCJA.txt");
+        var f = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TABLEUP", Lang.Current == "pl" ? "INSTRUKCJA.txt" : "MANUAL.txt");
         try
         {
             if (File.Exists(f)) System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(f) { UseShellExecute = true });

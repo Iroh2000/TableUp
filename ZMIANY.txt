@@ -1,6 +1,13 @@
 TableUp — co nowego
 (okno „Co nowego” po aktualizacji pokazuje sekcje nowsze niż poprzednio zainstalowana wersja)
 
+== 1.6.0 ==
+- Program po polsku albo po angielsku: wybór w ustawieniach (⚙) i w instalatorze. „Automatycznie” — polski, gdy polski jest Windows
+  albo AutoCAD, w pozostałych przypadkach angielski.
+- Ustawienia: znak dziesiętny w tabelach — kropka, przecinek albo jak w Windows (tak pisze zwykły DATALINK). Dotychczasowi użytkownicy mają kropkę.
+- Przy usuwaniu tabeli przyciski mówią, co zrobią: „Usuń tabelę” albo „Zostaw tabelę, usuń połączenie”.
+- W wąskim panelu przycisk „Aktualizuj wszystko” jest zawsze widoczny w całości.
+
 == 1.5.9 ==
 - Pasek narzędzi TableUp ma nowe ikony w stylu wstążki; kolejność przycisków bez zmian.
 - Pełny AutoCAD 2021 i nowsze: po pierwszej instalacji pasek jest schowany, bo te same przyciski są na wstążce.

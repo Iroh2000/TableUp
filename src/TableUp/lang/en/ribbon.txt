@@ -8,13 +8,13 @@ ribbon.group.help = Help
 # --- Aktualizacja ---
 ribbon.updateAll = Update\nall
 ribbon.updateAll.title = Update all
-ribbon.updateAll.help = All tables in the drawing get their data from Excel. Table formatting is kept.
+ribbon.updateAll.help = Updates all tables in the drawing with data from Excel. The table formatting stays the same.
 ribbon.updateSelected = Update selected
-ribbon.updateSelected.help = Only the tables you pick (select them before clicking, or pick them afterwards).
+ribbon.updateSelected.help = Updates only the tables you select (before or after you click this button).
 
 # --- wskaźnik stanu (napis zmienia się w trakcie pracy) ---
 ribbon.status.title = Table status
-ribbon.status.help = Result of comparing the tables in the drawing with their Excel files:\n• green — all tables are up to date,\n• pink row — the data of some tables has changed in Excel,\n• red — an Excel file or sheet was not found,\n• gray — checking, no tables, or status unknown.\nClick to open the tables that need attention.
+ribbon.status.help = Compares the tables in the drawing with their Excel files:\n• green: all tables are up to date,\n• pink row: some tables have changed in Excel,\n• red: an Excel file or sheet was not found,\n• gray: checking, no tables, or status unknown.\nClick to open the tables that need attention.
 ribbon.status.unknown = Status unknown
 ribbon.status.checking = Checking Excel…
 ribbon.status.noTables = No Excel tables
@@ -26,22 +26,22 @@ ribbon.status.problemsChanged = Problems: {0}, changed: {1}
 # --- Tabele ---
 ribbon.manager = Table\nmanager
 ribbon.manager.title = Excel table manager
-ribbon.manager.help = List of the tables in the drawing linked to Excel: see what changed in Excel, update one or all, show a table in the drawing.
+ribbon.manager.help = Opens the panel, a list of the tables linked to Excel: see what has changed in Excel, update one table or all of them, show a table in the drawing.
 ribbon.new = New table
 ribbon.new.title = New table from Excel
-ribbon.new.help = Choose an Excel file, sheet and range — a data link (DATALINK) and a table are created in the drawing.
+ribbon.new.help = Choose an Excel file, sheet and range. TableUp creates a data link (DATALINK) and a table in the drawing.
 ribbon.edit = Edit selected
-ribbon.edit.help = Main window opened on the selected table: sheet preview, change of file, sheet and range. With nothing selected — a list of all tables.
+ribbon.edit.help = Opens the main window with the selected table: preview the sheet, change the file, sheet or range. If no table is selected, it shows the list of all tables.
 ribbon.editor = Table editor
-ribbon.editor.help = Main window with a list of all tables in the drawing: Excel sheet preview, change of file, sheet and range, new links.
+ribbon.editor.help = Opens the main window with a list of all tables in the drawing: preview the Excel sheet, change the file, sheet or range, add new links.
 
 # --- Excel ---
 ribbon.openExcel = Open\nin Excel
 ribbon.openExcel.title = Open in Excel
-ribbon.openExcel.help = Opens the Excel file of the table you pick — on its sheet, with the range selected. Save the file after editing (Ctrl+S).
+ribbon.openExcel.help = Opens the Excel file of the selected table at its sheet, with the range selected. After making changes, save the file (Ctrl+S).
 ribbon.relink = Change file location…
 ribbon.relink.title = Change file location
-ribbon.relink.help = The Excel file was moved or renamed: point to its new location — for all tables from that file at once.
+ribbon.relink.help = Use it when an Excel file has been moved or renamed: choose its new location, for all its tables at once.
 
 # --- Pomoc ---
 ribbon.manual = Manual

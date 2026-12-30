@@ -10,7 +10,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
     <EnableDynamicLoading Condition="'$(TargetFramework)' != 'net48'">true</EnableDynamicLoading>
-    <Version>1.5.9</Version>
+    <Version>1.6.0</Version>
     <RootNamespace>TableUp</RootNamespace>
     <DebugType>none</DebugType>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
@@ -42,6 +42,7 @@
     <Compile Include="..\TableUp\Skins.cs" Link="Shared\Skins.cs" />
     <Compile Include="..\TableUp\ImageCrop.cs" Link="Shared\ImageCrop.cs" />
     <Compile Include="..\TableUp\ExcelNumber.cs" Link="Shared\ExcelNumber.cs" />
+    <Compile Include="..\TableUp\AskWindow.cs" Link="Shared\AskWindow.cs" />
     <Compile Include="..\TableUp\SheetModel.cs" Link="Shared\SheetModel.cs" />
     <Compile Include="..\TableUp\SheetView.cs" Link="Shared\SheetView.cs" />
     <Compile Include="..\TableUp\MainWindow.xaml.cs" Link="Shared\MainWindow.xaml.cs" DependentUpon="MainWindow.xaml" />

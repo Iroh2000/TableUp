@@ -109,3 +109,8 @@ settings.whatsNew.title = TableUp — co nowego
 settings.whatsNew.titleSince = TableUp — co nowego od wersji {0}
 settings.whatsNew.version = Wersja {0}
 settings.whatsNew.missing = Brak opisu zmian (plik ZMIANY.txt).
+
+# język
+settings.language.section = JĘZYK
+settings.language.auto = automatycznie
+settings.language.hint = „Automatycznie”: polski, gdy polski jest Windows albo AutoCAD, w pozostałych przypadkach angielski. Zmiana działa po ponownym uruchomieniu AutoCAD. Pasek narzędzi (i karta w AutoCAD LT) zmienia język dopiero po ponownej instalacji.

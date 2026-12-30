@@ -7,7 +7,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
     <!-- wersja: instalator porównuje ją z zainstalowaną (aktualizacja) — zwiększać przy każdym wydaniu -->
-    <Version>1.5.9</Version>
+    <Version>1.6.0</Version>
     <!-- publish: jeden plik app\TableUp.exe, bez .NET na komputerze; bez kompresji = szybszy start -->
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SelfContained>true</SelfContained>

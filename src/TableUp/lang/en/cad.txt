@@ -1,0 +1,50 @@
+# Wtyczka pełnego AutoCAD 2021+ (TableUp.Cad): linia poleceń, okno błędu, panel boczny
+# Nowy wiersz i wcięcie przed komunikatem w linii poleceń dodaje kod
+
+# --- komendy (Commands.cs) ---
+cad.windowError = An error occurred:\n{0}\n\nDetails: %TEMP%\\tableup_error.txt
+cad.noAnswer = No response from the TableUp window.
+cad.tableShown = Table shown. <Enter> = back to the TableUp window, Esc = exit:\s
+cad.pickToUpdate = Select tables to update:\s
+cad.pickToOpen = Select a table to open its Excel file:\s
+cad.noLinkedTables = No tables linked to Excel.
+cad.selectedNotLinked = The selected tables are not linked to Excel.
+cad.tableNotLinked = This table is not linked to Excel.
+cad.refreshing[one] = Updating {0} table...
+cad.refreshing[other] = Updating {0} tables...
+# {0} = ścieżka pliku
+cad.fileNotFound = File not found: {0}. Use “{@main.relocate}”.
+
+# --- zapis do rysunku (Dwg.cs) ---
+# nazwa nowego łącza DATALINK, gdy użytkownik żadnej nie podał — zapisywana w rysunku
+cad.defaultLinkName = TableUp link
+cad.cellsFailed[one] = Warning: could not save {0} cell.
+cad.cellsFailed[other] = Warning: could not save {0} cells.
+# {0} = nazwa łącza
+cad.recreateFailed = could not create the table for “{0}” (check the file and range)
+# pasek postępu AutoCAD
+cad.progressMeter = TableUp: updating tables
+# stan w panelu: {0} z {1} tabel, {2} = nazwa łącza
+cad.writing = Saving to the drawing… {0} of {1}
+cad.writing.named = Saving to the drawing… {0} of {1} · {2}
+# po nazwie tabeli i dwukropku, gdy brak opisu błędu
+cad.error = error
+# podsumowanie: części niezerowe po przecinku
+cad.saved = Saved: {0}, changed cells: {1}
+cad.saved.recreated = recreated tables (range/file changed): {0}
+cad.saved.errors = errors: {0}
+cad.deletedLinks = Unused data links deleted: {0}
+cad.removed = Deleted / unlinked: {0}
+cad.insertPoint = Insertion point for table “{0}”:\s
+cad.inserted = Table inserted.
+cad.insertFailed = Could not insert the table (check the Excel file and range).
+
+# --- panel boczny i powiadomienie (Panel.cs) ---
+# tytuł panelu
+cad.panel.title = Excel tables
+cad.panel.error = Error: {0} (details: %TEMP%\\tableup_error.txt)
+cad.panel.noDrawing = No drawing is open.
+cad.panel.busy = Finish or cancel (Esc) the current AutoCAD command first.
+cad.panel.drawingChanged = You switched to another drawing. Nothing was saved.
+cad.newVersion.title = TableUp — new version
+cad.newVersion.update = Update…

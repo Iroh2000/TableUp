@@ -113,7 +113,7 @@ static class LangTests
             check("language.txt: zapis", "True", Lang.SaveChoice("en", dir).ToString());
             check("language.txt: odczyt", "en", Lang.ReadChoice(dir));
             check("language.txt: samo słowo, bez BOM (czyta go LISP)", "656E", Convert.ToHexString(File.ReadAllBytes(Path.Combine(dir, "language.txt"))));
-            check("language.txt: jedyny plik", "language.txt", string.Join(",", Directory.GetFiles(dir).Select(Path.GetFileName)));
+            check("language.txt: tylko nasze pliki", "language.txt,language_auto.txt", string.Join(",", Directory.GetFiles(dir).Select(Path.GetFileName)));
             Lang.SaveChoice("auto", dir);
             check("language.txt: auto", "auto", File.ReadAllText(Path.Combine(dir, "language.txt")));
             File.WriteAllText(Path.Combine(dir, "language.txt"), " PL\r\n");

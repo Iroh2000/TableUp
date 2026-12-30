@@ -24,11 +24,14 @@ copy /y app\TableUp.exe "%OUT%\" >nul || goto :err
 copy /y tableup.lsp "%OUT%\" >nul || goto :err
 copy /y INSTRUKCJA.txt "%OUT%\" >nul || goto :err
 copy /y ZMIANY.txt "%OUT%\" >nul || goto :err
+copy /y MANUAL.txt "%OUT%\" >nul || goto :err
+copy /y CHANGES.txt "%OUT%\" >nul || goto :err
 copy /y LICENSE "%OUT%\" >nul || goto :err
 copy /y LICENSE-EXCEPTION.md "%OUT%\" >nul || goto :err
 copy /y THIRD-PARTY-NOTICES.md "%OUT%\" >nul || goto :err
 rem karta wstazki i pasek narzedzi dla AutoCAD LT; nowy plik: narzedzie src\tools\MakeCuiLt
 copy /y src\TableUp\Cui\TABLEUP_LT.cuix "%OUT%\" >nul || goto :err
+copy /y src\TableUp\Cui\TABLEUP_LT_en.cuix "%OUT%\" >nul || goto :err
 rem wtyczka dla pelnego AutoCAD 2025+ (wariant "wbudowany", .NET 8) -> cad
 "%DOTNET%" publish src\TableUp.Cad -c Release -f net8.0-windows -o "%~dp0%OUT%\cad" || goto :err
 "%DOTNET%" publish src\TableUp.Cad.Loader -c Release -f net8.0-windows -o "%~dp0%OUT%\cad" || goto :err

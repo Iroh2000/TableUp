@@ -1,6 +1,13 @@
 TableUp: what's new
 (after an update, the “What's new” window shows the sections newer than the version you had before)
 
+== 1.6.0 ==
+- TableUp now works in English or Polish: choose the language in the settings (⚙) or in the installer. “Automatic” means Polish
+  if Windows or AutoCAD is in Polish, otherwise English.
+- Settings: decimal separator in tables: point, comma or same as Windows (as the standard DATALINK writes it). Existing users keep the point.
+- When you delete a table, the buttons say what they do: “Delete table” or “Keep table, remove link”.
+- In a narrow panel, the “Update all” button is always fully visible.
+
 == 1.5.9 ==
 - The TableUp toolbar has new icons that match the ribbon. The order of the buttons is the same.
 - Full AutoCAD 2021 and newer: the toolbar is hidden after the first installation, because the same buttons are on the ribbon.

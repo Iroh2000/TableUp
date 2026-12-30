@@ -1,0 +1,116 @@
+# Ustawienia (SettingsWindow.cs), sprawdzanie komendy (Settings.cs), kadr obrazu (ImageCrop.cs), kolory (Skins.cs), obrazy tła (Wallpapers.cs), "Co nowego"
+
+settings.title = TableUp — settings
+settings.save = Save
+settings.cancel = Cancel
+
+# --- motyw (\s przed "Mode" to odstęp od listy kolorów) ---
+settings.theme = THEME (WINDOW COLORS)
+settings.theme.color = Color:
+settings.theme.mode = \s\s\sMode:
+settings.theme.light = light
+settings.theme.dark = dark
+settings.theme.auto = same as AutoCAD
+settings.theme.hint = Every color has a light and a dark version. “Same as AutoCAD” follows the light or dark AutoCAD theme. The sun / moon switch at the top of the main window changes only light ↔ dark. The Excel preview stays light, as in Excel.
+
+settings.color.violet = Purple
+settings.color.graphite = Graphite
+settings.color.navy = Midnight blue
+settings.color.forest = Forest
+settings.color.sea = Teal
+settings.color.sand = Sand
+settings.color.raspberry = Raspberry
+
+# --- obraz w tle ---
+settings.image = BACKGROUND IMAGE
+settings.image.none = no image
+# {0} = nazwa pliku
+settings.image.own = custom: {0}
+settings.image.pick = Choose image…
+settings.image.pick.title = Background image for the TableUp window
+settings.image.pick.filter = Images (*.png;*.jpg;*.jpeg;*.bmp)
+settings.image.place = Where:
+settings.image.place.header = in the header
+settings.image.place.window = behind the whole window (faded)
+settings.image.place.both = in the header and behind the window
+settings.image.fog = Fade:
+settings.image.fog.light = light
+settings.image.fog.medium = medium
+settings.image.fog.strong = strong
+settings.image.cropHeader = Crop header…
+settings.image.cropWindow = Crop background…
+settings.image.hint = Use your own file (.png / .jpg) or, if shown above, one of the built-in images. In the header, the theme color covers the left side of the image so that the title is easy to read. Behind the window, the image is faded with the background color; fields, buttons and the Excel preview stay on top. “{@settings.image.cropHeader}” and “{@settings.image.cropWindow}”: use a frame to choose which part of the image is visible. TableUp keeps its own copy of the image, so you can move or delete the original.
+settings.image.pickFirst = Choose an image first (click one above or use “{@settings.image.pick}”).
+# {0} = komunikat błędu z Windows
+settings.image.saveError = Could not save the image:\n{0}
+
+settings.wallpaper.canakkale = 1915 Çanakkale Bridge
+settings.wallpaper.goldenGate = Golden Gate Bridge in fog
+settings.wallpaper.bosphorus = Yavuz Sultan Selim Bridge
+settings.wallpaper.hongKong = Hong Kong–Zhuhai–Macau Bridge
+settings.wallpaper.gateshead = Gateshead Millennium Bridge at sunset
+settings.wallpaper.neva = Cable-stayed bridge over the Neva
+settings.wallpaper.ferrari = Red Ferrari
+
+# --- okno "Kadr"; {0} = settings.crop.header albo settings.crop.window ---
+settings.crop.title = TableUp — crop image: {0}
+settings.crop.header = window header
+settings.crop.window = whole window background
+settings.crop.hint = Drag the frame to the part of the image you want to see. Use the mouse wheel or the slider to make the frame larger or smaller (it has the same proportions as the place where the image is shown: {0}).
+settings.crop.zoom = Zoom:
+settings.crop.center = Center
+
+# --- wielkość interfejsu ---
+settings.scale = INTERFACE SIZE
+settings.scale.hint = Larger text and buttons (like zoom in a web browser), useful on a large monitor. The main window changes at once and grows or shrinks to match; the panel changes the next time you open it.
+
+# --- liczby ---
+settings.numbers = NUMBERS IN TABLES
+settings.numbers.decimal = Decimal separator:
+settings.numbers.dot = point: 1 234.5
+settings.numbers.comma = comma: 1 234,5
+# {0} = separator tysięcy, {1} = znak dziesiętny z tego komputera
+settings.numbers.windows = same as Windows: 1{0}234{1}5
+settings.numbers.hint = This is how numbers are written in the drawing. “Same as Windows” writes them as the standard DATALINK does. After you change this setting, tables with decimals are shown as changed; “{@ribbon.updateAll.title}” writes them again. Everyone in a team should use the same setting.
+
+# --- praca ---
+settings.work = GENERAL
+settings.work.changes = Highlight cells changed in Excel (yellow)
+settings.work.notify = After opening a drawing, report Excel changes and missing files
+settings.work.update = Check the installation folder for a newer version
+settings.work.source = Installation folder (TableUp looks for new versions here): {0}
+settings.work.sourceUnknown = The installation folder is unknown. To check for new versions, install TableUp again from the folder where you put them.
+
+# --- dodatkowe foldery ---
+settings.folders = EXTRA FOLDERS TO SEARCH FOR MOVED EXCEL FILES
+settings.folders.add = Add folder…
+settings.folders.add.title = Folder to search for moved Excel files
+settings.folders.remove = Remove
+settings.folders.hint = If an Excel file is missing (moved or renamed), TableUp looks for it near its old location, near the drawing and in these folders (up to 3 levels deep).
+
+# --- komenda i wersja ---
+settings.command = COMMAND AND VERSION
+settings.command.name = AutoCAD command:
+settings.command.hint = Short command that opens TableUp (the full name TABLEUP always works too).
+settings.command.restart = The new command will work after you restart AutoCAD.
+# {0} = nasza komenda, {1} = komenda AutoCAD z pliku pgp
+settings.command.pgp = In your AutoCAD command aliases (pgp), {0} = {1}. TableUp takes priority, and {1} will work only when you type its full name.
+settings.command.errorTitle = TableUp — command
+settings.command.empty = Enter a command name.
+settings.command.tooLong = The name is too long (30 characters at most).
+settings.command.badChars = Use only the letters A–Z, digits and _. The first character must be a letter.
+settings.command.builtin = “{0}” is already an AutoCAD command. Choose another name.
+settings.version = Version {0}
+settings.version.test = Version {0} (test)
+
+# --- okno "Co nowego" ---
+settings.whatsNew = What's new
+settings.whatsNew.title = TableUp — what's new
+settings.whatsNew.titleSince = TableUp — what's new since version {0}
+settings.whatsNew.version = Version {0}
+settings.whatsNew.missing = The list of changes was not found.
+
+# język
+settings.language.section = LANGUAGE
+settings.language.auto = automatic
+settings.language.hint = “Automatic” means Polish if Windows or AutoCAD is in Polish, otherwise English. The change takes effect after you restart AutoCAD. The toolbar (and the ribbon tab in AutoCAD LT) changes its language only after you install TableUp again.

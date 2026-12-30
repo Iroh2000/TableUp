@@ -1,0 +1,19 @@
+# Ładowacz wtyczki pełnego AutoCAD (TableUp.Cad.Loader\Plugin.cs): start, instrukcja, „O programie”, raport
+
+# linia poleceń po starcie AutoCAD; {0} = krótka komenda (TU)
+loader.loaded = TableUp loaded. Commands: {0} (= TABLEUP), TABLEUPALL
+# linia poleceń: wtyczka albo komenda się nie udała
+loader.error = TableUp error: {0}\nDetails: %TEMP%\\tableup_error.txt
+
+# --- instrukcja (TABLEUPHELP); {0} = ścieżka / opis błędu ---
+loader.help.notFound = Manual not found:\n{0}
+loader.help.error = Could not open the manual:\n{0}
+
+# --- o programie (TABLEUPABOUT): {0} wersja programu, {1} wersja wtyczki, {2} folder, {3} krótka komenda ---
+loader.about = TableUp {0} — Excel tables in AutoCAD\n\nQuickly updates tables from Excel using ordinary data links (DATALINK).\nThe drawings also work on computers without TableUp.\n\nPlug-in: {1}\nFolder: {2}\nCommand: {3}
+
+# --- raport diagnostyczny (TABLEUPLOG) ---
+# opis typu pliku w oknie zapisu; sam filtr |*.txt dodaje kod
+loader.report.filter = Text files (*.txt)
+loader.report.saved = Saved:\n{0}\n\nYou can send this file to the person helping you with the problem.
+loader.report.error = Could not save the file:\n{0}

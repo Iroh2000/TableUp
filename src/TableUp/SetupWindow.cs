@@ -27,6 +27,10 @@ public sealed class SetupWindow : Window
     readonly RadioButton _modeCad = new() { FontSize = 12.5, Margin = new Thickness(0, 0, 0, 6) };
     readonly RadioButton _modeWin = new() { FontSize = 12.5 };
 
+    // język: zmienia od razu to okno, a po instalacji także program; bez wyboru zostaje dotychczasowy (przy pierwszej instalacji "auto")
+    readonly ComboBox _lang = new() { MinWidth = 84, VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Right };
+    bool _langPicked;
+
     // nagłówki pól; teksty stałe okna ustawia ApplyTexts
     readonly TextBlock _cmdHead = new() { FontSize = 11, FontWeight = FontWeights.SemiBold, Foreground = B("#9A9AA6"), Margin = new Thickness(0, 0, 0, 5) };
     readonly TextBlock _modeHead = new() { FontSize = 11, FontWeight = FontWeights.SemiBold, Foreground = B("#9A9AA6"), Margin = new Thickness(0, 0, 0, 6) };
@@ -57,7 +61,20 @@ public sealed class SetupWindow : Window
         ht.Children.Add(_title);
         ht.Children.Add(_sub);
         hs.Children.Add(ht);
-        header.Child = hs;
+        var hd = new DockPanel();
+        DockPanel.SetDock(_lang, Dock.Right);
+        hd.Children.Add(_lang);
+        hd.Children.Add(hs);
+        header.Child = hd;
+        foreach (var (code, name) in new[] { ("pl", "Polski"), ("en", "English") }) _lang.Items.Add(new ComboBoxItem { Content = name, Tag = code });
+        _lang.SelectedIndex = Lang.Current == "pl" ? 0 : 1;
+        _lang.SelectionChanged += (_, _) =>
+        {
+            _langPicked = true;
+            Lang.Set((string)((ComboBoxItem)_lang.SelectedItem).Tag);
+            ApplyTexts();
+            Refresh();
+        };
 
         var body = new StackPanel { Margin = new Thickness(24, 20, 24, 20) };
         body.Children.Add(_msg);
@@ -173,6 +190,7 @@ public sealed class SetupWindow : Window
     {
         _buttons.Children.Clear();
         _status.Text = "";
+        _lang.Visibility = Lang.ChoiceEnabled ? Visibility.Visible : Visibility.Collapsed;
         ShowCommand(false);
         var lt = Setup.InstalledLt().Concat(Setup.InstalledFull()).ToList();
         var ok = Setup.SupportedCads();   // LT 2024+ i pełny AutoCAD 2015+
@@ -244,6 +262,7 @@ public sealed class SetupWindow : Window
     /// potem instalacja sama — bez drugiego kliknięcia. AutoCAD nie zamykamy sami (mogą być niezapisane rysunki).</summary>
     void StartWaiting(Version inst)
     {
+        _lang.Visibility = Visibility.Collapsed;   // Refresh() w trakcie czekania uruchomiłoby drugi zegar
         _title.Text = Lang.S("setup.wait.title");
         _msg.Text = Lang.S("setup.wait.text", Setup.InstalledLabel(inst), Setup.ThisLabel);
         _buttons.Children.Clear();
@@ -303,6 +322,8 @@ public sealed class SetupWindow : Window
             return;
 
         IsEnabled = false;
+        _lang.Visibility = Visibility.Collapsed;   // na ekranie wyniku zmiana języka cofnęłaby okno na początek
+        var language = _langPicked ? Lang.Current : Lang.ReadChoice();
         Cursor = System.Windows.Input.Cursors.Wait;
         void Progress(string s) => Dispatcher.Invoke(() => _status.Text = s);
         string? error = null;
@@ -310,7 +331,7 @@ public sealed class SetupWindow : Window
         string oldCmd = hadOld ? Setup.OldCommand() : "", oldError = "";
         await Task.Run(() =>
         {
-            try { if (install) oldError = Setup.Install(Progress, cmd, plugin); else Setup.Uninstall(Progress); }
+            try { if (install) oldError = Setup.Install(Progress, cmd, plugin, language); else Setup.Uninstall(Progress); }
             catch (System.IO.FileNotFoundException ex) when (install) { error = ex.Message; }   // brak pliku obok instalatora — nie "okno otwarte"
             catch (System.IO.IOException ex) when (install)
             {

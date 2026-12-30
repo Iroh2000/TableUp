@@ -1,0 +1,122 @@
+# Panel z listą tabel (PanelView.cs, PanelWindow.cs), powiadomienia (Notify.cs, Toast.cs), pasek postępu (ProgressWindow.cs)
+# i komunikaty startowe programu (App.xaml.cs)
+
+panel.window.title = TableUp — Excel tables
+
+# --- góra panelu ---
+panel.search.hint = Search tables, sheets, files…
+panel.updateAll = Update all
+panel.updateAll.tip = Update all tables in the drawing with data from Excel
+panel.new.tip = New table from Excel: choose a file, sheet and range, then click “Insert into drawing”
+# w wąskim panelu zamiast napisów „Editor…” i „Report” zostaje sama ikona — podpowiedź musi mówić wszystko
+panel.editor = Editor…
+panel.editor.tip = Open the main window: Excel preview, range, new link (or double-click a table)
+panel.reload.tip = Refresh the list and check Excel
+panel.report = Report
+panel.report.tip = Diagnostic report: if something does not work, save one file with the program logs and send it to the person helping you
+panel.updateSelected = Update selected ({0})
+# {0} z {1}: ile da się zaktualizować z zaznaczonych
+panel.updateSelected.part = Update selected ({0} of {1})
+panel.updateSelected.tip = Update only the tables selected in the drawing with data from Excel (click in the list to select, Ctrl+click to add)
+panel.deleteLinks = Delete unused links ({0})
+panel.deleteLinks.tip = Delete all data links that have no table in the drawing (it asks first)
+
+# --- wiersz stanu: części łączone znakiem " · " ---
+panel.status.noDrawing = No drawing is open.
+panel.status.noTables = There are no tables linked to Excel in the drawing.
+panel.status.tables = Tables: {0}
+panel.status.changed = changed in Excel: {0}
+panel.status.problems = problems: {0}
+panel.status.noTable = unused links: {0}
+panel.status.checking = checking Excel…
+
+# --- lista ---
+panel.group.attention = Needs attention ({0})
+panel.group.rest = Other
+panel.row.noTable = Unused link (no table in the drawing)
+# {0} plik, {1} arkusz, {2} zakres
+panel.row.tip = {0}\nsheet: {1} · range: {2}\nClick: select in the drawing (Ctrl+click: add) · double-click: open in the editor
+panel.row.update = Update table
+panel.row.update.tip = Update this table with data from Excel
+panel.row.delete = Delete link
+panel.row.delete.tip = Delete this data link (it has no table in the drawing)
+panel.row.show = Show in drawing
+panel.row.show.tip = Show this table in the drawing (zoom to it and select it)
+
+# --- plakietki w wierszach (krótko; .short — wąski panel) ---
+panel.chip.problem.tip = Problem with the Excel file: {0}
+panel.chip.noTable = no table
+panel.chip.noTable.tip = Unused link (no table in the drawing). Open it in the editor to insert the table, or click the red cross to delete it.
+panel.chip.grown = ⚠ {0} → larger
+panel.chip.grown.short = ⚠ range
+panel.chip.grown.tip = The table in Excel takes up {0}. Open it in the editor and click “{@main.fitRange}”.
+panel.chip.changed = ⟳ Changed in Excel
+panel.chip.changedCells = ⟳ Changed in Excel · {0}
+panel.chip.changed.tip = The data in Excel is different from the table in the drawing. Click ⟳ to update.
+panel.chip.recreated = ✓ recreated
+panel.chip.noChanges = ✓ no changes
+panel.chip.updated = ✓ updated · {0}
+panel.chip.updated.tip = Saved to the drawing.
+panel.chip.ok.tip = Up to date.
+
+# --- akcje w panelu ---
+panel.reading = Reading data from Excel…
+panel.readingTables[one] = Reading data from Excel ({0} table)…
+panel.readingTables[other] = Reading data from Excel ({0} tables)…
+panel.writing = Saving to the drawing…
+panel.writing.progress = Saving to the drawing… {0} of {1}
+panel.error.write = Could not save: {0}
+panel.error.show = Could not show the table: {0}
+panel.error.delete = Could not delete the link: {0}
+panel.error.new = Could not open the new table window: {0}
+panel.error.editor = Could not open the editor: {0}
+panel.delete.askOne = Delete the link “{0}”? It has no table in the drawing. Other tables will not change.
+panel.delete.askAll = Delete all unused links ({0})? They have no tables in the drawing. Other tables will not change.
+panel.delete.hasTable = This link now has a table in the drawing, so it was not deleted.
+panel.delete.skipped = Links not deleted because they now have a table in the drawing: {0}.
+
+# --- zapis raportu ---
+panel.report.textFiles = Text files (*.txt)
+panel.report.saved = Saved:\n{0}\n\nYou can send this file to the person helping you with the problem.
+panel.report.error = Could not save the file:\n{0}
+
+# --- panel LT: połączenie z AutoCAD ---
+panel.cad.notConnected = No connection to AutoCAD. Open the panel with the {0} command.
+panel.cad.closed = AutoCAD has been closed.
+panel.cad.busy = Finish or cancel (Esc) the current AutoCAD command first.
+panel.cad.sendFailed = Could not send the command to AutoCAD.
+panel.cad.notAccepted = AutoCAD did not accept the command. Finish or cancel (Esc) the current command and try again.
+panel.cad.otherNotSaved = You switched to another drawing. Nothing was saved.
+panel.cad.otherNotDeleted = You switched to another drawing. Nothing was deleted.
+panel.cad.writeStopped = Saving stopped in AutoCAD (error or Esc). See the command line for details.
+panel.cad.deleteStopped = Deleting stopped in AutoCAD. See the command line for details.
+
+# --- powiadomienie po otwarciu rysunku: zdania łączone przecinkiem, na końcu kropka ---
+panel.notify.changed[one] = {0} table has new data in Excel
+panel.notify.changed[other] = {0} tables have new data in Excel
+panel.notify.problems[one] = {0} table has a problem with its Excel file
+panel.notify.problems[other] = {0} tables have a problem with their Excel file
+# {0} — ile tabel ponad te wymienione z nazwy
+panel.notify.more = … and {0} more
+panel.notify.show = Show tables
+panel.notify.close = Close
+panel.notify.cadBusy = Finish or cancel (Esc) the current AutoCAD command, then type the TableUp command (for example TU).
+
+# --- nowa wersja ---
+panel.version.title = TableUp — new version
+panel.version.update = Update…
+# {0} nowa wersja, {1} zainstalowana
+panel.version.text = A new version of TableUp is available: {0} (you have {1}).\nSave your drawings, close AutoCAD and click “{@panel.version.update}”.
+panel.version.seeWindow = A new version of TableUp is available: {0}. Open the TableUp window to update.
+panel.version.installerError = Could not start the installer:\n{0}
+
+# --- pasek postępu ---
+panel.progress.reading = Reading data from Excel…
+panel.progress.writing = Updating tables in the drawing…
+# {0} z {1}: która tabela z ilu
+panel.progress.count = {0} of {1}
+
+# --- program ---
+panel.app.error = An error occurred:\n{0}\n\nDetails: %TEMP%\\tableup_error.txt
+panel.app.fileNotFound = Excel file not found:\n{0}
+panel.app.openFailed = Could not open the file in Excel:\n{0}

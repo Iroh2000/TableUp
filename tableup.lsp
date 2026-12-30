@@ -63,7 +63,7 @@
 
 ;; Wybór języka: nil = zawsze polski (tłumaczenie programu jeszcze niepełne), T = według plików language*.txt.
 ;; Włączać razem z Lang.ChoiceEnabled w src\TableUp\Lang.cs.
-(setq *tup-langchoice* nil)
+(setq *tup-langchoice* T)
 
 (setq *tup-texts* '(
   (err            "\nBłąd: {0}"

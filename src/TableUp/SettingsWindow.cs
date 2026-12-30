@@ -68,6 +68,10 @@ public sealed class SettingsWindow : Window
 
         var root = new StackPanel { Margin = new Thickness(22, 18, 22, 18) };
 
+        root.Children.Add(Section(Lang.S("settings.language.section")));
+        root.Children.Add(_language);
+        root.Children.Add(Hint(Lang.S("settings.language.hint")));
+
         root.Children.Add(Section(Lang.S("settings.theme")));
         foreach (var (key, name) in Skins.Colors) _theme.Items.Add(ThemeItem(key, Lang.S(name)));
         var themeRow = new WrapPanel();
@@ -183,6 +187,8 @@ public sealed class SettingsWindow : Window
         Pick(_imgFog, fog <= 75 ? "70" : fog <= 88 ? "85" : "93");
         int i = Array.IndexOf(Scales, Settings.Scale);
         _scale.SelectedIndex = i >= 0 ? i : 1;
+        Pick(_language, Lang.ReadChoice());
+        _language.HorizontalAlignment = HorizontalAlignment.Left;
         Pick(_decimal, Settings.Decimal);
         _changes.IsChecked = Settings.ShowChanges;
         _notify.IsChecked = Settings.Notify;
@@ -199,6 +205,7 @@ public sealed class SettingsWindow : Window
         Settings.SetCrop("header", _cropHeader); Settings.SetCrop("window", _cropWindow);
         if (int.TryParse(Key(_imgFog), out int fogv)) Settings.ImageFog = fogv;
         Settings.Scale = Scales[Math.Max(0, _scale.SelectedIndex)];
+        if (Key(_language) != Lang.ReadChoice()) LanguageChanged = Lang.SaveChoice(Key(_language));
         Settings.Decimal = Key(_decimal);
         Settings.ShowChanges = _changes.IsChecked == true;
         Settings.Notify = _notify.IsChecked == true;
@@ -331,6 +338,13 @@ public sealed class SettingsWindow : Window
     /// <summary>Zmieniono komendę — działa po ponownym uruchomieniu AutoCAD (LISP / wtyczka czytają command.txt przy wczytaniu).</summary>
     public bool CommandChanged { get; private set; }
 
+    /// <summary>Zmieniono język — działa po ponownym uruchomieniu AutoCAD: panel i wstążka biorą napisy przy tworzeniu,
+    /// zmiana od razu dałaby mieszankę języków.</summary>
+    public bool LanguageChanged { get; private set; }
+
+    // nazwy języków zawsze we własnym języku — żeby dało się wrócić, gdy ktoś wybierze nieznany
+    readonly ComboBox _language = Combo((Lang.Auto, Lang.S("settings.language.auto")), ("pl", "Polski"), ("en", "English"));
+
     /// <summary>Podpowiedź pod polem komendy: błąd (czerwony), skrót z pgp (żółty), zmiana po restarcie AutoCAD.</summary>
     void CheckCmd()
     {
@@ -384,11 +398,15 @@ public static class WhatsNew
     public static string FilePath()
     {
         foreach (var dir in new[] { Settings.Dir, AppContext.BaseDirectory })
-        {
-            var f = Path.Combine(dir, "ZMIANY.txt");
-            if (File.Exists(f)) return f;
-        }
+            if (FileIn(dir) is var f && File.Exists(f)) return f;
         return "";
+    }
+
+    /// <summary>Opis zmian w folderze: po angielsku CHANGES.txt, a gdy go nie ma (starsze wydanie) — ZMIANY.txt.</summary>
+    public static string FileIn(string dir)
+    {
+        var en = Path.Combine(dir, "CHANGES.txt");
+        return Lang.Current != "pl" && File.Exists(en) ? en : Path.Combine(dir, "ZMIANY.txt");
     }
 
     /// <summary>Tekst zmian nowszych niż `from` (np. "1.4.15"); pusty, gdy nic albo brak pliku.</summary>

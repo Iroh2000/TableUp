@@ -1,0 +1,50 @@
+# Problemy z plikiem Excel (ExcelError.cs, ExcelOpen.cs, Links.cs)
+# Para: klucz — krótko, małą literą, bez kropki (znacznik w liście); klucz.action — co zrobić (podpowiedź, okno, linia poleceń)
+
+errors.noAccess = no access to the file
+errors.noAccess.action = You do not have permission to read this file. Check the folder permissions or ask the owner of the folder.
+errors.locked = file is in use by another program
+errors.locked.action = Another program is blocking the file at the moment (for example, it is being saved or synchronized). Try again in a moment (↻).
+errors.read = cannot read the file
+errors.corrupted = file is damaged
+errors.corrupted.action = The file cannot be read: it is damaged or is not an Excel file (.xlsx). Open it in Excel. If Excel offers to repair it, accept and save the file.
+errors.empty = file is empty (0 bytes)
+errors.empty.action = There is no data in the file. Usually this means that copying or synchronization was interrupted. Check whether there is a good copy in the folder.
+
+# --- inny format ---
+errors.password = file is password-protected
+errors.password.action = The file cannot be read because it needs a password to open. Open it in Excel, remove the password (File → Info → Protect Workbook → Encrypt with Password, leave the box empty) and save the file. A protected sheet or a password needed only for editing is not a problem.
+errors.oldXls = old .xls format
+errors.oldXls.action = TableUp reads only .xlsx and .xlsm files. Open the file in Excel, save it as “Excel Workbook (*.xlsx)”, then click “{@main.relocate}” and select the new file.
+errors.xlsb = .xlsb format
+errors.xlsb.action = TableUp does not read binary workbooks (.xlsb). Open the file in Excel, save it as “Excel Workbook (*.xlsx)”, then click “{@main.relocate}” and select the new file.
+errors.notExcel = not an Excel file
+errors.notExcel.action = This is a ZIP archive, not an Excel workbook. Click “{@main.relocate}” and select the correct file.
+
+# --- pliku nie ma ---
+errors.notFound = file not found
+errors.notFound.action = Click “{@main.relocate}” or “{@main.browse}” and select the file.
+# {0} rozszerzenie z kropką
+errors.onlyOldFormat = only an {0} version exists
+# {0} nazwa pliku z łącza, {1} plik znaleziony obok
+errors.onlyOldFormat.action = The file “{0}” is missing, but “{1}” is in the same folder. TableUp reads only .xlsx and .xlsm files. Open “{1}” in Excel and save it as “Excel Workbook (*.xlsx)” under the old name “{0}”. The table will then reconnect by itself.
+errors.otherExtension = file now has the extension {0}
+errors.otherExtension.action = The file “{0}” is missing, but “{1}” is in the same folder. Click “{@main.relocate}” or “{@main.browse}” and select it.
+errors.networkFolder = network folder not available
+errors.networkFolder.action = No connection to {0}. Check the network / VPN and try again (↻).
+errors.drive = drive {0} not available
+errors.drive.action = Drive {0} is not connected on this computer. Connect it (network / VPN) and try again (↻), or select the file in another location.
+
+# --- arkusz i zakres ---
+errors.noSheet = sheet not found
+errors.noSheet.action = There is no sheet “{0}” in the file (it was renamed or deleted). Open the table in the editor and choose a sheet.
+# linia poleceń CAD
+errors.noSheetNamed = sheet not found: {0}
+errors.badRange = invalid range: {0}
+
+# --- tabela bez nazwy łącza: {0} uchwyt w rysunku albo main.newLink.handle ---
+errors.unnamedTable = table {0}
+
+# --- Otwórz w Excelu ---
+errors.excelStart = Could not start Excel.
+errors.excelNoSheet = There is no sheet “{0}” in the file.

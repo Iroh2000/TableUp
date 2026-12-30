@@ -21,7 +21,15 @@ public static partial class Setup
     const string FullRoot = @"Software\Autodesk\AutoCAD";
     const string UninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\TABLEUP";
     // instrukcja: przycisk "Instrukcja" we wtyczce; cuix: karta wstążki i pasek narzędzi w LT (LISP wczytuje go przez vla-Load)
-    static readonly string[] Files = ["TableUp.exe", "tableup.lsp", "INSTRUKCJA.txt", "ZMIANY.txt", "TABLEUP_LT.cuix"];
+    static readonly string[] Files = ["TableUp.exe", "tableup.lsp", "INSTRUKCJA.txt", "ZMIANY.txt", "MANUAL.txt", "CHANGES.txt", "TABLEUP_LT.cuix"];
+
+    /// <summary>Menu (cuix) w języku instalacji: obok pliku polskiego leży wersja "_en" z tymi samymi identyfikatorami.
+    /// W folderze instalacji zawsze pod nazwą podstawową — inaczej AutoCAD miałby dwa menu.</summary>
+    static string MenuSource(string path)
+    {
+        var en = Path.Combine(Path.GetDirectoryName(path)!, Path.GetFileNameWithoutExtension(path) + "_en.cuix");
+        return Lang.Current != "pl" && File.Exists(en) ? en : path;
+    }
 
     public static string InstallDir => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TABLEUP");
     public static string SourceDir => AppContext.BaseDirectory.TrimEnd('\\');
@@ -194,7 +202,7 @@ public static partial class Setup
 
     /// <param name="plugin">pełny AutoCAD 2021+: wtyczka w procesie AutoCAD zamiast LISP + okna exe (LT bez zmian)</param>
     /// <returns>"" albo co się nie udało przy usuwaniu poprzedniego programu (TableUp jest wtedy zainstalowany)</returns>
-    public static string Install(Action<string> progress, string command, bool plugin)
+    public static string Install(Action<string> progress, string command, bool plugin, string language)
     {
         // pierwsza instalacja (także bez poprzedniego programu): pasek narzędzi przy wstążce schowany — FirstRunToolbar we wtyczce
         bool fresh = InstalledVersion() == null && !OldInstalled();
@@ -207,6 +215,7 @@ public static partial class Setup
             if (!File.Exists(settings)) File.WriteAllText(settings, "decimal=windows\r\n");
         }
         File.WriteAllText(CommandFile, command.Trim().ToUpperInvariant());
+        Lang.SaveChoice(language);
         // aktualizacja: zapamiętaj, z której wersji — okno "Co nowego" pokaże zmiany od niej (Settings.UpdatedFrom)
         var before = InstalledVersion();
         if (before != null && before < ThisVersion) File.WriteAllText(Path.Combine(InstallDir, "updated_from.txt"), Show(before));
@@ -217,7 +226,7 @@ public static partial class Setup
             progress(Lang.S("setup.progress.copy", f));
             var src = Path.Combine(SourceDir, f);
             if (!File.Exists(src)) throw new FileNotFoundException(Lang.S("setup.error.missingFile", src));
-            File.Copy(src, Path.Combine(InstallDir, f), true);
+            File.Copy(f.EndsWith(".cuix") ? MenuSource(src) : src, Path.Combine(InstallDir, f), true);
         }
         File.WriteAllText(Path.Combine(InstallDir, "version.txt"), Show(ThisVersion));
         File.WriteAllText(Path.Combine(InstallDir, "label.txt"), AppInfo.Label);   // np. "1.5.0-test" — do pokazania (InstalledLabel)
@@ -260,6 +269,7 @@ public static partial class Setup
             // kopiowany PO WriteBundle, żeby czyszczenie starych plików wtyczki tam (gdy !p8) go nie usunęło
             var cui20Src = Path.Combine(SourceDir, PluginDir, "TABLEUP.cuix");
             bool cui20 = File.Exists(cui20Src);
+            cui20Src = MenuSource(cui20Src);
             WriteBundle(p8, p48, cui20);
             if (cui20 && !p8) File.Copy(cui20Src, Path.Combine(BundleContents, "TABLEUP.cuix"), true);
             foreach (var pk in FullProfileKeys())
@@ -305,7 +315,7 @@ public static partial class Setup
                         dirs.AddRange(Directory.GetDirectories(rel).Select(l => Path.Combine(l, "Support")).Where(Directory.Exists));
         }
         catch { }
-        var cui = Path.Combine(SourceDir, PluginDir, "TABLEUP.cuix");
+        var cui = MenuSource(Path.Combine(SourceDir, PluginDir, "TABLEUP.cuix"));
         foreach (var d in dirs)
         {
             try { var copy = Path.Combine(d, "TABLEUP.cuix"); if (File.Exists(copy) && File.Exists(cui)) File.Copy(cui, copy, true); } catch { }
@@ -317,7 +327,8 @@ public static partial class Setup
     {
         Directory.CreateDirectory(dst);
         foreach (var f in Directory.GetFiles(Path.Combine(SourceDir, srcDir)))
-            File.Copy(f, Path.Combine(dst, Path.GetFileName(f)), true);
+            if (!f.EndsWith("_en.cuix", StringComparison.OrdinalIgnoreCase))
+                File.Copy(f.EndsWith(".cuix", StringComparison.OrdinalIgnoreCase) ? MenuSource(f) : f, Path.Combine(dst, Path.GetFileName(f)), true);
     }
 
     // ---------- usuwanie ----------

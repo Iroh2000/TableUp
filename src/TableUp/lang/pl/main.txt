@@ -240,7 +240,9 @@ main.delete.link = 🗑  Usuń łącze
 main.delete.undo = ↶  Nie usuwaj
 main.delete.tip = usuń tabelę z rysunku albo tylko jej połączenie z Excelem
 main.delete.title = Usuń tabelę
-main.delete.ask = „{0}”\n\nTAK — usuń tabelę z rysunku (razem z połączeniem)\nNIE — zostaw tabelę, usuń tylko połączenie z Excelem\n\nZmiana zostanie wykonana po „{@main.save}”.
+main.delete.table = Usuń tabelę
+main.delete.unlink = Zostaw tabelę, usuń połączenie
+main.delete.ask = „{0}”\n\nUsunąć tabelę z rysunku razem z połączeniem czy tylko odłączyć ją od Excela?\n\nZmiana zostanie wykonana po „{@main.save}”.
 main.insert = 📍  Wstaw do rysunku
 main.insert.tip = zapisz i wstaw tabelę tego połączenia (standardowa tabela DATALINK) — CAD zapyta o punkt
 main.cancel.tip = zamknij okno (zapyta, jeśli są niezapisane zmiany)
@@ -271,6 +273,9 @@ main.saved.recreated[one] = {0} tabela utworzona od nowa
 main.saved.recreated[few] = {0} tabele utworzone od nowa
 main.saved.recreated[many] = {0} tabel utworzonych od nowa
 main.undo.new = Nowe połączenie — żeby je odrzucić, użyj „{@main.delete}”
-main.undo.tooLate = Zmiany tej tabeli są już zapamiętane — „{@main.cancel}” → „Nie” zamyka okno bez zapisu
+main.undo.tooLate = Zmiany tej tabeli są już zapamiętane — aby je odrzucić, kliknij „{@main.cancel}” i nie zapisuj
 main.undo.nothing = Nie ma czego cofać
 main.undo.done = Cofnięto zmiany tabeli
+
+# zapis ustawień ze zmianą języka
+main.settings.savedLanguage = Zapisano ustawienia · język zmieni się po ponownym uruchomieniu AutoCAD

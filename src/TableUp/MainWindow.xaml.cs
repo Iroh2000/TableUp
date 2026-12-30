@@ -374,7 +374,8 @@ public partial class MainWindow : Window
         if (Settings.Separators() != oldSep) ReloadExcel(force: true);   // inne liczby w podglądzie i w porównaniu z rysunkiem
         RebuildList();
         UpdateChanges(View.Selection);
-        ShowToast(w.CommandChanged ? Lang.S("main.settings.savedCommand", CommandName.Current) : Lang.S("main.settings.saved"), Toast.Kind.Ok);
+        ShowToast(w.LanguageChanged ? Lang.S("main.settings.savedLanguage") : w.CommandChanged ? Lang.S("main.settings.savedCommand", CommandName.Current)
+                  : Lang.S("main.settings.saved"), Toast.Kind.Ok);
     }
 
     /// <summary>Zmiana wielkości interfejsu: okno rośnie / maleje w tej samej proporcji (w granicach ekranu),
@@ -689,7 +690,7 @@ public partial class MainWindow : Window
     void UpdateHide_Click(object sender, RoutedEventArgs e) => UpdateBar.Visibility = Visibility.Collapsed;
 
     void UpdateNews_Click(object sender, RoutedEventArgs e) =>
-        WhatsNew.Show(this, AppInfo.Number.ToString(), _dark, System.IO.Path.Combine(_updateFrom, "ZMIANY.txt"));
+        WhatsNew.Show(this, AppInfo.Number.ToString(), _dark, WhatsNew.FileIn(_updateFrom));
 
     void UpdateRun_Click(object sender, RoutedEventArgs e)
     {
@@ -1073,11 +1074,10 @@ public partial class MainWindow : Window
         if (it.Remove != "") { it.Remove = ""; Select(it); return; }
         if (it.IsNew) { _items.Remove(it); _current = null; SelectNext(); return; }
         if (it.Orphan) { it.Delete = !it.Delete; Select(it); return; }
-        var r = MessageBox.Show(this,
-            Lang.S("main.delete.ask", it.Title),
-            Lang.S("main.delete.title"), MessageBoxButton.YesNoCancel, MessageBoxImage.Question, MessageBoxResult.Cancel);
-        if (r == MessageBoxResult.Cancel) return;
-        it.Remove = r == MessageBoxResult.Yes ? "table" : "unlink";
+        int r = AskWindow.Show(this, Lang.S("main.delete.title"), Lang.S("main.delete.ask", it.Title), _dark,
+                               Lang.S("main.delete.table"), Lang.S("main.delete.unlink"), Lang.S("main.cancel"));
+        if (r is not (0 or 1)) return;
+        it.Remove = r == 0 ? "table" : "unlink";
         SelectNext();
     }
 

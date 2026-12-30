@@ -25,7 +25,7 @@ public static class Lang
 {
     /// <summary>Wybór języka włączony? Dopóki tłumaczenie niepełne — false: program zawsze po polsku, bez względu na language.txt i Windows
     /// (inaczej byłaby mieszanka języków). Po włączeniu testy wymagają pełnego słownika angielskiego.</summary>
-    public static readonly bool ChoiceEnabled = false;
+    public static readonly bool ChoiceEnabled = true;
 
     public const string Default = "pl";
     public const string Auto = "auto";
@@ -95,6 +95,8 @@ public static class Lang
             var f = ChoiceFile(dir);
             Directory.CreateDirectory(Path.GetDirectoryName(f)!);
             File.WriteAllText(f, Valid(choice));
+            // wynik "auto" dla LISP: tableup.lsp nie powtarza zasady (Windows, rejestr), tylko czyta gotowe słowo
+            File.WriteAllText(Path.Combine(Path.GetDirectoryName(f)!, "language_auto.txt"), AutoLanguage.Value);
             return true;
         }
         catch { return false; }

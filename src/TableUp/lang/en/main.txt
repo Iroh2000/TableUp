@@ -1,0 +1,257 @@
+# Duże okno: MainWindow.xaml, MainWindow.xaml.cs, MainWindow.Relocate.cs, SheetView.cs
+
+# --- wspólne nazwy przycisków (odwołują się do nich też inne części — nie zmieniać kluczy) ---
+main.browse = Browse
+main.relocate = Change file location…
+main.fixRange = Fix range
+main.fitRange = Fit range
+main.save = Save
+main.cancel = Cancel
+
+# --- nagłówek okna ---
+main.windowTitle = TableUp — Excel links
+main.menu.tip = Show / hide the list of tables
+main.settings.tip = Settings
+main.theme.tip = Light / dark theme
+main.theme.toLight = Dark theme. Click to switch to light.
+main.theme.toDark = Light theme. Click to switch to dark.
+main.maximize.tip = Maximize
+main.restore.tip = Restore window size
+main.close.tip = Close
+main.testVersion.tip = Test version: for checking only, please do not share it
+# podtytuł: "12 active, 1 broken, 2 unused links · ⟳ 3 to update · ✓ updated 2 (5 cells)"
+main.count.active[one] = {0} active
+main.count.active[other] = {0} active
+main.count.broken[one] = {0} broken
+main.count.broken[other] = {0} broken
+main.count.stale = ⟳ {0} to update
+main.count.updated = ✓ updated {0} ({1})
+main.singleMode = editing a link
+
+# --- liczby ---
+main.tables[one] = {0} table
+main.tables[other] = {0} tables
+main.orphans[one] = {0} unused link
+main.orphans[other] = {0} unused links
+main.cells[one] = {0} cell
+main.cells[other] = {0} cells
+main.rows[one] = {0} row
+main.rows[other] = {0} rows
+main.cols[one] = {0} column
+main.cols[other] = {0} columns
+
+# --- pasek nowej wersji ---
+main.update.available = A new version of TableUp is available: {0} (you have {1}). Close AutoCAD before updating.
+main.update.news = What's new
+main.update.run = Update…
+main.update.run.tip = Start the installer of the new version (close AutoCAD before updating)
+main.update.hide.tip = Hide until you open the window again
+main.update.waiting = The installer is waiting. Save your drawings, then close this window and AutoCAD. The update will install by itself.
+
+# --- lista tabel ---
+main.search.hint = Search links…
+main.newLink = New link
+# nazwa nowego połączenia (DATALINK) — trafia do rysunku
+main.newLink.name = New link {0}
+# w nazwie zastępczej "table (new)", gdy pole nazwy jest puste (errors.unnamedTable)
+main.newLink.handle = (new)
+main.relocate.tip = Excel files used in the drawing: choose the new location or new name of a file, for all its tables at once
+main.updateAll = Update all
+main.updateAll.tip = Update all tables in the drawing with data from Excel and close the window
+main.list.noSheet = (no sheet)
+main.list.orphans = ⚠ UNUSED LINKS (NO TABLE)
+main.list.restore = restore
+main.list.deleteAll = 🗑 delete all ({0})
+main.list.deleteAll.tip = Data links with no table in the drawing: left over after copying tables, or created for later use.\nThey are deleted when you click “{@main.save}”.
+main.list.empty = No tables linked to Excel.
+main.list.notFound = Nothing found.
+main.row.saveOne.tip = Save only this table to the drawing now (other changes wait for “{@main.save}” or “OK”)
+main.row.updateOne.tip = Update only this table with data from Excel now
+main.row.show.tip = Show this table in the drawing (then press Enter to return to this window)
+main.row.orphan.tip = Unused link (no table in the drawing): {0} · {1} · {2}\nClick to open it. You can insert the table or delete the link.
+
+# --- plakietki na liście ---
+main.chip.toDelete = to be deleted
+main.chip.toUnlink = to be unlinked
+main.chip.newNoFile = new · choose a file
+main.chip.new = new · {0}
+main.chip.found = 💡 file found
+main.chip.found.tip = The linked file is missing, but TableUp found a file with the same sheets:\n{0}\nOpen the table and click “{@main.found.connect}”.
+main.chip.edited = edited
+main.chip.shifted = ⚠ moved → {0}
+main.chip.shifted.tip = The table has moved in Excel ({0}): it is now in {1}, but the link points to {2}.\nOpen it and click “{@main.fixRange}”.
+main.chip.bigger = ⚠ {0} → larger
+main.chip.bigger.tip = The table has grown in Excel: the range is {0}, but the table takes up {1}.\nOpen it and click “{@main.fitRange}”.
+main.chip.smaller = ⚠ {0} → smaller
+main.chip.smaller.tip = The table has shrunk in Excel: the range is {0}, but the table takes up {1}.\nOpen it and click “{@main.fitRange}”.
+main.chip.alsoStale = The data in Excel has changed too.
+main.chip.stale = ⟳ Changed in Excel
+main.chip.stale.tip = The data in Excel is different from the table in the drawing.\nClick ⟳ to update this table.
+main.chip.staleCount = ⟳ Changed in Excel · {0}
+main.chip.staleCount.tip = The data in Excel is different from the table in the drawing ({0}).\nClick ⟳ to update this table.
+main.chip.recreated = ✓ recreated
+main.chip.recreated.tip = The table was recreated (file, sheet or range changed).
+main.chip.noChanges = ✓ no changes
+main.chip.noChanges.tip = Saved. The data was already up to date.
+main.chip.updated = ✓ updated · {0}
+main.chip.updated.tip[one] = Saved: {0} cell changed.
+main.chip.updated.tip[other] = Saved: {0} cells changed.
+main.chip.orphan = no table
+
+# --- plik Excel ---
+main.label.name = LINK NAME
+main.label.file = EXCEL FILE
+main.file.none = no file selected
+main.file.pick = Click “{@main.browse}” to choose an Excel file
+main.file.pickFirst = Choose an Excel file first (“{@main.browse}”).
+main.file.pickAllFirst = Choose an Excel file, sheet and range first.
+main.file.relative = relative path · {0}
+main.file.loading = Reading the Excel file…
+main.file.reloaded = Excel file read again
+main.file.type = Excel files
+main.file.openFailed = Could not open the file:\n{0}\n\n{1}
+main.file.readFailed = Could not read the file:\n{0}
+main.openExcel = Open in Excel
+main.openExcel.tip = Open the file in Excel at this sheet, with the table range selected (when you save in Excel, the preview here refreshes by itself)
+main.openExcel.failed = Could not open the file in Excel:\n{0}
+main.browse.tip = Choose an Excel file (you can also drag a file into the window)
+main.recent.tip = Recent Excel files
+main.recent.none = no recent files
+main.drop.notExcel = “{0}” is not an .xlsx or .xlsm file.
+main.drop.saveAsXlsx = Open it in Excel and save it as “Excel Workbook (*.xlsx)”.
+main.drop.onlyXlsx = TableUp reads only .xlsx and .xlsm files.
+
+# --- znaleziony plik (stary zniknął) ---
+main.found.text = 💡 Found the file “{0}”. It has all the sheets you need.
+main.found.textFolder = 💡 Found the file “{0}” (folder: {1}). It has all the sheets you need.
+main.found.usedBy[one] = The old file is used by {0} table.
+main.found.usedBy[other] = The old file is used by {0} tables.
+main.found.connect = Reconnect
+main.found.connectAll = Reconnect in all tables
+main.found.connectAll.tip = Use the found file in all tables that were linked to the old file (click “{@main.save}” or “OK” to save)
+main.found.connectOne = Only in this table
+main.found.connectOne.tip = Use the found file only in this table. Other tables linked to the old file do not change.
+
+# --- zmiana lokalizacji pliku ---
+main.move.title = Change file location
+main.move.noSheet = The file “{0}” has no sheet named “{1}”.\n\nNothing was changed.
+main.move.noSheets = The file “{0}” does not have the sheets used by the tables:\n{1}\n\nNothing was changed.
+main.move.missingSheets = These sheets are missing in the file “{0}”:\n{1}
+main.move.keep[one] = {0} table that uses these sheets will not change.
+main.move.keep[other] = {0} tables that use these sheets will not change.
+main.move.askRest[one] = Change the file for the remaining {0} table?
+main.move.askRest[other] = Change the file for the remaining {0} tables?
+main.move.sameFile[one] = The same file ({1}) is used by {0} other link.
+main.move.sameFile[other] = The same file ({1}) is used by {0} other links.
+main.move.askAll = Change the file to “{0}” in all of them?\n(Sheets and ranges stay the same.)
+
+# --- okno "Pliki Excel w rysunku" ---
+main.files.title = Excel files in the drawing
+main.files.intro = Excel files used by the tables in this drawing. If a file was moved or renamed, click “{@main.files.change}” and select it: all tables linked to it will use the new file (sheets and ranges stay the same). Click “{@main.save}” or “OK” in the main window to save.
+main.files.close = Close
+main.files.none = There are no links to Excel files in the drawing.
+main.files.notFound = {0}  — file not found
+main.files.found = 💡 found: {0}  ({1})
+main.files.useFound = Use found file
+main.files.change = Change…
+main.files.newPlace = New location of {0}
+main.files.marked[one] = 🗑 {0} unused link will be deleted when you click “{@main.save}” or “OK”.
+main.files.marked[other] = 🗑 {0} unused links will be deleted when you click “{@main.save}” or “OK”.
+main.files.deleteOrphans[one] = 🗑 Delete {0} unused link
+main.files.deleteOrphans[other] = 🗑 Delete {0} unused links
+main.files.deleteOrphans.tip = Data links whose tables are no longer in the drawing (left over after copying). They are deleted when you click “{@main.save}” or “OK”.
+
+# --- arkusz, zakres, podgląd ---
+main.label.sheet = SHEET
+main.label.range = RANGE (you can type it)
+main.label.preview = RANGE AND PREVIEW
+main.newRange = New range
+main.newRange.button = ＋ {@main.newRange}
+main.newRange.active = click the first cell and drag… (Esc)
+main.wholeSheet = Whole sheet
+main.showRange = Show range
+main.hint = drag the handle down / right to add new rows or columns · “{@main.newRange}” = select again · drag / wheel = scroll · Ctrl+wheel = zoom
+main.sheet.readFailed = Could not read the sheet “{0}”:\n\n{1}
+# "selected: 5 rows × 1 column"
+main.selected = selected: {0} × {1}
+main.selected.cols[one] = {0} column
+main.selected.cols[other] = {0} columns
+main.hidden = ⚠ hidden: {0}
+main.hidden.tip = Hidden in Excel (gray and hatched in the preview).\nThey will be VISIBLE in the table in the drawing. The AutoCAD DATALINK works the same way.\nIf you do not want them in the table, delete them in Excel or change the range.
+
+# --- komórki zmienione w Excelu ---
+main.changes.count[one] = ⟳ Cells changed in Excel: {0}
+main.changes.count[other] = ⟳ Cells changed in Excel: {0}
+main.changes.resized = ⟳ The table size has changed in Excel
+main.changes.sizes = in drawing {0} × {1}, in Excel {2} × {3}
+main.changes.current = {0} of {1}: {2}  in drawing: {3}  →  in Excel: {4}
+main.changes.hover = point to a yellow cell or use ‹ › to see the old and new value
+main.changes.fixed = ✓ With the new range, the data matches the table in the drawing. Click “{@main.save}” or “OK”.
+main.changes.prev.tip = Previous changed cell
+main.changes.next.tip = Next changed cell
+main.changes.show = show changes
+main.changes.show.tip = Highlight in yellow the cells that are different in Excel and in the drawing
+# dymek nad komórką: spacje wyrównują oba wiersze (dobrane do szerokości liter Segoe UI)
+main.cell.inDrawing = in drawing:\s\s
+main.cell.inExcel = in Excel:\s\s\s\s\s\s\s
+main.cell.empty = (empty)
+
+# --- tabela przesunięta / większa / mniejsza ---
+main.shift.down[one] = {0} row down
+main.shift.down[other] = {0} rows down
+main.shift.up[one] = {0} row up
+main.shift.up[other] = {0} rows up
+main.shift.right[one] = {0} column right
+main.shift.right[other] = {0} columns right
+main.shift.left[one] = {0} column left
+main.shift.left[other] = {0} columns left
+main.shift.both = {0} and {1}
+main.banner.shifted = ⚠ The table has moved in Excel ({0}): it is now in {1}, but the range points to {2}.
+main.banner.bigger = ⚠ The table in Excel is larger than the range: it takes up {0}, but the range is {1}.
+main.banner.smaller = ⚠ The table in Excel is smaller than the range: it takes up only {0}, but the range is {1}. There are empty rows or columns at the end.
+main.fixRange.tip = Move the range to where the table is now (click “{@main.save}” or “OK” to save)
+main.fitRange.tip = Fit the range to the table in Excel after rows or columns were added or deleted (click “{@main.save}” or “OK” to save)
+main.updateAll.shifted = These tables have moved in Excel:\n\n{0}\n\nBefore updating, open each one and click “{@main.fixRange}”. Otherwise the drawing will get data from the wrong cells.\n\nUpdate anyway?
+
+# --- przyciski na dole ---
+main.delete = Delete
+main.delete.button = 🗑  {@main.delete}
+main.delete.link = 🗑  Delete link
+main.delete.undo = ↶  Do not delete
+main.delete.tip = Delete the table from the drawing, or remove only its link to Excel
+main.delete.title = Delete table
+main.delete.table = Delete table
+main.delete.unlink = Keep table, remove link
+main.delete.ask = “{0}”\n\nDelete the table from the drawing together with its link, or keep the table and remove only the link to Excel?\n\nThe drawing changes only after you click “{@main.save}” or “OK”.
+main.insert = 📍  Insert into drawing
+main.insert.tip = Save and insert the table of this link (a standard DATALINK table). AutoCAD will ask for the insertion point.
+main.cancel.tip = Close the window (it asks first if there are unsaved changes)
+main.save.tip = Save the changes to the drawing and continue (the window returns to the same table)
+main.save.pending = {@main.save} (+{0})
+main.save.current.tip = Saves the current table to the drawing; the window stays open (Ctrl+S)
+main.save.pending.tip[one] = Saves the current table and {0} other change to the drawing; the window stays open (Ctrl+S)
+main.save.pending.tip[other] = Saves the current table and {0} other changes to the drawing; the window stays open (Ctrl+S)
+main.ok.tip = Save everything and close the window
+
+# --- komunikaty ---
+main.noTables = There are no tables linked to Excel in the drawing.\nClick “＋ {@main.newLink}”.
+main.listFailed = Could not read the list of tables:\n{0}
+main.resultFailed = Could not save the result:\n{0}
+main.unsaved = There are unsaved changes ({0}). Save them to the drawing?
+main.settings.saved = Settings saved
+main.settings.savedCommand = Settings saved · the {0} command will work after you restart AutoCAD
+# po zapisie, części łączone znakiem " · "
+main.saved.tables[one] = Saved {0} table
+main.saved.tables[other] = Saved {0} tables
+main.saved.cells[one] = {0} cell changed
+main.saved.cells[other] = {0} cells changed
+main.saved.upToDate = already up to date
+main.saved.recreated[one] = {0} table recreated
+main.saved.recreated[other] = {0} tables recreated
+main.undo.new = This is a new link. To discard it, click “{@main.delete}”.
+main.undo.tooLate = It is too late to undo the changes to this table. To discard all unsaved changes, click “{@main.cancel}” and choose not to save.
+main.undo.nothing = Nothing to undo
+main.undo.done = Changes undone
+
+# zapis ustawień ze zmianą języka
+main.settings.savedLanguage = Settings saved · the language will change after you restart AutoCAD
