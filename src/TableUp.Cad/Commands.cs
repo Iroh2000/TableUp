@@ -204,7 +204,7 @@ public static class Commands
         Dwg.ApplyAll(ed, db, outFn, tables);
         long applyMs = sw.ElapsedMilliseconds;
         // tymczasowe: szukamy, która faza jest wolna na .NET Framework 4.8 (zgłoszone jako dużo wolniejsze niż na .NET 8)
-        ed.WriteMessage($"\nTUPBENCH Excel: {exportMs} ms, Zapis: {applyMs} ms, razem: {exportMs + applyMs} ms ({items.Count} tabel)");
+        Dwg.Log($"czas: Excel {exportMs} ms, zapis {applyMs} ms, razem {exportMs + applyMs} ms ({items.Count} tabel)");
         Panel.Recheck();
     }
 

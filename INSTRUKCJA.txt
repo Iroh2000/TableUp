@@ -53,6 +53,9 @@ kliknij „Więcej informacji” -> „Uruchom mimo to” (program nie ma podpis
 
 AKTUALIZACJA
 ------------
+Jeśli program pobrano z internetu: pobierz nową wersję, rozpakuj cały folder, zamknij AutoCAD, kliknij dwukrotnie
+TableUp.exe i wybierz „Aktualizuj”. Dalej opisany jest wspólny folder na serwerze w firmie.
+
 Gdy na serwerze pojawi się nowa wersja: zamknij AutoCAD, kliknij dwukrotnie TableUp.exe
 z serwera i wybierz „Aktualizuj”.
 

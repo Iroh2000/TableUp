@@ -52,6 +52,9 @@ click “More info” -> “Run anyway” (the program has no digital signature)
 
 UPDATING THE PROGRAM
 --------------------
+If you downloaded TableUp from the internet: download the new version, unpack the whole folder, close AutoCAD,
+double-click TableUp.exe and choose “Update”. The rest of this section is about a shared folder on a company server.
+
 When a new version appears on the server: close AutoCAD, double-click TableUp.exe
 on the server and choose “Update”.
 

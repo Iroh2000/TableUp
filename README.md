@@ -6,7 +6,7 @@ Fast updating of Excel tables in AutoCAD and AutoCAD LT drawings: a replacement 
 
 ![Updating 30 Excel tables: AutoCAD DATALINK 142.7 s, TableUp 1.7 s](docs/img/speed.gif)
 
-> The program interface and the user manual are currently in Polish. An English interface is planned.
+The interface is available in English and Polish.
 
 ## Screenshots
 
@@ -49,19 +49,23 @@ That is about 85 times faster in this test. Measured in AutoCAD 2021 on one comp
 - Windows 10 or 11, 64-bit
 - Excel files in `.xlsx` or `.xlsm` format (`.xls` and `.xlsb` are not supported)
 
-Tested on AutoCAD LT 2027, AutoCAD 2015 and AutoCAD 2021. Current versions have not been tested on AutoCAD 2025 or newer.
+Version 1.6.0 was tested on AutoCAD 2015 and AutoCAD 2021, an earlier version on AutoCAD LT 2027. It has not been tested on AutoCAD 2025 or newer yet.
 
 ## Installation
 
 1. Close AutoCAD.
-2. Run `TableUp.exe` from the complete release folder and click **Zainstaluj** (Install). Administrator rights are not needed.
+2. Run `TableUp.exe` from the complete release folder and click **Install**. Administrator rights are not needed.
 3. Start AutoCAD, open a drawing and type `TU`.
 
 The program is not digitally signed, so Windows may show a SmartScreen warning.
 
-To uninstall, run `TableUp.exe` again and click **Usuń** (Remove).
+To uninstall, run `TableUp.exe` again and click **Uninstall**.
 
-The full manual, in Polish, is in [INSTRUKCJA.txt](INSTRUKCJA.txt). Changes are listed in [ZMIANY.txt](ZMIANY.txt).
+The full manual is in [MANUAL.txt](MANUAL.txt) and the list of changes in [CHANGES.txt](CHANGES.txt). Polish versions: [INSTRUKCJA.txt](INSTRUKCJA.txt), [ZMIANY.txt](ZMIANY.txt).
+
+## Feedback
+
+Tried it? Please [tell us how it went](../../issues/new/choose), even in one sentence and in any language. Do not post confidential drawings: everything there is public.
 
 ## Building
 
