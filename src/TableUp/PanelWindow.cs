@@ -52,7 +52,7 @@ public sealed class PanelWindow : Window, IPanelHost
     {
         _cad = new IntPtr(a.Owner);
         if (_cad != IntPtr.Zero) GetWindowThreadProcessId(_cad, out _cadPid);
-        Title = "TableUp — tabele Excel";
+        Title = Lang.S("panel.window.title");
         WindowStyle = WindowStyle.ToolWindow;
         ShowInTaskbar = false;
         Width = 340; Height = 560; MinWidth = 250; MinHeight = 260;
@@ -239,7 +239,7 @@ public sealed class PanelWindow : Window, IPanelHost
         if (!SendCommand("TABLEUPPANELDO\n"))
         {
             try { File.Delete(ReqFn); } catch { }
-            throw new PanelException("Nie udało się wysłać polecenia do AutoCAD.");
+            throw new PanelException(Lang.S("panel.cad.sendFailed"));
         }
         return id;
     }
@@ -270,11 +270,11 @@ public sealed class PanelWindow : Window, IPanelHost
     {
         for (var t0 = DateTime.Now; DoneState(id) == ""; await Task.Delay(100))
         {
-            if (_cad != IntPtr.Zero && !IsWindow(_cad)) throw new PanelException("AutoCAD został zamknięty.");
+            if (_cad != IntPtr.Zero && !IsWindow(_cad)) throw new PanelException(Lang.S("panel.cad.closed"));
             if ((DateTime.Now - t0).TotalSeconds > 8)
             {
                 try { File.Delete(ReqFn); } catch { }
-                throw new PanelException("AutoCAD nie przyjął polecenia. Zakończ bieżące polecenie (Esc) i spróbuj ponownie.");
+                throw new PanelException(Lang.S("panel.cad.notAccepted"));
             }
         }
     }
@@ -305,11 +305,11 @@ public sealed class PanelWindow : Window, IPanelHost
 
     public string? NotReady()
     {
-        if (_cad == IntPtr.Zero) return "Brak połączenia z AutoCAD — otwórz panel komendą TU.";
-        if (!IsWindow(_cad)) return "AutoCAD został zamknięty.";
-        if (_dwg == "") return "Brak otwartego rysunku.";
+        if (_cad == IntPtr.Zero) return Lang.S("panel.cad.notConnected", CommandName.Current);
+        if (!IsWindow(_cad)) return Lang.S("panel.cad.closed");
+        if (_dwg == "") return Lang.S("panel.status.noDrawing");
         var b = ReadLines(BusyFn);
-        if (b.Length > 0 && b[0].Trim() == "1") return "Zakończ najpierw bieżące polecenie AutoCAD (Esc).";
+        if (b.Length > 0 && b[0].Trim() == "1") return Lang.S("panel.cad.busy");
         return null;
     }
 
@@ -318,26 +318,26 @@ public sealed class PanelWindow : Window, IPanelHost
     public async Task<Dictionary<string, int>> Write(object token, string outFile, Action<string> progress)
     {
         ReadHeader();
-        if (!string.Equals((string)token, _dwg, StringComparison.OrdinalIgnoreCase)) throw new PanelException("Zmieniono rysunek — nic nie zapisano.");
+        if (!string.Equals((string)token, _dwg, StringComparison.OrdinalIgnoreCase)) throw new PanelException(Lang.S("panel.cad.otherNotSaved"));
         try { File.Delete(ProgressFn); } catch { }
         var id = Send("apply", outFile);
         await WaitStart(id);
         string st, prev = "";
         while ((st = DoneState(id)) == "start")
         {
-            if (_cad != IntPtr.Zero && !IsWindow(_cad)) throw new PanelException("AutoCAD został zamknięty.");
+            if (_cad != IntPtr.Zero && !IsWindow(_cad)) throw new PanelException(Lang.S("panel.cad.closed"));
             var pl = ReadLines(ProgressFn);
             if (pl.Length > 0 && pl[0] != prev)
             {
                 prev = pl[0];
                 var p = prev.Split('\t');
                 if (p.Length >= 2 && int.TryParse(p[0], out int i) && int.TryParse(p[1], out int n))
-                    progress($"Zapis w rysunku… {Math.Min(i + 1, n)} z {n}" + (p.Length > 2 && p[2] != "" ? " · " + p[2] : ""));
+                    progress(Lang.S("panel.writing.progress", Math.Min(i + 1, n), n) + (p.Length > 2 && p[2] != "" ? " · " + p[2] : ""));
             }
             await Task.Delay(150);
         }
-        if (st == "other") throw new PanelException("Zmieniono rysunek — nic nie zapisano.");
-        if (st == "error") throw new PanelException("Zapis przerwany w AutoCAD (błąd albo Esc) — szczegóły w linii poleceń.");
+        if (st == "other") throw new PanelException(Lang.S("panel.cad.otherNotSaved"));
+        if (st == "error") throw new PanelException(Lang.S("panel.cad.writeStopped"));
         return PanelTheme.ReadResults(ResultFn);
     }
 
@@ -363,11 +363,11 @@ public sealed class PanelWindow : Window, IPanelHost
         string st;
         while ((st = DoneState(id)) == "start")
         {
-            if (_cad != IntPtr.Zero && !IsWindow(_cad)) throw new PanelException("AutoCAD został zamknięty.");
+            if (_cad != IntPtr.Zero && !IsWindow(_cad)) throw new PanelException(Lang.S("panel.cad.closed"));
             await Task.Delay(100);
         }
-        if (st == "other") throw new PanelException("Zmieniono rysunek — nic nie usunięto.");
-        if (st == "error") throw new PanelException("Usuwanie przerwane w AutoCAD — szczegóły w linii poleceń.");
+        if (st == "other") throw new PanelException(Lang.S("panel.cad.otherNotDeleted"));
+        if (st == "error") throw new PanelException(Lang.S("panel.cad.deleteStopped"));
         if (st == "hastable") return 1;
         if (st.StartsWith("hastable:") && int.TryParse(st[9..], out int n)) return n;
         return 0;

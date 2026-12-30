@@ -24,7 +24,7 @@ public static class Commands
         void Handler(object? s, System.Windows.Threading.DispatcherUnhandledExceptionEventArgs e)
         {
             try { File.AppendAllText(Dwg.Tmp("tableup_error.txt"), DateTime.Now + "\n" + e.Exception + "\n\n"); } catch { }
-            System.Windows.MessageBox.Show(w, "Wystąpił błąd:\n" + e.Exception.Message + "\n\nSzczegóły: %TEMP%\\tableup_error.txt", "TableUp",
+            System.Windows.MessageBox.Show(w, Lang.S("cad.windowError", e.Exception.Message), "TableUp",
                                            System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Warning);
             e.Handled = true;
         }
@@ -116,7 +116,7 @@ public static class Commands
             };
             var w = new MainWindow(args);
             ShowGuarded(w);
-            if (!File.Exists(outFn)) { ed.WriteMessage("\nBrak odpowiedzi z okna TableUp."); break; }
+            if (!File.Exists(outFn)) { ed.WriteMessage("\n" + Lang.S("cad.noAnswer")); break; }
 
             var res = Dwg.ApplyAll(ed, db, outFn, tables);
             if (res.Action is "apply" or "insert")
@@ -128,7 +128,7 @@ public static class Commands
                 ed.Command("_.ZOOM", "_O", en, "");
                 ed.SetImpliedSelection(new[] { en });
                 // Enter = wróć do okna na tej tabeli, Esc = koniec
-                var pr = ed.GetString(new PromptStringOptions("\nTabela pokazana. <Enter> = wróć do okna TableUp, Esc = koniec: ") { AllowSpaces = true });
+                var pr = ed.GetString(new PromptStringOptions("\n" + Lang.S("cad.tableShown")) { AllowSpaces = true });
                 ed.SetImpliedSelection(Array.Empty<ObjectId>());
                 if (pr.Status == PromptStatus.OK) { again = true; selh = en.Handle.ToString(); restore = true; }
             }
@@ -153,7 +153,7 @@ public static class Commands
         if (doc == null) return;
         var handles = PickTables(doc.Editor, "", single: false, allowInteractive: false);
         if (handles.Count == 0) handles = new HashSet<string>(Panel.SelectedHandles(), StringComparer.OrdinalIgnoreCase);
-        if (handles.Count == 0) handles = PickTables(doc.Editor, "\nWybierz tabele do aktualizacji: ", single: false);
+        if (handles.Count == 0) handles = PickTables(doc.Editor, "\n" + Lang.S("cad.pickToUpdate"), single: false);
         if (handles.Count > 0) UpdateTables(handles);
     }
 
@@ -189,10 +189,10 @@ public static class Commands
         var items = LinkItem.ReadList(listFn).Where(i => only == null || only.Contains(i.Handle)).ToList();
         if (items.Count == 0)
         {
-            ed.WriteMessage(only == null ? "\nBrak tabel połączonych z Excelem." : "\nZaznaczone tabele nie są połączone z Excelem.");
+            ed.WriteMessage("\n" + (only == null ? Lang.S("cad.noLinkedTables") : Lang.S("cad.selectedNotLinked")));
             return;
         }
-        ed.WriteMessage($"\nOdświeżanie {items.Count} tabel...");
+        ed.WriteMessage("\n" + Lang.N("cad.refreshing", items.Count));
         var dir = DwgDir();
         var sb = new StringBuilder();
         var sw = System.Diagnostics.Stopwatch.StartNew();
@@ -277,14 +277,14 @@ public static class Commands
         var ed = doc.Editor;
         var h = PickTables(ed, "", single: true, allowInteractive: false).FirstOrDefault()
                 ?? Panel.SelectedHandles().FirstOrDefault()
-                ?? PickTables(ed, "\nWybierz tabelę, której plik Excel otworzyć: ", single: true).FirstOrDefault();
+                ?? PickTables(ed, "\n" + Lang.S("cad.pickToOpen"), single: true).FirstOrDefault();
         if (h == null) return;
         var listFn = Dwg.Tmp("tableup_list.txt");
         Dwg.WriteList(doc.Database, listFn, false, null);
         var it = LinkItem.ReadList(listFn).FirstOrDefault(i => string.Equals(i.Handle, h, StringComparison.OrdinalIgnoreCase));
-        if (it == null) { ed.WriteMessage("\nTa tabela nie jest połączona z Excelem."); return; }
+        if (it == null) { ed.WriteMessage("\n" + Lang.S("cad.tableNotLinked")); return; }
         var path = Args.Resolve(it.File, it.Rel, DwgDir());
-        if (path == "") { ed.WriteMessage($"\nNie znaleziono pliku: {(it.File != "" ? it.File : it.Rel)}. Użyj „Zmień lokalizację pliku…”."); return; }
+        if (path == "") { ed.WriteMessage("\n" + Lang.S("cad.fileNotFound", it.File != "" ? it.File : it.Rel)); return; }
         var err = ExcelOpen.Open(path, it.Sheet, it.Range);
         if (err != "") ed.WriteMessage("\n" + err);
     }

@@ -64,7 +64,7 @@ public sealed class NotifyWindow : Window
 
     readonly System.Windows.Threading.DispatcherTimer _close = new() { Interval = TimeSpan.FromSeconds(14) };
 
-    public NotifyWindow(string title, string text, IntPtr cad, bool dark, Toast.Kind kind, Action? onShow, string button = "Pokaż tabele")
+    public NotifyWindow(string title, string text, IntPtr cad, bool dark, Toast.Kind kind, Action? onShow, string? button = null)
     {
         WindowStyle = WindowStyle.None; AllowsTransparency = true; Background = Brushes.Transparent;
         ShowInTaskbar = false; Topmost = true; ShowActivated = false; ResizeMode = ResizeMode.NoResize;
@@ -76,7 +76,7 @@ public sealed class NotifyWindow : Window
         var stack = new StackPanel { Width = 330 };
         var head = new DockPanel { Margin = new Thickness(0, 0, 0, 6) };
         var x = new Button { Content = "✕", Width = 24, Height = 22, Padding = new Thickness(0), Background = Brushes.Transparent, BorderThickness = new Thickness(0),
-                             Foreground = text2, Cursor = System.Windows.Input.Cursors.Hand, ToolTip = "zamknij" };
+                             Foreground = text2, Cursor = System.Windows.Input.Cursors.Hand, ToolTip = Lang.S("panel.notify.close") };
         x.Click += (_, _) => Close();
         DockPanel.SetDock(x, Dock.Right);
         head.Children.Add(x);
@@ -86,7 +86,7 @@ public sealed class NotifyWindow : Window
         stack.Children.Add(new TextBlock { Text = text, FontSize = 12.5, Foreground = text2, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(12, 0, 0, 10) });
         if (onShow != null)
         {
-            var btn = new Button { Content = button, HorizontalAlignment = HorizontalAlignment.Right, Padding = new Thickness(14, 5, 14, 5),
+            var btn = new Button { Content = button ?? Lang.S("panel.notify.show"), HorizontalAlignment = HorizontalAlignment.Right, Padding = new Thickness(14, 5, 14, 5),
                                    Background = bg, BorderBrush = border, Foreground = fg, Cursor = System.Windows.Input.Cursors.Hand, FontWeight = FontWeights.SemiBold };
             btn.Click += (_, _) => { Close(); onShow(); };
             stack.Children.Add(btn);

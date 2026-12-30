@@ -1,0 +1,125 @@
+# Panel z listą tabel (PanelView.cs, PanelWindow.cs), powiadomienia (Notify.cs, Toast.cs), pasek postępu (ProgressWindow.cs)
+# i komunikaty startowe programu (App.xaml.cs)
+
+panel.window.title = TableUp — tabele Excel
+
+# --- góra panelu ---
+panel.search.hint = Szukaj tabeli, arkusza, pliku…
+panel.updateAll = Aktualizuj wszystko
+panel.updateAll.tip = zaktualizuj wszystkie tabele rysunku danymi z Excela
+panel.new.tip = nowa tabela z Excela: wybierz plik, arkusz i zakres, potem „Wstaw do rysunku”
+# w wąskim panelu zamiast napisów „Edytor…” i „Raport” zostaje sama ikona — podpowiedź musi mówić wszystko
+panel.editor = Edytor…
+panel.editor.tip = otwórz duże okno: podgląd Excela, zakres, nowe połączenie (dwuklik na tabeli)
+panel.reload.tip = odśwież listę i sprawdź Excel
+panel.report = Raport
+panel.report.tip = Raport diagnostyczny — gdy coś nie działa, zapisz jeden plik z dziennikami programu do przesłania
+panel.updateSelected = Aktualizuj zaznaczone ({0})
+# {0} z {1}: ile da się zaktualizować z zaznaczonych
+panel.updateSelected.part = Aktualizuj zaznaczone ({0} z {1})
+panel.updateSelected.tip = zaktualizuj danymi z Excela tylko tabele zaznaczone w rysunku (klik w liście zaznacza, Ctrl+klik dodaje)
+panel.deleteLinks = Usuń łącza bez tabeli ({0})
+panel.deleteLinks.tip = usuń wszystkie łącza DATALINK, które nie mają tabeli w rysunku (najpierw pyta)
+
+# --- wiersz stanu: części łączone znakiem " · " ---
+panel.status.noDrawing = Brak otwartego rysunku.
+panel.status.noTables = W rysunku nie ma tabel połączonych z Excelem.
+panel.status.tables = Tabel: {0}
+panel.status.changed = zmienione w Excelu: {0}
+panel.status.problems = problemy: {0}
+panel.status.noTable = bez tabeli: {0}
+panel.status.checking = sprawdzanie Excela…
+
+# --- lista ---
+panel.group.attention = Wymaga uwagi ({0})
+panel.group.rest = Pozostałe
+panel.row.noTable = łącze DATALINK bez tabeli
+# {0} plik, {1} arkusz, {2} zakres
+panel.row.tip = {0}\narkusz: {1} · zakres: {2}\nKlik — zaznacz w rysunku (Ctrl+klik — dodaj) · dwuklik — otwórz w edytorze
+panel.row.update = Aktualizuj tabelę
+panel.row.update.tip = zaktualizuj tę tabelę danymi z Excela
+panel.row.delete = Usuń łącze
+panel.row.delete.tip = usuń to łącze DATALINK (nie ma tabeli w rysunku)
+panel.row.show = Pokaż w rysunku
+panel.row.show.tip = pokaż tę tabelę w rysunku (powiększ i zaznacz)
+
+# --- plakietki w wierszach (krótko; .short — wąski panel) ---
+panel.chip.problem.tip = Problem z plikiem Excel: {0}
+panel.chip.noTable = bez tabeli
+panel.chip.noTable.tip = Łącze DATALINK bez tabeli w rysunku — otwórz w edytorze, żeby wstawić tabelę, albo usuń krzyżykiem.
+panel.chip.grown = ⚠ {0} → więcej
+panel.chip.grown.short = ⚠ zakres
+panel.chip.grown.tip = W Excelu tabela sięga do {0}. Otwórz w edytorze i „{@main.fitRange}”.
+panel.chip.changed = ⟳ Excel zmieniony
+panel.chip.changedCells = ⟳ Excel zmieniony · {0}
+panel.chip.changed.tip = Dane w Excelu różnią się od tabeli w rysunku. Kliknij ⟳.
+panel.chip.recreated = ✓ utworzona od nowa
+panel.chip.noChanges = ✓ bez zmian
+panel.chip.updated = ✓ zaktualizowano · {0}
+panel.chip.updated.tip = Zapisano w rysunku.
+panel.chip.ok.tip = Dane aktualne.
+
+# --- akcje w panelu ---
+panel.reading = Czytanie danych z Excela…
+panel.readingTables[one] = Czytanie danych z Excela ({0} tabela)…
+panel.readingTables[few] = Czytanie danych z Excela ({0} tabele)…
+panel.readingTables[many] = Czytanie danych z Excela ({0} tabel)…
+panel.writing = Zapis w rysunku…
+panel.writing.progress = Zapis w rysunku… {0} z {1}
+panel.error.write = Błąd zapisu: {0}
+panel.error.show = Nie udało się pokazać tabeli: {0}
+panel.error.delete = Nie udało się usunąć łącza: {0}
+panel.error.new = Nie udało się otworzyć okna nowej tabeli: {0}
+panel.error.editor = Nie udało się otworzyć edytora: {0}
+panel.delete.askOne = Usunąć łącze „{0}”? W rysunku nie ma jego tabeli, inne tabele się nie zmienią.
+panel.delete.askAll = Usunąć wszystkie łącza bez tabeli ({0})? W rysunku nie ma ich tabel, inne tabele się nie zmienią.
+panel.delete.hasTable = To łącze ma już tabelę w rysunku — nie usunięto.
+panel.delete.skipped = Pominięto łącza, które mają już tabelę w rysunku: {0}.
+
+# --- zapis raportu ---
+panel.report.textFiles = Pliki tekstowe (*.txt)
+panel.report.saved = Zapisano:\n{0}\n\nTen plik można wysłać osobie, która pomaga z problemem.
+panel.report.error = Nie można zapisać pliku:\n{0}
+
+# --- panel LT: połączenie z AutoCAD ---
+panel.cad.notConnected = Brak połączenia z AutoCAD — otwórz panel komendą {0}.
+panel.cad.closed = AutoCAD został zamknięty.
+panel.cad.busy = Zakończ najpierw bieżące polecenie AutoCAD (Esc).
+panel.cad.sendFailed = Nie udało się wysłać polecenia do AutoCAD.
+panel.cad.notAccepted = AutoCAD nie przyjął polecenia. Zakończ bieżące polecenie (Esc) i spróbuj ponownie.
+panel.cad.otherNotSaved = Zmieniono rysunek — nic nie zapisano.
+panel.cad.otherNotDeleted = Zmieniono rysunek — nic nie usunięto.
+panel.cad.writeStopped = Zapis przerwany w AutoCAD (błąd albo Esc) — szczegóły w linii poleceń.
+panel.cad.deleteStopped = Usuwanie przerwane w AutoCAD — szczegóły w linii poleceń.
+
+# --- powiadomienie po otwarciu rysunku: zdania łączone przecinkiem, na końcu kropka ---
+panel.notify.changed[one] = {0} tabela ma nowe dane w Excelu
+panel.notify.changed[few] = {0} tabele mają nowe dane w Excelu
+panel.notify.changed[many] = {0} tabel ma nowe dane w Excelu
+panel.notify.problems[one] = {0} tabela ma problem z plikiem Excel
+panel.notify.problems[few] = {0} tabele mają problem z plikiem Excel
+panel.notify.problems[many] = {0} tabel ma problem z plikiem Excel
+# {0} — ile tabel ponad te wymienione z nazwy
+panel.notify.more = … i {0} więcej
+panel.notify.show = Pokaż tabele
+panel.notify.close = zamknij
+panel.notify.cadBusy = Zakończ bieżące polecenie AutoCAD (Esc) i wpisz komendę TableUp (np. TU).
+
+# --- nowa wersja ---
+panel.version.title = TableUp — nowa wersja
+panel.version.update = Aktualizuj…
+# {0} nowa wersja, {1} zainstalowana
+panel.version.text = Jest nowa wersja TableUp {0} (masz {1}).\nZamknij AutoCAD (zapisz rysunki) i kliknij „{@panel.version.update}”.
+panel.version.seeWindow = Jest nowa wersja TableUp {0} — zobacz w oknie TableUp.
+panel.version.installerError = Nie można uruchomić instalatora:\n{0}
+
+# --- pasek postępu ---
+panel.progress.reading = Czytanie danych z Excela…
+panel.progress.writing = Aktualizacja tabel w rysunku…
+# {0} z {1}: która tabela z ilu
+panel.progress.count = {0} z {1}
+
+# --- program ---
+panel.app.error = Wystąpił błąd:\n{0}\n\nSzczegóły: %TEMP%\\tableup_error.txt
+panel.app.fileNotFound = Nie znaleziono pliku Excel:\n{0}
+panel.app.openFailed = Nie można otworzyć pliku w Excelu:\n{0}

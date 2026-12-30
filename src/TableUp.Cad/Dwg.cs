@@ -347,7 +347,7 @@ public static class Dwg
         tb.SuppressRegenerateTable(false);
         tb.RecomputeTableBlock(true);
         Log($"zmienionych: {changed}  bledow: {bad}");
-        if (bad > 0) err?.Invoke($"  Uwaga: nie udało się zapisać {bad} komórek.");
+        if (bad > 0) err?.Invoke("  " + Lang.N("cad.cellsFailed", bad));
         return changed;
     }
 
@@ -355,7 +355,7 @@ public static class Dwg
 
     static string UniqName(Transaction tr, Database db, string? name)
     {
-        if (string.IsNullOrEmpty(name)) name = "Łącze TableUp";
+        if (string.IsNullOrEmpty(name)) name = Lang.S("cad.defaultLinkName");   // tylko nowe łącza; istniejących nie zmieniamy
         var d = DlDict(tr, db);
         var t = name;
         for (int n = 2; d != null && d.Contains(t); n++) t = $"{name} ({n})";
@@ -483,7 +483,7 @@ public static class Dwg
                 var d = DlDict(tr, db);
                 if (d != null && d.Contains(tmp)) DeleteLink(tr, db, d.GetAt(tmp));
                 tr.Commit();
-                ed.WriteMessage($"\n  nie udało się utworzyć tabeli dla „{name}” (sprawdź plik i zakres)");
+                ed.WriteMessage("\n  " + Lang.S("cad.recreateFailed", name));
                 return ObjectId.Null;
             }
             var n = (Table)tr.GetObject(nt, OpenMode.ForWrite);
@@ -526,7 +526,7 @@ public static class Dwg
         var recmap = new Dictionary<string, ObjectId>();
         var results = new List<(string h, int k)>();
         using var pm = data.Count > 1 ? new Autodesk.AutoCAD.Runtime.ProgressMeter() : null;
-        pm?.Start("TableUp: aktualizacja tabel");
+        pm?.Start(Lang.S("cad.progressMeter"));
         pm?.SetLimit(data.Count);
         foreach (var b in data)
         {
@@ -536,7 +536,7 @@ public static class Dwg
             var name = b.Get("NAME");
             if (data.Count > 1 && progress != null)
             {
-                progress($"Zapis w rysunku… {i} z {data.Count}" + (name != "" ? " · " + name : ""));
+                progress(name != "" ? Lang.S("cad.writing.named", i, data.Count, name) : Lang.S("cad.writing", i, data.Count));
                 // pętla jest synchroniczna (API AutoCAD) — bez tego panel nie przemalowałby się przed końcem
                 System.Windows.Forms.Application.DoEvents();
             }
@@ -547,7 +547,7 @@ public static class Dwg
             {
                 if (st == null || st[1] != "ok")
                 {
-                    if (st != null && st[1] != "cancel") { bad++; ed.WriteMessage($"\n  {(name != "" ? name : id)}: {(st.Length > 2 ? st[2] : "błąd")}"); }
+                    if (st != null && st[1] != "cancel") { bad++; ed.WriteMessage($"\n  {(name != "" ? name : id)}: {(st.Length > 2 ? st[2] : Lang.S("cad.error"))}"); }
                 }
                 else if (id.StartsWith('n'))          // nowe połączenie z okna -> nowy DATALINK (tabela dopiero po "Wstaw")
                 {
@@ -629,11 +629,11 @@ public static class Dwg
             tr.Commit();
         }
         if (ok + bad > 0)
-            ed.WriteMessage($"\nZapisano: {ok}, zmienionych komórek: {n}" +
-                            (rec > 0 ? $", tabel utworzonych od nowa (zmiana zakresu/pliku): {rec}" : "") +
-                            (bad > 0 ? $", błędy: {bad}" : ""));
-        if (dels > 0) ed.WriteMessage($"\nUsunięto łączy DATALINK bez tabeli: {dels}");
-        if (rems > 0) ed.WriteMessage($"\nUsunięto / odłączono: {rems}");
+            ed.WriteMessage("\n" + Lang.S("cad.saved", ok, n) +
+                            (rec > 0 ? ", " + Lang.S("cad.saved.recreated", rec) : "") +
+                            (bad > 0 ? ", " + Lang.S("cad.saved.errors", bad) : ""));
+        if (dels > 0) ed.WriteMessage("\n" + Lang.S("cad.deletedLinks", dels));
+        if (rems > 0) ed.WriteMessage("\n" + Lang.S("cad.removed", rems));
 
         var act = action?.Line("ACTION");
         string kind = act != null && act.Length > 1 ? act[1] : "none", tid = act != null && act.Length > 2 ? act[2] : "";
@@ -648,13 +648,13 @@ public static class Dwg
         {
             string lname;
             using (var tr = db.TransactionManager.StartTransaction()) { lname = LinkName(tr, db, target) ?? ""; tr.Commit(); }
-            var pr = ed.GetPoint($"\nPunkt wstawienia tabeli „{lname}”: ");
+            var pr = ed.GetPoint("\n" + Lang.S("cad.insertPoint", lname));
             if (pr.Status == PromptStatus.OK)
             {
                 var wcs = pr.Value.TransformBy(ed.CurrentUserCoordinateSystem);
                 var tb = InsertTable(ed, db, lname, wcs);
-                if (!tb.IsNull) { reopen = tb.Handle.ToString(); ed.WriteMessage("\nTabela wstawiona."); }
-                else ed.WriteMessage("\nNie udało się wstawić tabeli (sprawdź plik Excel i zakres).");
+                if (!tb.IsNull) { reopen = tb.Handle.ToString(); ed.WriteMessage("\n" + Lang.S("cad.inserted")); }
+                else ed.WriteMessage("\n" + Lang.S("cad.insertFailed"));
             }
         }
         return new Outcome(kind, tid, reopen);

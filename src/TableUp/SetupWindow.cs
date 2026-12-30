@@ -12,7 +12,7 @@ public sealed class SetupWindow : Window
     readonly TextBlock _msg = new() { FontSize = 13.5, TextWrapping = TextWrapping.Wrap, Foreground = B("#333"), LineHeight = 20 };
     readonly TextBlock _status = new() { FontSize = 12, Foreground = B("#8A8A96"), Margin = new Thickness(0, 10, 0, 0), TextWrapping = TextWrapping.Wrap };
     readonly StackPanel _buttons = new() { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right };
-    readonly TextBlock _logLink = new() { Text = "Zapisz raport diagnostyczny (do wysłania, gdy coś nie działa)", FontSize = 11.5, Foreground = B("#8A8A96"),
+    readonly TextBlock _logLink = new() { FontSize = 11.5, Foreground = B("#8A8A96"),
                                           Cursor = System.Windows.Input.Cursors.Hand, TextDecorations = TextDecorations.Underline,
                                           Margin = new Thickness(0, 14, 0, 0) };
 
@@ -24,8 +24,12 @@ public sealed class SetupWindow : Window
 
     // pełny AutoCAD 2021+: wbudowany w AutoCAD albo osobne okno (jak w LT) — widoczne tylko, gdy jest wybór
     readonly StackPanel _modePanel = new() { Margin = new Thickness(0, 16, 0, 0), Visibility = Visibility.Collapsed };
-    readonly RadioButton _modeCad = new() { Content = "Wbudowany w AutoCAD (zalecane) — okno działa wewnątrz AutoCAD, szybszy zapis", FontSize = 12.5, Margin = new Thickness(0, 0, 0, 6) };
-    readonly RadioButton _modeWin = new() { Content = "Osobne okno — tak jak w AutoCAD LT", FontSize = 12.5 };
+    readonly RadioButton _modeCad = new() { FontSize = 12.5, Margin = new Thickness(0, 0, 0, 6) };
+    readonly RadioButton _modeWin = new() { FontSize = 12.5 };
+
+    // nagłówki pól; teksty stałe okna ustawia ApplyTexts
+    readonly TextBlock _cmdHead = new() { FontSize = 11, FontWeight = FontWeights.SemiBold, Foreground = B("#9A9AA6"), Margin = new Thickness(0, 0, 0, 5) };
+    readonly TextBlock _modeHead = new() { FontSize = 11, FontWeight = FontWeights.SemiBold, Foreground = B("#9A9AA6"), Margin = new Thickness(0, 0, 0, 6) };
 
     static SolidColorBrush B(string hex) => (SolidColorBrush)new BrushConverter().ConvertFromString(hex)!;
 
@@ -36,7 +40,6 @@ public sealed class SetupWindow : Window
     public SetupWindow(bool waitForCad = false)
     {
         _waitForCad = waitForCad;
-        Title = "TableUp — instalacja";
         Width = 560; SizeToContent = SizeToContent.Height;
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
         ResizeMode = ResizeMode.NoResize;
@@ -58,14 +61,12 @@ public sealed class SetupWindow : Window
 
         var body = new StackPanel { Margin = new Thickness(24, 20, 24, 20) };
         body.Children.Add(_msg);
-        _cmdPanel.Children.Add(new TextBlock { Text = "KOMENDA W AUTOCAD", FontSize = 11, FontWeight = FontWeights.SemiBold, Foreground = B("#9A9AA6"),
-                                               Margin = new Thickness(0, 0, 0, 5) });
+        _cmdPanel.Children.Add(_cmdHead);
         _cmdPanel.Children.Add(_cmdBox);
         _cmdPanel.Children.Add(_cmdHint);
         _cmdBox.TextChanged += (_, _) => UpdateCmdHint();
         body.Children.Add(_cmdPanel);
-        _modePanel.Children.Add(new TextBlock { Text = "PEŁNY AUTOCAD", FontSize = 11, FontWeight = FontWeights.SemiBold, Foreground = B("#9A9AA6"),
-                                                Margin = new Thickness(0, 0, 0, 6) });
+        _modePanel.Children.Add(_modeHead);
         _modePanel.Children.Add(_modeCad);
         _modePanel.Children.Add(_modeWin);
         body.Children.Add(_modePanel);
@@ -80,8 +81,21 @@ public sealed class SetupWindow : Window
         root.Children.Add(body);
         Content = root;
 
-        _sub.Text = "tabele Excel w AutoCAD · wersja " + AppInfo.Label + (AppInfo.IsTest ? "  (WERSJA TESTOWA)" : "");
+        ApplyTexts();
         Refresh();
+    }
+
+    /// <summary>Stałe napisy okna w bieżącym języku. Można wywołać ponownie po zmianie języka, a potem Refresh() — resztę tekstów
+    /// (tytuł, opis, przyciski, podpowiedź komendy) ustawia ono; wpisana komenda i wybrany wariant zostają.</summary>
+    void ApplyTexts()
+    {
+        Title = Lang.S("setup.windowTitle");
+        _sub.Text = AppInfo.IsTest ? Lang.S("setup.subtitleTest", AppInfo.Label) : Lang.S("setup.subtitle", AppInfo.Label);
+        _cmdHead.Text = Lang.S("setup.command.head");
+        _modeHead.Text = Lang.S("setup.mode.head");
+        _modeCad.Content = Lang.S("setup.mode.builtIn");
+        _modeWin.Content = Lang.S("setup.mode.window");
+        _logLink.Text = Lang.S("setup.report.link");
     }
 
     public void Shot(string png) => Dispatcher.BeginInvoke(() =>
@@ -112,19 +126,19 @@ public sealed class SetupWindow : Window
         var dlg = new Microsoft.Win32.SaveFileDialog
         {
             FileName = Diagnostics.DefaultFileName(),
-            Filter = "Pliki tekstowe (*.txt)|*.txt",
+            Filter = Lang.S("setup.report.fileType") + "|*.txt",
             InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory)
         };
         if (dlg.ShowDialog(this) != true) return;
         try
         {
             System.IO.File.WriteAllText(dlg.FileName, Diagnostics.Build());
-            MessageBox.Show(this, "Zapisano:\n" + dlg.FileName + "\n\nTen plik można wysłać osobie, która pomaga z problemem.",
+            MessageBox.Show(this, Lang.S("setup.report.saved", dlg.FileName),
                             "TableUp", MessageBoxButton.OK, MessageBoxImage.Information);
         }
         catch (Exception ex)
         {
-            MessageBox.Show(this, "Nie można zapisać pliku:\n" + ex.Message, "TableUp", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(this, Lang.S("setup.report.saveError", ex.Message), "TableUp", MessageBoxButton.OK, MessageBoxImage.Warning);
         }
     }
 
@@ -134,8 +148,8 @@ public sealed class SetupWindow : Window
         var name = _cmdBox.Text.Trim().ToUpperInvariant();
         var pgp = err == "" ? Setup.PgpConflict(name) : "";
         _cmdHint.Text = err != "" ? "⚠ " + err
-                      : pgp != "" ? $"⚠ W Twoich skrótach AutoCAD (pgp) {name} = {pgp}. Po instalacji {name} otworzy TableUp, a {pgp} trzeba będzie wpisywać pełną nazwą. Wybierz inną nazwę albo zostaw świadomie."
-                      : $"W AutoCAD wpiszesz {name} i otworzy się okno TableUp. Domyślnie: {Setup.DefaultCommand}.";
+                      : pgp != "" ? Lang.S("setup.command.conflict", name, pgp)
+                      : Lang.S("setup.command.hint", name, Setup.DefaultCommand);
         _cmdHint.Foreground = err != "" ? B("#C0392B") : pgp != "" ? B("#B07A00") : B("#8A8A96");
     }
 
@@ -146,9 +160,7 @@ public sealed class SetupWindow : Window
         bool choice = on && Setup.PluginAvailable();
         _modePanel.Visibility = choice ? Visibility.Visible : Visibility.Collapsed;
         if (on && Setup.PluginFilesMissing())
-            _status.Text = (_status.Text == "" ? "" : _status.Text + "\n") +
-                           "⚠ Obok TableUp.exe brakuje folderu „cad” / „cad48”. Pełny AutoCAD dostanie tylko osobne okno — bez karty TableUp na wstążce. " +
-                           "Skopiuj cały folder TableUp i uruchom instalację z niego.";
+            _status.Text = (_status.Text == "" ? "" : _status.Text + "\n") + Lang.S("setup.pluginMissing");
         // Domyślnie zawsze "wbudowany" (karta TABLEUP na wstążce), także przy aktualizacji:
         // wcześniej domyślny był poprzedni wybór, a "Osobne okno" z dawnej instalacji przechodziło po cichu na nowe wersje (u kolegi brak karty).
         if (choice && _modeCad.IsChecked != true && _modeWin.IsChecked != true)
@@ -169,61 +181,61 @@ public sealed class SetupWindow : Window
 
         if (ok.Count == 0 && inst == null)
         {
-            _title.Text = "Wymagany nowszy AutoCAD";
-            _msg.Text = "TableUp działa w AutoCAD LT 2024 lub nowszym (od tej wersji LT obsługuje programy LISP) i w pełnym AutoCAD 2015 lub nowszym.\n\n" +
-                        (lt.Count > 0 ? "Na tym komputerze: " + string.Join(", ", lt.Select(x => x.name)) + ".\n\n" : "Na tym komputerze nie znaleziono AutoCAD.\n\n") +
-                        "Zaktualizuj AutoCAD (np. z konta Autodesk) i uruchom instalację ponownie.";
-            _buttons.Children.Add(Btn("Zamknij", true, Close));
+            _title.Text = Lang.S("setup.unsupported.title");
+            _msg.Text = Lang.S("setup.unsupported.requires") + "\n\n" +
+                        (lt.Count > 0 ? Lang.S("setup.unsupported.found", string.Join(", ", lt.Select(x => x.name))) : Lang.S("setup.unsupported.notFound")) + "\n\n" +
+                        Lang.S("setup.unsupported.advice");
+            _buttons.Children.Add(Btn(Lang.S("setup.close"), true, Close));
             return;
         }
 
         if (inst == null)
         {
-            _title.Text = "Instalacja TableUp";
-            _msg.Text = $"Zostanie zainstalowany TableUp {Setup.ThisLabel} dla: {string.Join(", ", ok)}.\n\n" +
+            _title.Text = Lang.S("setup.install.title");
+            _msg.Text = Lang.S("setup.install.target", Setup.ThisLabel, string.Join(", ", ok)) + "\n\n" +
                         (Setup.OldInstalled()
-                            ? $"Zastąpi poprzedni program UPDTABLE: ustawienia zostaną przeniesione, a stary program usunięty. Zamiast {Setup.OldCommand()} wpiszesz nową komendę.\n"
-                            : "Komenda działa w każdym rysunku od razu po uruchomieniu AutoCAD — bez przeciągania plików.\n") +
-                        "Prawa administratora nie są potrzebne.";
+                            ? Lang.S("setup.install.replacesOld", Setup.OldCommand())
+                            : Lang.S("setup.install.everyDrawing")) + "\n" +
+                        Lang.S("setup.install.noAdmin");
             if (!Setup.HasProfiles())
-                _status.Text = "⚠ AutoCAD nie był jeszcze uruchamiany na tym koncie — uruchom go raz, zamknij i dopiero wtedy instaluj.";
+                _status.Text = Lang.S("setup.install.noProfile");
             ShowCommand(true);
-            _buttons.Children.Add(Btn("Anuluj", false, Close));
-            _buttons.Children.Add(Btn("Zainstaluj", true, () => Run(install: true)));
+            _buttons.Children.Add(Btn(Lang.S("setup.cancel"), false, Close));
+            _buttons.Children.Add(Btn(Lang.S("setup.install"), true, () => Run(install: true)));
             return;
         }
 
         if (Setup.RunningFromInstallDir || inst == mine)
         {
-            _title.Text = "TableUp jest zainstalowany";
-            _msg.Text = $"Na tym komputerze jest TableUp {Setup.InstalledLabel(inst)} (aktualna wersja).\nKomenda w AutoCAD: {Setup.InstalledCommand()}.\n\n" +
-                        (Setup.RunningFromInstallDir ? "Możesz usunąć program z komputera."
-                                                     : "Możesz usunąć program albo zainstalować ponownie — np. żeby zmienić komendę albo gdy przestała działać.");
+            _title.Text = Lang.S("setup.installed.title");
+            _msg.Text = Lang.S("setup.installed.text", Setup.InstalledLabel(inst), Setup.InstalledCommand()) + "\n\n" +
+                        (Setup.RunningFromInstallDir ? Lang.S("setup.installed.canRemove")
+                                                     : Lang.S("setup.installed.canReinstall"));
             if (!Setup.RunningFromInstallDir) ShowCommand(true);
-            _buttons.Children.Add(Btn("Usuń", false, () => Run(install: false)));
-            if (!Setup.RunningFromInstallDir) _buttons.Children.Add(Btn("Zainstaluj ponownie", true, () => Run(install: true)));
-            _buttons.Children.Add(Btn("Zamknij", Setup.RunningFromInstallDir, Close));
+            _buttons.Children.Add(Btn(Lang.S("setup.uninstall"), false, () => Run(install: false)));
+            if (!Setup.RunningFromInstallDir) _buttons.Children.Add(Btn(Lang.S("setup.reinstall"), true, () => Run(install: true)));
+            _buttons.Children.Add(Btn(Lang.S("setup.close"), Setup.RunningFromInstallDir, Close));
             return;
         }
 
         if (inst < mine)
         {
-            _title.Text = "Dostępna nowa wersja";
-            _msg.Text = $"Zainstalowana wersja: {Setup.InstalledLabel(inst)}\nNowa wersja na serwerze: {Setup.ThisLabel}\n\nZaktualizować TableUp na tym komputerze?";
+            _title.Text = Lang.S("setup.update.title");
+            _msg.Text = Lang.S("setup.update.text", Setup.InstalledLabel(inst), Setup.ThisLabel);
             ShowCommand(true);
             if (_waitForCad) { StartWaiting(inst); return; }
-            _buttons.Children.Add(Btn("Usuń", false, () => Run(install: false)));
-            _buttons.Children.Add(Btn("Anuluj", false, Close));
-            _buttons.Children.Add(Btn("Aktualizuj", true, () => Run(install: true)));
+            _buttons.Children.Add(Btn(Lang.S("setup.uninstall"), false, () => Run(install: false)));
+            _buttons.Children.Add(Btn(Lang.S("setup.cancel"), false, Close));
+            _buttons.Children.Add(Btn(Lang.S("setup.update"), true, () => Run(install: true)));
             return;
         }
 
-        _title.Text = "Zainstalowana jest nowsza wersja";
-        _msg.Text = $"Na komputerze jest TableUp {Setup.InstalledLabel(inst)}, a tutaj starsza wersja {Setup.ThisLabel}.\n\nMożesz usunąć program albo zainstalować tę starszą wersję.";
+        _title.Text = Lang.S("setup.older.title");
+        _msg.Text = Lang.S("setup.older.text", Setup.InstalledLabel(inst), Setup.ThisLabel);
         ShowCommand(true);
-        _buttons.Children.Add(Btn("Usuń", false, () => Run(install: false)));
-        _buttons.Children.Add(Btn("Zainstaluj starszą", false, () => Run(install: true)));
-        _buttons.Children.Add(Btn("Zamknij", true, Close));
+        _buttons.Children.Add(Btn(Lang.S("setup.uninstall"), false, () => Run(install: false)));
+        _buttons.Children.Add(Btn(Lang.S("setup.installOlder"), false, () => Run(install: true)));
+        _buttons.Children.Add(Btn(Lang.S("setup.close"), true, Close));
         // Tu "Zamknij" zostaje zielony: zainstalowanie starszej wersji to rzadki, celowy wybór,
         // a nie coś, co zwykle chce się zrobić szybkim kliknięciem.
     }
@@ -232,21 +244,19 @@ public sealed class SetupWindow : Window
     /// potem instalacja sama — bez drugiego kliknięcia. AutoCAD nie zamykamy sami (mogą być niezapisane rysunki).</summary>
     void StartWaiting(Version inst)
     {
-        _title.Text = "Aktualizacja czeka na zamknięcie AutoCAD";
-        _msg.Text = $"Zainstalowana wersja: {Setup.InstalledLabel(inst)}\nNowa wersja: {Setup.ThisLabel}\n\n" +
-                    "Zapisz rysunki i zamknij AutoCAD. Nowa wersja zainstaluje się sama — nie trzeba nic więcej klikać.\n" +
-                    "Potem uruchom AutoCAD jak zwykle.";
+        _title.Text = Lang.S("setup.wait.title");
+        _msg.Text = Lang.S("setup.wait.text", Setup.InstalledLabel(inst), Setup.ThisLabel);
         _buttons.Children.Clear();
-        _buttons.Children.Add(Btn("Anuluj aktualizację", false, () => { _waitTimer?.Stop(); Close(); }));
+        _buttons.Children.Add(Btn(Lang.S("setup.cancelUpdate"), false, () => { _waitTimer?.Stop(); Close(); }));
         Topmost = true;   // ma być widać, że instalator czeka (AutoCAD zwykle zasłania resztę ekranu)
         int calm = 0;
         _waitTimer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
         _waitTimer.Tick += (_, _) =>
         {
-            if (Setup.CadRunning()) { calm = 0; _status.Text = "⏳ Czekam: AutoCAD jest uruchomiony…"; return; }
-            if (Setup.ProgramRunning() || Setup.OldRunning()) { calm = 0; _status.Text = "⏳ Czekam: okno TableUp jest otwarte — zamknij je."; return; }
+            if (Setup.CadRunning()) { calm = 0; _status.Text = Lang.S("setup.wait.cad"); return; }
+            if (Setup.ProgramRunning() || Setup.OldRunning()) { calm = 0; _status.Text = Lang.S("setup.wait.window"); return; }
             // AutoCAD przy wyjściu zapisuje ustawienia profilu — chwila zapasu po zniknięciu procesu
-            if (++calm < 3) { _status.Text = "AutoCAD zamknięty — za chwilę aktualizacja…"; return; }
+            if (++calm < 3) { _status.Text = Lang.S("setup.wait.soon"); return; }
             _waitTimer!.Stop();
             Topmost = false;
             Activate();
@@ -269,8 +279,7 @@ public sealed class SetupWindow : Window
         // automatyczna aktualizacja z tą samą komendą co dotąd — użytkownik wybrał ją już kiedyś świadomie, bez pytania o pgp
         bool sameCmd = auto && string.Equals(cmd, Setup.InstalledCommand(), StringComparison.OrdinalIgnoreCase);
         if (install && !sameCmd && Setup.PgpConflict(cmd) is var pgp && pgp != "" &&
-            MessageBox.Show(this, $"W Twoich skrótach AutoCAD (pgp) „{cmd}” uruchamia {pgp}.\n\n" +
-                                  $"Po instalacji „{cmd}” otworzy TableUp, a {pgp} będzie trzeba wpisywać pełną nazwą.\n\nZostawić „{cmd}”?",
+            MessageBox.Show(this, Lang.S("setup.command.conflictAsk", cmd, pgp),
                             "TableUp", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes)
         {
             _cmdBox.Focus();
@@ -279,17 +288,17 @@ public sealed class SetupWindow : Window
         }
         if (Setup.CadRunning())
         {
-            MessageBox.Show(this, "Zamknij AutoCAD (zapisz rysunki) i kliknij jeszcze raz.\n\nAutoCAD przy zamykaniu zapisuje swoje ustawienia i nadpisałby zmiany instalatora.",
+            MessageBox.Show(this, Lang.S("setup.closeCad"),
                             "TableUp", MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
         if (install && Setup.OldRunning())
         {
-            MessageBox.Show(this, "Otwarte jest okno poprzedniego programu (UPDTABLE). Zamknij je i kliknij jeszcze raz.",
+            MessageBox.Show(this, Lang.S("setup.closeOld"),
                             "TableUp", MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
-        if (!install && MessageBox.Show(this, "Usunąć TableUp z tego komputera?\n\nRysunki zostają bez zmian — tabele są zwykłymi łączami DATALINK.",
+        if (!install && MessageBox.Show(this, Lang.S("setup.uninstall.ask"),
                                         "TableUp", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
             return;
 
@@ -302,9 +311,10 @@ public sealed class SetupWindow : Window
         await Task.Run(() =>
         {
             try { if (install) oldError = Setup.Install(Progress, cmd, plugin); else Setup.Uninstall(Progress); }
+            catch (System.IO.FileNotFoundException ex) when (install) { error = ex.Message; }   // brak pliku obok instalatora — nie "okno otwarte"
             catch (System.IO.IOException ex) when (install)
             {
-                error = "Nie można skopiować plików — prawdopodobnie okno TableUp jest otwarte. Zamknij je i spróbuj ponownie.\n\n" + ex.Message;
+                error = Lang.S("setup.error.copy", ex.Message);
             }
             catch (Exception ex) { error = ex.Message; }
         });
@@ -315,22 +325,21 @@ public sealed class SetupWindow : Window
         ShowCommand(false);
         if (error != null)
         {
-            _title.Text = "Błąd";
+            _title.Text = Lang.S("setup.error.title");
             _msg.Text = error;
-            _buttons.Children.Add(Btn("Spróbuj ponownie", false, Refresh));
-            _buttons.Children.Add(Btn("Zamknij", true, Close));
+            _buttons.Children.Add(Btn(Lang.S("setup.retry"), false, Refresh));
+            _buttons.Children.Add(Btn(Lang.S("setup.close"), true, Close));
             return;
         }
-        _title.Text = install ? "Gotowe" : "Usunięto";
+        _title.Text = install ? Lang.S("setup.done.title") : Lang.S("setup.removed.title");
         _msg.Text = install
-            ? $"TableUp {Setup.ThisLabel} jest zainstalowany.\n\n" + (auto ? "Możesz uruchomić AutoCAD." : $"Uruchom AutoCAD, otwórz rysunek i wpisz {cmd}.")
-            : "TableUp został usunięty z tego komputera.";
+            ? Lang.S("setup.done.text", Setup.ThisLabel) + "\n\n" + (auto ? Lang.S("setup.done.startCad") : Lang.S("setup.done.typeCommand", cmd))
+            : Lang.S("setup.removed.text");
         if (hadOld && oldError == "")
-            _msg.Text += "\n\nPoprzedni program UPDTABLE został usunięty." + (oldCmd.Equals(cmd, StringComparison.OrdinalIgnoreCase) ? "" : $" Zamiast {oldCmd} wpisuj {cmd}.");
+            _msg.Text += "\n\n" + (oldCmd.Equals(cmd, StringComparison.OrdinalIgnoreCase) ? Lang.S("setup.done.oldRemoved") : Lang.S("setup.done.oldRemovedCommand", oldCmd, cmd));
         else if (hadOld)
-            _status.Text = "⚠ Nie udało się całkiem usunąć poprzedniego programu UPDTABLE: " + oldError +
-                           "\nUsuń go w Ustawieniach Windows -> Aplikacje albo uruchom ten instalator jeszcze raz.";
+            _status.Text = Lang.S("setup.done.oldNotRemoved", oldError);
         if (auto) { Topmost = true; Activate(); Topmost = false; }
-        _buttons.Children.Add(Btn("Zamknij", true, Close));
+        _buttons.Children.Add(Btn(Lang.S("setup.close"), true, Close));
     }
 }

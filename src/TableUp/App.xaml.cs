@@ -14,7 +14,7 @@ public partial class App : Application
         {
             try { System.IO.File.AppendAllText(System.IO.Path.Combine(System.IO.Path.GetTempPath(), "tableup_error.txt"),
                                                DateTime.Now + "\n" + ex.Exception + "\n\n"); } catch { }
-            MessageBox.Show("Wystąpił błąd:\n" + ex.Exception.Message + "\n\nSzczegóły: %TEMP%\\tableup_error.txt", "TableUp",
+            MessageBox.Show(Lang.S("panel.app.error", ex.Exception.Message), "TableUp",
                             MessageBoxButton.OK, MessageBoxImage.Warning);
             ex.Handled = true;
         };
@@ -55,9 +55,9 @@ public partial class App : Application
         try
         {
             var path = Args.Resolve(a.File, a.Rel, a.DwgDir);
-            err = path == "" ? "Nie znaleziono pliku Excel:\n" + (a.File != "" ? a.File : a.Rel) : ExcelOpen.Open(path, a.Sheet, a.Range);
+            err = path == "" ? Lang.S("panel.app.fileNotFound", a.File != "" ? a.File : a.Rel) : ExcelOpen.Open(path, a.Sheet, a.Range);
         }
-        catch (Exception ex) { err = "Nie można otworzyć pliku w Excelu:\n" + ex.Message; }
+        catch (Exception ex) { err = Lang.S("panel.app.openFailed", ex.Message); }
         if (err != "")
             MessageBox.Show(err, "TableUp", MessageBoxButton.OK, MessageBoxImage.Warning, MessageBoxResult.OK, MessageBoxOptions.DefaultDesktopOnly);
         Shutdown();
@@ -103,13 +103,13 @@ public partial class App : Application
             {
                 // tabele + ewentualnie nowa wersja — jedno okienko, nie dwa
                 var title = "TableUp" + (a.DwgName != "" ? " — " + a.DwgName : "");
-                var text = Notify.Text(r) + (newer != null ? $"\n\nNa serwerze jest nowa wersja TableUp {newer} — zobacz w oknie TableUp." : "");
+                var text = Notify.Text(r) + (newer != null ? "\n\n" + Lang.S("panel.version.seeWindow", newer) : "");
                 w = new NotifyWindow(title, text, owner, dark, r.Problems > 0 && r.Stale == 0 ? Toast.Kind.Warn : Toast.Kind.Info,
                     () => { if (!Notify.SendCommand(owner, "TABLEUPPANEL\n"))
-                                MessageBox.Show("Zakończ bieżące polecenie AutoCAD (Esc) i wpisz komendę TableUp (np. TU).", "TableUp"); });
+                                MessageBox.Show(Lang.S("panel.notify.cadBusy"), "TableUp"); });
             }
             else
-                w = new NotifyWindow("TableUp — nowa wersja", Notify.UpdateText(newer!), owner, dark, Toast.Kind.Ok, Notify.RunInstaller, "Aktualizuj…");
+                w = new NotifyWindow(Lang.S("panel.version.title"), Notify.UpdateText(newer!), owner, dark, Toast.Kind.Ok, Notify.RunInstaller, Lang.S("panel.version.update"));
             w.Closed += (_, _) => Shutdown();
             MainWindow = w;
             w.Show();
@@ -194,7 +194,7 @@ public partial class App : Application
         ShutdownMode = ShutdownMode.OnExplicitShutdown;
         var pw = new ProgressWindow(a.Owner);
         MainWindow = pw;
-        pw.Set("Czytanie danych z Excela…", 0, items.Count, items[0].Name);
+        pw.Set(Lang.S("panel.progress.reading"), 0, items.Count, items[0].Name);
         pw.Show();
         Task.Run(() =>
         {
@@ -203,7 +203,7 @@ public partial class App : Application
                 for (int i = 0; i < items.Count; i++)
                 {
                     int k = i;
-                    Dispatcher.Invoke(() => pw.Set("Czytanie danych z Excela…", k, items.Count, items[k].Name));
+                    Dispatcher.Invoke(() => pw.Set(Lang.S("panel.progress.reading"), k, items.Count, items[k].Name));
                     items[i].Export(sb, books, a.DwgDir);
                 }
             ProgressWindow.Reset(a.Progress);

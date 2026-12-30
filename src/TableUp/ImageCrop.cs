@@ -30,7 +30,7 @@ public sealed class CropWindow : Window
     public CropWindow(string path, double aspect, Rect? current, bool dark, string what)
     {
         _aspect = Math.Max(0.2, Math.Min(aspect, 40));
-        Title = "TableUp — kadr obrazu: " + what;
+        Title = Lang.S("settings.crop.title", what);
         SizeToContent = SizeToContent.WidthAndHeight; ResizeMode = ResizeMode.NoResize;
         WindowStartupLocation = WindowStartupLocation.CenterOwner; ShowInTaskbar = false;
         FontFamily = new FontFamily("Segoe UI"); FontSize = 13;
@@ -85,20 +85,19 @@ public sealed class CropWindow : Window
         var root = new StackPanel { Margin = new Thickness(18) };
         root.Children.Add(new TextBlock
         {
-            Text = "Przesuń ramkę myszą tam, gdzie ma być widoczna część obrazu. Kółko myszy albo suwak — większy / mniejszy fragment " +
-                   "(ramka ma proporcje miejsca w oknie: " + what + ").",
+            Text = Lang.S("settings.crop.hint", what),
             Foreground = sub, TextWrapping = TextWrapping.Wrap, MaxWidth = Math.Max(_iw, 520), Margin = new Thickness(0, 0, 0, 10)
         });
         root.Children.Add(new Border { BorderBrush = B(dark ? "#343B4A" : "#D9D9E0"), BorderThickness = new Thickness(1), Child = _canvas, HorizontalAlignment = HorizontalAlignment.Left });
         var bottom = new DockPanel { Margin = new Thickness(0, 14, 0, 0) };
         var zoomRow = new StackPanel { Orientation = Orientation.Horizontal };
-        zoomRow.Children.Add(new TextBlock { Text = "Powiększenie:", Foreground = fg, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 8, 0) });
+        zoomRow.Children.Add(new TextBlock { Text = Lang.S("settings.crop.zoom"), Foreground = fg, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 8, 0) });
         zoomRow.Children.Add(_zoom);
-        var reset = Btn("Środek", bg, fg); reset.Margin = new Thickness(14, 0, 0, 0);
+        var reset = Btn(Lang.S("settings.crop.center"), bg, fg); reset.Margin = new Thickness(14, 0, 0, 0);
         reset.Click += (_, _) => { var (w0, h0) = MaxFrame(); _f = new Rect(0, 0, w0, h0); Center(new Point(_iw / 2, _ih / 2)); };
         zoomRow.Children.Add(reset);
         var btns = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right };
-        var cancel = Btn("Anuluj", bg, fg); cancel.IsCancel = true;
+        var cancel = Btn(Lang.S("settings.cancel"), bg, fg); cancel.IsCancel = true;
         var ok = Btn("OK", B("#1E9E75"), Brushes.White); ok.IsDefault = true; ok.Margin = new Thickness(10, 0, 0, 0);
         ok.Click += (_, _) => { Result = new Rect(_f.X / _iw, _f.Y / _ih, _f.Width / _iw, _f.Height / _ih); DialogResult = true; };
         btns.Children.Add(cancel); btns.Children.Add(ok);

@@ -18,19 +18,17 @@ public static class ExcelError
         public string Long => char.ToUpper(Short[0]) + Short.Substring(1) + ".\n\n" + Action;
     }
 
-    const string SaveAsXlsx = "Otwórz go w Excelu, zapisz jako „Skoroszyt programu Excel (*.xlsx)” i wskaż nowy plik („Zmień lokalizację pliku…”).";
-
     public static Info Describe(Exception ex, string path)
     {
         if (ex is UnauthorizedAccessException)
-            return new Info("brak dostępu do pliku", "Nie masz uprawnień do odczytu tego pliku. Sprawdź uprawnienia folderu albo poproś jego właściciela.");
+            return new Info(Lang.S("errors.noAccess"), Lang.S("errors.noAccess.action"));
         if (ex is FileNotFoundException || ex is DirectoryNotFoundException)
             return Missing(path);
         if (ex is IOException io && !(ex is FileFormatException))
         {
             int code = io.HResult & 0xFFFF;
             if (code == 32 || code == 33)   // ERROR_SHARING_VIOLATION / ERROR_LOCK_VIOLATION
-                return new Info("plik zajęty przez inny program", "Plik jest w tej chwili używany na wyłączność (np. trwa zapis albo synchronizacja). Spróbuj ponownie za chwilę (↻).");
+                return new Info(Lang.S("errors.locked"), Lang.S("errors.locked.action"));
             if (code == 53 || code == 67 || code == 64 || code == 1231)   // ścieżka / nazwa sieciowa niedostępna
                 return Missing(path);
         }
@@ -40,11 +38,11 @@ public static class ExcelError
         if (ex is InvalidDataException || ex is FileFormatException || ex is System.Xml.XmlException
             || ex.GetType().Name == "OpenXmlPackageException" || ex is InvalidOperationException || ex is NullReferenceException)
             return Corrupted();
-        return new Info("błąd odczytu pliku", ex.Message);
+        return new Info(Lang.S("errors.read"), ex.Message);
     }
 
     static Info Corrupted() =>
-        new Info("plik uszkodzony", "Pliku nie da się odczytać: jest uszkodzony albo to nie jest plik Excel (.xlsx). Otwórz go w Excelu: jeśli zaproponuje naprawę, napraw i zapisz.");
+        new Info(Lang.S("errors.corrupted"), Lang.S("errors.corrupted.action"));
 
     /// <summary>Format po pierwszych bajtach; null = wygląda na zwykły .xlsx (zip z xl/workbook.xml).</summary>
     static Info? Sniff(string path)
@@ -55,7 +53,7 @@ public static class ExcelError
         {
             using var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
             len = fs.Length;
-            if (len == 0) return new Info("plik jest pusty (0 bajtów)", "Plik nie zawiera danych — zwykle to przerwane kopiowanie albo synchronizacja. Sprawdź, czy w folderze nie ma poprawnej kopii.");
+            if (len == 0) return new Info(Lang.S("errors.empty"), Lang.S("errors.empty.action"));
             // kontener OLE (stary .xls / .xlsx zaszyfrowany hasłem) — katalog strumieni bywa daleko, czytamy całość (tylko przy błędzie)
             head = new byte[len > 64L << 20 ? 8 : len];
             int n = 0, r;
@@ -65,16 +63,15 @@ public static class ExcelError
         if (head.Length >= 8 && head[0] == 0xD0 && head[1] == 0xCF && head[2] == 0x11 && head[3] == 0xE0)
         {
             if (Contains(head, Encoding.Unicode.GetBytes("EncryptedPackage")))
-                return new Info("plik chroniony hasłem",
-                    "Plik jest zaszyfrowany hasłem do otwarcia i nie da się go odczytać. Otwórz go w Excelu i usuń hasło (Plik → Informacje → Chroń skoroszyt → Szyfruj przy użyciu hasła → puste pole), potem zapisz. Ochrona arkusza i hasło tylko do zapisu nie przeszkadzają.");
-            return new Info("stary format .xls", "TableUp czyta tylko pliki .xlsx i .xlsm. " + SaveAsXlsx);
+                return new Info(Lang.S("errors.password"), Lang.S("errors.password.action"));
+            return new Info(Lang.S("errors.oldXls"), Lang.S("errors.oldXls.action"));
         }
         if (head.Length >= 2 && head[0] == (byte)'P' && head[1] == (byte)'K')
         {
             if (Contains(head, Encoding.ASCII.GetBytes("xl/workbook.bin")))
-                return new Info("format .xlsb", "TableUp nie czyta skoroszytów binarnych (.xlsb). " + SaveAsXlsx);
+                return new Info(Lang.S("errors.xlsb"), Lang.S("errors.xlsb.action"));
             if (!Contains(head, Encoding.ASCII.GetBytes("xl/workbook.xml")))
-                return new Info("to nie jest plik Excel", "Plik jest archiwum ZIP, ale nie skoroszytem Excela. Wskaż właściwy plik („Zmień lokalizację pliku…”).");
+                return new Info(Lang.S("errors.notExcel"), Lang.S("errors.notExcel.action"));
             return null;   // zip Excela — ewentualne uszkodzenie wewnątrz rozpozna Describe po typie wyjątku
         }
         return Corrupted();
@@ -108,13 +105,11 @@ public static class ExcelError
             var ext = Path.GetExtension(sib).ToLowerInvariant();
             var want = Path.GetFileName(p);
             if (ext == ".xls" || ext == ".xlsb")
-                return new Info($"jest tylko wersja {ext}",
-                    $"Pliku „{want}” nie ma, ale obok leży „{Path.GetFileName(sib)}”. TableUp czyta tylko .xlsx i .xlsm — otwórz go w Excelu i zapisz jako „Skoroszyt programu Excel (*.xlsx)” pod starą nazwą „{want}”, tabela znowu się połączy.");
-            return new Info($"plik ma teraz rozszerzenie {ext}",
-                $"Pliku „{want}” nie ma, ale obok leży „{Path.GetFileName(sib)}”. Wskaż go przyciskiem „Zmień lokalizację pliku…” albo „Przeglądaj”.");
+                return new Info(Lang.S("errors.onlyOldFormat", ext), Lang.S("errors.onlyOldFormat.action", want, Path.GetFileName(sib)));
+            return new Info(Lang.S("errors.otherExtension", ext), Lang.S("errors.otherExtension.action", want, Path.GetFileName(sib)));
         }
         if (root != null) return root.Value;
-        return new Info("nie znaleziono pliku", "Wskaż plik przyciskiem „Zmień lokalizację pliku…” albo „Przeglądaj”.");
+        return new Info(Lang.S("errors.notFound"), Lang.S("errors.notFound.action"));
     }
 
     /// <summary>Plik o tej samej nazwie i innym rozszerzeniu Excela w tym samym folderze; null = brak.</summary>
@@ -152,8 +147,8 @@ public static class ExcelError
             }
         if (ok) return null;
         bool unc = root.StartsWith("\\\\") || root.StartsWith("//");
-        return unc
-            ? new Info("folder sieciowy niedostępny", $"Brak połączenia z {root.TrimEnd('\\', '/')}. Sprawdź sieć / VPN i spróbuj ponownie (↻).")
-            : new Info($"dysk {root.TrimEnd('\\', '/')} niedostępny", $"Dysk {root.TrimEnd('\\', '/')} nie jest podłączony na tym komputerze. Podłącz go (sieć / VPN) i spróbuj ponownie (↻) albo wskaż plik w innym miejscu.");
+        var name = root.TrimEnd('\\', '/');
+        return unc ? new Info(Lang.S("errors.networkFolder"), Lang.S("errors.networkFolder.action", name))
+                   : new Info(Lang.S("errors.drive", name), Lang.S("errors.drive.action", name));
     }
 }

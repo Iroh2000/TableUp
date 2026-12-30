@@ -1,0 +1,52 @@
+# Wtyczka pełnego AutoCAD 2021+ (TableUp.Cad): linia poleceń, okno błędu, panel boczny
+# Nowy wiersz i wcięcie przed komunikatem w linii poleceń dodaje kod
+
+# --- komendy (Commands.cs) ---
+cad.windowError = Wystąpił błąd:\n{0}\n\nSzczegóły: %TEMP%\\tableup_error.txt
+cad.noAnswer = Brak odpowiedzi z okna TableUp.
+cad.tableShown = Tabela pokazana. <Enter> = wróć do okna TableUp, Esc = koniec:\s
+cad.pickToUpdate = Wybierz tabele do aktualizacji:\s
+cad.pickToOpen = Wybierz tabelę, której plik Excel otworzyć:\s
+cad.noLinkedTables = Brak tabel połączonych z Excelem.
+cad.selectedNotLinked = Zaznaczone tabele nie są połączone z Excelem.
+cad.tableNotLinked = Ta tabela nie jest połączona z Excelem.
+cad.refreshing[one] = Odświeżanie {0} tabeli...
+cad.refreshing[few] = Odświeżanie {0} tabel...
+cad.refreshing[many] = Odświeżanie {0} tabel...
+# {0} = ścieżka pliku
+cad.fileNotFound = Nie znaleziono pliku: {0}. Użyj „{@main.relocate}”.
+
+# --- zapis do rysunku (Dwg.cs) ---
+# nazwa nowego łącza DATALINK, gdy użytkownik żadnej nie podał — zapisywana w rysunku
+cad.defaultLinkName = Łącze TableUp
+cad.cellsFailed[one] = Uwaga: nie udało się zapisać {0} komórki.
+cad.cellsFailed[few] = Uwaga: nie udało się zapisać {0} komórek.
+cad.cellsFailed[many] = Uwaga: nie udało się zapisać {0} komórek.
+# {0} = nazwa łącza
+cad.recreateFailed = nie udało się utworzyć tabeli dla „{0}” (sprawdź plik i zakres)
+# pasek postępu AutoCAD
+cad.progressMeter = TableUp: aktualizacja tabel
+# stan w panelu: {0} z {1} tabel, {2} = nazwa łącza
+cad.writing = Zapis w rysunku… {0} z {1}
+cad.writing.named = Zapis w rysunku… {0} z {1} · {2}
+# po nazwie tabeli i dwukropku, gdy brak opisu błędu
+cad.error = błąd
+# podsumowanie: części niezerowe po przecinku
+cad.saved = Zapisano: {0}, zmienionych komórek: {1}
+cad.saved.recreated = tabel utworzonych od nowa (zmiana zakresu/pliku): {0}
+cad.saved.errors = błędy: {0}
+cad.deletedLinks = Usunięto łączy DATALINK bez tabeli: {0}
+cad.removed = Usunięto / odłączono: {0}
+cad.insertPoint = Punkt wstawienia tabeli „{0}”:\s
+cad.inserted = Tabela wstawiona.
+cad.insertFailed = Nie udało się wstawić tabeli (sprawdź plik Excel i zakres).
+
+# --- panel boczny i powiadomienie (Panel.cs) ---
+# tytuł panelu
+cad.panel.title = Tabele Excel
+cad.panel.error = Błąd: {0} (szczegóły: %TEMP%\\tableup_error.txt)
+cad.panel.noDrawing = Brak otwartego rysunku.
+cad.panel.busy = Zakończ najpierw bieżące polecenie AutoCAD (Esc).
+cad.panel.drawingChanged = Zmieniono rysunek — nic nie zapisano.
+cad.newVersion.title = TableUp — nowa wersja
+cad.newVersion.update = Aktualizuj…

@@ -52,6 +52,121 @@
   (if (and (findfile fn) (setq fh (vl-catch-all-apply 'open (list fn "r"))) (not (vl-catch-all-error-p fh)))
     (progn (setq l (read-line fh)) (close fh) l)))
 
+;; ---------- teksty dla użytkownika (pl / en) ----------
+;; (tup:t 'klucz)            — tekst w języku użytkownika
+;; (tup:tf 'klucz (list a b)) — tekst z parametrami: {0} = a, {1} = b (tekst albo liczba)
+;; Wiersz tabeli: (klucz polski angielski). Zasady:
+;;   - angielski tylko ASCII (proste cudzysłowy, "-", "..."), bez odmiany przez liczbę ("Changed cells: 5");
+;;   - znak { tylko jako początek parametru {0}..{9}, te same parametry w obu językach;
+;;   - tup:t i tup:tf same wołają tup:fixlit — tekstu z tabeli nie przepuszczać przez nią drugi raz.
+;; Nie tłumaczymy: dziennika (tup:log), nazw komend, plików wymiany z TableUp.exe, TUPBENCH.
+
+;; Wybór języka: nil = zawsze polski (tłumaczenie programu jeszcze niepełne), T = według plików language*.txt.
+;; Włączać razem z Lang.ChoiceEnabled w src\TableUp\Lang.cs.
+(setq *tup-langchoice* nil)
+
+(setq *tup-texts* '(
+  (err            "\nBłąd: {0}"
+                  "\nError: {0}")
+  (noprogram      "Nie znaleziono programu:\n{0}"
+                  "Program not found:\n{0}")
+  (cellsfailed    "\n  Uwaga: nie udało się zapisać {0} komórek."
+                  "\n  Warning: cells not saved: {0}.")
+  (linkname       "Łącze TABLEUP"
+                  "TableUp link")
+  (recreatefailed "\n  nie udało się utworzyć tabeli dla „{0}” (sprawdź plik i zakres)"
+                  "\n  could not create the table for \"{0}\" (check the file and range)")
+  (itemfailed     "błąd"
+                  "error")
+  (saved          "\nZapisano: {0}, zmienionych komórek: {1}"
+                  "\nSaved: {0}, changed cells: {1}")
+  (savedrecreated ", tabel utworzonych od nowa (zmiana zakresu/pliku): {0}"
+                  ", recreated tables (range/file changed): {0}")
+  (savederrors    ", błędy: {0}"
+                  ", errors: {0}")
+  (linksdeleted   "\nUsunięto łączy DATALINK bez tabeli: {0}"
+                  "\nUnused data links deleted: {0}")
+  (removed        "\nUsunięto / odłączono: {0}"
+                  "\nDeleted / unlinked: {0}")
+  (insertpoint    "\nPunkt wstawienia tabeli „{0}”: "
+                  "\nInsertion point for table \"{0}\": ")
+  (inserted       "\nTabela wstawiona."
+                  "\nTable inserted.")
+  (insertfailed   "\nNie udało się wstawić tabeli (sprawdź plik Excel i zakres)."
+                  "\nCould not insert the table (check the Excel file and range).")
+  (winopen        "\nOkno TABLEUP otwarte..."
+                  "\nTableUp window open...")
+  (zoomed         "\nTabela pokazana. <Enter> = wróć do okna TABLEUP, Esc = koniec: "
+                  "\nTable shown. <Enter> = back to the TableUp window, Esc = exit: ")
+  (winnoreply     "\nBrak odpowiedzi z okna TABLEUP."
+                  "\nNo response from the TableUp window.")
+  (panelopen      "\nPanel TABLEUP otwarty."
+                  "\nTableUp panel open.")
+  (picktables     "\nWskaż tabele do aktualizacji: "
+                  "\nSelect tables to update: ")
+  (picktable      "\nWskaż tabelę: "
+                  "\nSelect a table: ")
+  (nopick         "\nNie wskazano tabeli."
+                  "\nNo table selected.")
+  (notlinked      "\nTa tabela nie jest połączona z Excelem."
+                  "\nThis table is not linked to Excel.")
+  (openexcel      "\nOtwieranie w Excelu..."
+                  "\nOpening in Excel...")
+  (selnotlinked   "\nZaznaczone tabele nie są połączone z Excelem."
+                  "\nThe selected tables are not linked to Excel.")
+  (nolinked       "\nBrak tabel połączonych z Excelem."
+                  "\nNo tables linked to Excel.")
+  (updating       "\nOdświeżanie tabel: {0}..."
+                  "\nUpdating tables: {0}...")
+  (updatingsel    "\nOdświeżanie tabel zaznaczonych: {0}..."
+                  "\nUpdating selected tables: {0}...")
+  (exenoreply     "\nBrak odpowiedzi z TableUp.exe."
+                  "\nNo response from TableUp.exe.")
+  (ribbonltonly   "\nTABLEUPRIBBON jest dla AutoCAD LT. W pełnym AutoCAD kartę TABLEUP tworzy wtyczka (wariant „Wbudowany”)."
+                  "\nTABLEUPRIBBON is for AutoCAD LT. In full AutoCAD the TableUp tab comes from the plug-in (\"Built into AutoCAD\" option).")
+  (nocuix         "\nNie znaleziono pliku TABLEUP_LT.cuix — zainstaluj TABLEUP ponownie (cały folder z instalatorem)."
+                  "\nFile TABLEUP_LT.cuix not found - install TableUp again (use the whole installer folder).")
+  (tabfailed      "\nNie udało się wczytać karty TABLEUP: {0}"
+                  "\nCould not load the TableUp tab: {0}")
+  (tabloaded      "\nKarta TABLEUP wczytana ponownie w bieżącym obszarze roboczym."
+                  "\nTableUp tab reloaded in the current workspace.")
+  (loaded         "\nTABLEUP wczytany. Komendy: {0} (= TABLEUP), TABLEUPALL"
+                  "\nTableUp loaded. Commands: {0} (= TABLEUP), TABLEUPALL")
+))
+
+;; "pl" / "en" z pliku w folderze instalacji; brak pliku albo inne słowo (np. "auto") -> nil
+(defun tup:langfile (name / s)
+  (setq s (tup:readfirst (strcat (getenv "LOCALAPPDATA") "\\TABLEUP\\" name)))
+  (if s (car (member (strcase (vl-string-trim " \t\r\n" s) T) '("pl" "en")))))
+
+;; language.txt — wybór użytkownika (pl / en / auto), language_auto.txt — język ustalony przez instalator albo ustawienia ⚙
+(defun tup:picklang ()
+  (cond
+    ((not *tup-langchoice*) "pl")
+    ((tup:langfile "language.txt"))
+    ((tup:langfile "language_auto.txt"))
+    (T "en")))
+
+(setq *tup-lang* (tup:picklang))
+
+;; surowy literał z tabeli, bez tup:fixlit — wprost tylko dla nazwy łącza (tup:uniqname)
+(defun tup:rawtext (key / row)
+  (setq row (cdr (assoc key *tup-texts*)))
+  (cond ((null row) (vl-symbol-name key))
+        ((= *tup-lang* "en") (cadr row))
+        (T (car row))))
+
+(defun tup:t (key) (tup:fixlit (tup:rawtext key)))
+
+;; Parametry wstawiane po tup:fixlit: to dane (nazwy, komunikaty CAD), już w kodowaniu rysunku.
+;; Wstawiony tekst nie jest przeglądany drugi raz — nazwa ze znakiem { niczego nie psuje.
+(defun tup:tf (key args / s r p)
+  (setq s (tup:t key) r "")
+  (while (setq p (vl-string-search "{" s))
+    (setq r (strcat r (substr s 1 p) (tup:str (nth (atoi (substr s (+ p 2) 1)) args)))
+          s (substr s (+ p 4))))
+  (strcat r s))
+
 ;; Uruchamia TableUp.exe i czeka na wynik (plik out).
 ;;  --owner : uchwyt okna AutoCAD -> nasze okno jest nad nim, gdy CAD na wierzchu
 ;;  --alive : program co sekundę zapisuje "puls"; czekamy, dopóki puls żyje (Esc nie przerywa czekania)
@@ -63,7 +178,7 @@
   (defun *error* (msg)
     (if mutt (setvar "NOMUTT" mutt))
     (if echo (setvar "CMDECHO" echo))
-    (if (and msg (not (wcmatch (strcase msg) "*BREAK*,*CANCEL*,*ANULUJ*,*PRZERW*"))) (princ (strcat (tup:fixlit "\nBłąd: ") msg)))
+    (if (and msg (not (wcmatch (strcase msg) "*BREAK*,*CANCEL*,*ANULUJ*,*PRZERW*"))) (princ (tup:tf 'err (list msg))))
     (princ))
   (if (findfile out) (vl-file-delete out))
   (setq alive (tup:tmp "tableup_alive.txt"))
@@ -75,7 +190,7 @@
   ;; 1.5: motyw CAD (okno "jak w AutoCAD") i nazwa rysunku
   (setq args (strcat args " --cadtheme " (itoa (getvar "COLORTHEME")) " --dwgname " (tup:q (tup:hexf (getvar "DWGNAME")))))
   (if (not (findfile *tup-exe*))
-    (progn (alert (strcat "Nie znaleziono programu:\n" *tup-exe*)) nil)
+    (progn (alert (tup:tf 'noprogram (list *tup-exe*))) nil)
     (progn
       (startapp *tup-exe* args)
       ;; czekanie na wynik, póki program żyje; bez "_.DELAY Podaj opóźnienie..." w linii poleceń
@@ -346,7 +461,7 @@
   (vla-Update tb)
   (tup:log (strcat "marginesy tabeli po: " (vl-prin1-to-string (list (tup:try 'vla-get-HorzCellMargin (list tb)) (tup:try 'vla-get-VertCellMargin (list tb))))
                     "  zmienionych: " (itoa changed) "  bledow: " (itoa err)))
-  (if (> err 0) (princ (strcat (tup:fixlit "\n  Uwaga: nie udało się zapisać ") (itoa err) (tup:fixlit " komórek."))))
+  (if (> err 0) (princ (tup:tf 'cellsfailed (list err))))
   changed)
 
 ;; ---------- DATALINK (zgodność: tabele działają też bez naszego programu) ----------
@@ -365,7 +480,8 @@
   res)
 
 (defun tup:uniqname (name / n try)
-  (if (or (null name) (= name "")) (setq name "Łącze TABLEUP"))
+  ;; tup:rawtext, nie tup:t: nazwy w słowniku na AutoCAD 2015 to prawdziwy UTF-8, literał ma zostać bez tup:fixlit
+  (if (or (null name) (= name "")) (setq name (tup:rawtext 'linkname)))
   (setq try name n 1)
   (while (dictsearch (tup:dldict) try)
     (setq n (1+ n) try (strcat name " (" (itoa n) ")")))
@@ -525,7 +641,7 @@
       tb)
     (progn
       (if (dictsearch (tup:dldict) tmp) (tup:deldatalink (cdr (assoc -1 (dictsearch (tup:dldict) tmp)))))
-      (princ (strcat (tup:fixlit "\n  nie udało się utworzyć tabeli dla „") name (tup:fixlit "” (sprawdź plik i zakres)")))
+      (princ (tup:tf 'recreatefailed (list name)))
       nil)))
 
 ;; tabela zostaje jako zwykła tabela: bez naszego XDATA, bez DATALINK, komórki odblokowane
@@ -634,7 +750,7 @@
     (tup:progress "done")
     (vl-catch-all-apply 'vla-EndUndoMark (list doc))
     (tup:reqerror)
-    (if (and msg (not (wcmatch (strcase msg) "*BREAK*,*CANCEL*,*ANULUJ*,*PRZERW*"))) (princ (strcat (tup:fixlit "\nBłąd: ") msg)))
+    (if (and msg (not (wcmatch (strcase msg) "*BREAK*,*CANCEL*,*ANULUJ*,*PRZERW*"))) (princ (tup:tf 'err (list msg))))
     (princ))
   (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)) ok 0 bad 0 n 0 rec 0 i 0 *tup-selh* nil)
   (setq blocks (tup:read out)
@@ -656,7 +772,7 @@
        (if (/= (car st) "cancel")
          (progn
            (setq bad (1+ bad))
-           (princ (strcat "\n  " (if name name id) ": " (if (cadr st) (tup:hexdec (cadr st)) (tup:fixlit "błąd")))))))
+           (princ (strcat "\n  " (if name name id) ": " (if (cadr st) (tup:hexdec (cadr st)) (tup:t 'itemfailed)))))))
       ;; nowe połączenie z okna -> nowy DATALINK (tabela dopiero po "Wstaw")
       ((= (substr id 1 1) "n")
        (if (setq e (tup:dlmake (tup:uniqname name) (tup:blkconn blk)))
@@ -724,11 +840,11 @@
   (tup:progress "done")
   (setq *tup-dirty* T)
   (if (> (+ ok bad) 0)
-    (princ (strcat "\nZapisano: " (itoa ok) (tup:fixlit ", zmienionych komórek: ") (itoa n)
-                   (if (> rec 0) (strcat (tup:fixlit ", tabel utworzonych od nowa (zmiana zakresu/pliku): ") (itoa rec)) "")
-                   (if (> bad 0) (strcat (tup:fixlit ", błędy: ") (itoa bad)) ""))))
-  (if dels (princ (strcat (tup:fixlit "\nUsunięto łączy DATALINK bez tabeli: ") (itoa (length dels)))))
-  (if rems (princ (strcat (tup:fixlit "\nUsunięto / odłączono: ") (itoa (length rems)))))
+    (princ (strcat (tup:tf 'saved (list ok n))
+                   (if (> rec 0) (tup:tf 'savedrecreated (list rec)) "")
+                   (if (> bad 0) (tup:tf 'savederrors (list bad)) ""))))
+  (if dels (princ (tup:tf 'linksdeleted (list (length dels)))))
+  (if rems (princ (tup:tf 'removed (list (length rems)))))
   (setq action (if action (tup:get action "ACTION")))
   ;; na czym okno otworzy się ponownie: tabela (także nowa po zmianie zakresu) albo łącze
   (if (and action (setq tid (cadr action)) (/= tid ""))
@@ -739,10 +855,10 @@
   (if (and action (= (car action) "insert"))
     (progn
       (setq e (cond ((cdr (assoc (cadr action) newmap))) ((cdr (assoc (cadr action) tables)))))
-      (if (and e (entget e) (setq pt (getpoint (strcat (tup:fixlit "\nPunkt wstawienia tabeli „") (tup:dlname e) (tup:fixlit "”: ")))))
+      (if (and e (entget e) (setq pt (getpoint (tup:tf 'insertpoint (list (tup:dlname e))))))
         (if (setq tb (tup:inserttable (tup:dlname e) pt))
-          (progn (setq *tup-selh* (cdr (assoc 5 (entget tb)))) (princ "\nTabela wstawiona."))
-          (princ (tup:fixlit "\nNie udało się wstawić tabeli (sprawdź plik Excel i zakres)."))))))
+          (progn (setq *tup-selh* (cdr (assoc 5 (entget tb)))) (princ (tup:t 'inserted)))
+          (princ (tup:t 'insertfailed))))))
   action)
 
 ;; id tabeli w liście -> ename
@@ -762,7 +878,7 @@
           tables (tup:writelist listfn T)
           start *tup-start*
           *tup-start* nil)
-    (princ "\nOkno TABLEUP otwarte...")
+    (princ (tup:t 'winopen))
     (if (tup:run (strcat "--list " (tup:q listfn) " --out " (tup:q out) " --dwgdir " (tup:q (tup:hexf (tup:dwgdir)))
                           " --codepage " (itoa (tup:codepage))
                           (if (tup:oldlisp) " --legacy 1" "")
@@ -783,11 +899,11 @@
                (command "_.ZOOM" "_O" en "")
                (sssetfirst nil (ssadd en))
                ;; Enter = wróć do okna na tej tabeli, Esc = koniec
-               (setq r (vl-catch-all-apply 'getstring (list "\nTabela pokazana. <Enter> = wróć do okna TABLEUP, Esc = koniec: ")))
+               (setq r (vl-catch-all-apply 'getstring (list (tup:t 'zoomed))))
                (sssetfirst nil nil)
                (if (not (vl-catch-all-error-p r))
                  (setq again T selh (cdr (assoc 5 (entget en))) restore T)))))))
-      (princ "\nBrak odpowiedzi z okna TABLEUP."))))
+      (princ (tup:t 'winnoreply)))))
 
 ;; ---------- panel (osobne okno TableUp.exe --panel obok CAD; w pełnym AutoCAD z wtyczką panel jest w AutoCAD) ----------
 ;; Pliki w %TEMP% (tableup_ltpanel_*.txt): list / cells — lista tabel (1. linia: #DWG \t rysunek \t folder \t COLORTHEME),
@@ -1020,11 +1136,11 @@
   (tup:panelwrite T)
   (cond
     ((tup:panelalive) (tup:writeline (tup:pf "show") (rtos (getvar "CDATE") 2 8)))
-    ((not (findfile *tup-exe*)) (alert (strcat "Nie znaleziono programu:\n" *tup-exe*)))
+    ((not (findfile *tup-exe*)) (alert (tup:tf 'noprogram (list *tup-exe*))))
     (T
      (setq hwnd (vl-catch-all-apply '(lambda () (vla-get-HWND (vlax-get-acad-object)))))
      (startapp *tup-exe* (strcat "--panel 1" (if (and hwnd (not (vl-catch-all-error-p hwnd))) (strcat " --owner " (itoa hwnd)) "")))
-     (princ "\nPanel TABLEUP otwarty.")))
+     (princ (tup:t 'panelopen))))
   (princ))
 
 ;; przerwana prośba panelu (błąd / Esc w LISP): panel przestaje czekać na "done"
@@ -1038,7 +1154,7 @@
   (defun *error* (msg)
     (if echo (setvar "CMDECHO" echo))
     (tup:reqerror)
-    (if (and msg (not (wcmatch (strcase msg) "*BREAK*,*CANCEL*,*ANULUJ*,*PRZERW*"))) (princ (strcat (tup:fixlit "\nBłąd: ") msg)))
+    (if (and msg (not (wcmatch (strcase msg) "*BREAK*,*CANCEL*,*ANULUJ*,*PRZERW*"))) (princ (tup:tf 'err (list msg))))
     (princ))
   (setq req (tup:pf "req"))
   ;; UTF-8: ścieżki z polskimi literami
@@ -1123,7 +1239,7 @@
   (setq l (tup:seltables))
   (if (not l)
     (progn
-      (princ (tup:fixlit "\nWskaż tabele do aktualizacji: "))
+      (princ (tup:t 'picktables))
       (setq l (tup:sslist (ssget '((0 . "ACAD_TABLE")))))))
   (sssetfirst nil nil)
   (if l (tup:batch l))
@@ -1141,19 +1257,19 @@
   (setq en (car (tup:seltables)))
   (if (not en)
     (progn
-      (setq e (vl-catch-all-apply 'entsel (list "\nWskaż tabelę: ")))
+      (setq e (vl-catch-all-apply 'entsel (list (tup:t 'picktable))))
       (if (and e (not (vl-catch-all-error-p e)) (= (cdr (assoc 0 (entget (car e)))) "ACAD_TABLE"))
         (setq en (car e)))))
   (cond
-    ((not en) (princ "\nNie wskazano tabeli."))
-    ((not (setq link (tup:link en))) (princ (tup:fixlit "\nTa tabela nie jest połączona z Excelem.")))
-    ((not (findfile *tup-exe*)) (alert (strcat "Nie znaleziono programu:\n" *tup-exe*)))
+    ((not en) (princ (tup:t 'nopick)))
+    ((not (setq link (tup:link en))) (princ (tup:t 'notlinked)))
+    ((not (findfile *tup-exe*)) (alert (tup:tf 'noprogram (list *tup-exe*))))
     (T
      (startapp *tup-exe* (strcat "--excel 1 --file " (tup:q (nth 0 link)) " --rel " (tup:q (tup:hexf (nth 1 link)))
                                   " --sheet " (tup:q (tup:hexf (nth 2 link))) " --range " (tup:q (nth 3 link))
                                   " --dwgdir " (tup:q (tup:hexf (tup:dwgdir)))
                                   " --codepage " (itoa (tup:codepage))))
-     (princ "\nOtwieranie w Excelu...")))
+     (princ (tup:t 'openexcel))))
   (princ))
 
 (defun c:TABLEUP (/ ss)
@@ -1187,13 +1303,13 @@
         *tup-only* nil)
   (if (vl-catch-all-error-p tables) (setq tables nil))
   (if (not tables)
-    (princ (tup:fixlit (if only "\nZaznaczone tabele nie są połączone z Excelem." "\nBrak tabel połączonych z Excelem.")))
+    (princ (if only (tup:t 'selnotlinked) (tup:t 'nolinked)))
     (progn
-      (princ (strcat (tup:fixlit "\nOdświeżanie tabel") (if only " zaznaczonych" "") ": " (itoa (length tables)) "..."))
+      (princ (if only (tup:tf 'updatingsel (list (length tables))) (tup:tf 'updating (list (length tables)))))
       (if (tup:run (strcat "--batch " (tup:q listfn) " --out " (tup:q out) " --dwgdir " (tup:q (tup:hexf (tup:dwgdir)))
                             " --codepage " (itoa (tup:codepage)) (if (tup:oldlisp) " --legacy 1" "")) out)
         (tup:applyall out tables)
-        (princ "\nBrak odpowiedzi z TableUp.exe."))))
+        (princ (tup:t 'exenoreply)))))
   (princ))
 
 ;; chwila dnia w sekundach (z ułamkiem) — do pomiaru czasu; ta sama sztuczka co tup:panelalive
@@ -1313,15 +1429,15 @@
   (setq f (tup:cuifile))
   (cond
     ((not (wcmatch (getvar "PRODUCT") "AutoCAD LT*"))
-     (princ (tup:fixlit "\nTABLEUPRIBBON jest dla AutoCAD LT. W pełnym AutoCAD kartę TABLEUP tworzy wtyczka (wariant „Wbudowany”).")))
-    ((not f) (princ (tup:fixlit "\nNie znaleziono pliku TABLEUP_LT.cuix — zainstaluj TABLEUP ponownie (cały folder z instalatorem).")))
+     (princ (tup:t 'ribbonltonly)))
+    ((not f) (princ (tup:t 'nocuix)))
     (T
      (setq r (tup:reloadcui f))
      (if (and (not (vl-catch-all-error-p r)) (= (getvar "RIBBONSTATE") 1)) (tup:writeline (tup:tabflag) "1"))
      (tup:log (strcat "wstążka LT (TABLEUPRIBBON): " (if (vl-catch-all-error-p r) (vl-catch-all-error-message r) "wczytano ponownie ") f))
      (princ (if (vl-catch-all-error-p r)
-              (strcat "\nNie udało się wczytać karty TABLEUP: " (vl-catch-all-error-message r))
-              "\nKarta TABLEUP wczytana ponownie w bieżącym obszarze roboczym."))))
+              (tup:tf 'tabfailed (list (vl-catch-all-error-message r)))
+              (tup:t 'tabloaded)))))
   (princ))
 
 ;; reaktory dla panelu; nowy rysunek przy otwartym panelu -> panel od razu pokazuje jego tabele
@@ -1381,5 +1497,5 @@
 (defun tup:version (/ v) (if (setq v (tup:readfirst (strcat (getenv "LOCALAPPDATA") "\\TABLEUP\\version.txt"))) v "?"))
 (tup:log (strcat "--- wczytano lsp " (menucmd "M=$(edtime,$(getvar,date),YYYY-MO-DD HH:MM:SS)") "  wersja: " (tup:version)
                   "  " (getvar "PRODUCT") " " (getvar "ACADVER") "  komenda: " *tup-cmd* "  exe: " *tup-exe*))
-(princ (strcat "\nTABLEUP wczytany. Komendy: " *tup-cmd* " (= TABLEUP), TABLEUPALL"))
+(princ (tup:tf 'loaded (list *tup-cmd*)))
 (princ)

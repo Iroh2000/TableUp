@@ -1,0 +1,50 @@
+# Problemy z plikiem Excel (ExcelError.cs, ExcelOpen.cs, Links.cs)
+# Para: klucz — krótko, małą literą, bez kropki (znacznik w liście); klucz.action — co zrobić (podpowiedź, okno, linia poleceń)
+
+errors.noAccess = brak dostępu do pliku
+errors.noAccess.action = Nie masz uprawnień do odczytu tego pliku. Sprawdź uprawnienia folderu albo poproś jego właściciela.
+errors.locked = plik zajęty przez inny program
+errors.locked.action = Plik jest w tej chwili używany na wyłączność (np. trwa zapis albo synchronizacja). Spróbuj ponownie za chwilę (↻).
+errors.read = błąd odczytu pliku
+errors.corrupted = plik uszkodzony
+errors.corrupted.action = Pliku nie da się odczytać: jest uszkodzony albo to nie jest plik Excel (.xlsx). Otwórz go w Excelu: jeśli zaproponuje naprawę, napraw i zapisz.
+errors.empty = plik jest pusty (0 bajtów)
+errors.empty.action = Plik nie zawiera danych — zwykle to przerwane kopiowanie albo synchronizacja. Sprawdź, czy w folderze nie ma poprawnej kopii.
+
+# --- inny format ---
+errors.password = plik chroniony hasłem
+errors.password.action = Plik jest zaszyfrowany hasłem do otwarcia i nie da się go odczytać. Otwórz go w Excelu i usuń hasło (Plik → Informacje → Chroń skoroszyt → Szyfruj przy użyciu hasła → puste pole), potem zapisz. Ochrona arkusza i hasło tylko do zapisu nie przeszkadzają.
+errors.oldXls = stary format .xls
+errors.oldXls.action = TableUp czyta tylko pliki .xlsx i .xlsm. Otwórz go w Excelu, zapisz jako „Skoroszyt programu Excel (*.xlsx)” i wskaż nowy plik („{@main.relocate}”).
+errors.xlsb = format .xlsb
+errors.xlsb.action = TableUp nie czyta skoroszytów binarnych (.xlsb). Otwórz go w Excelu, zapisz jako „Skoroszyt programu Excel (*.xlsx)” i wskaż nowy plik („{@main.relocate}”).
+errors.notExcel = to nie jest plik Excel
+errors.notExcel.action = Plik jest archiwum ZIP, ale nie skoroszytem Excela. Wskaż właściwy plik („{@main.relocate}”).
+
+# --- pliku nie ma ---
+errors.notFound = nie znaleziono pliku
+errors.notFound.action = Wskaż plik przyciskiem „{@main.relocate}” albo „{@main.browse}”.
+# {0} rozszerzenie z kropką
+errors.onlyOldFormat = jest tylko wersja {0}
+# {0} nazwa pliku z łącza, {1} plik znaleziony obok
+errors.onlyOldFormat.action = Pliku „{0}” nie ma, ale obok leży „{1}”. TableUp czyta tylko .xlsx i .xlsm — otwórz go w Excelu i zapisz jako „Skoroszyt programu Excel (*.xlsx)” pod starą nazwą „{0}”, tabela znowu się połączy.
+errors.otherExtension = plik ma teraz rozszerzenie {0}
+errors.otherExtension.action = Pliku „{0}” nie ma, ale obok leży „{1}”. Wskaż go przyciskiem „{@main.relocate}” albo „{@main.browse}”.
+errors.networkFolder = folder sieciowy niedostępny
+errors.networkFolder.action = Brak połączenia z {0}. Sprawdź sieć / VPN i spróbuj ponownie (↻).
+errors.drive = dysk {0} niedostępny
+errors.drive.action = Dysk {0} nie jest podłączony na tym komputerze. Podłącz go (sieć / VPN) i spróbuj ponownie (↻) albo wskaż plik w innym miejscu.
+
+# --- arkusz i zakres ---
+errors.noSheet = brak arkusza
+errors.noSheet.action = W pliku nie ma arkusza „{0}” (zmieniono nazwę albo usunięto). Otwórz tabelę w edytorze i wybierz arkusz.
+# linia poleceń CAD
+errors.noSheetNamed = brak arkusza: {0}
+errors.badRange = zły zakres: {0}
+
+# --- tabela bez nazwy łącza: {0} uchwyt w rysunku ---
+errors.unnamedTable = tabela {0}
+
+# --- Otwórz w Excelu ---
+errors.excelStart = Nie można uruchomić Excela.
+errors.excelNoSheet = W pliku nie ma arkusza „{0}”.

@@ -67,12 +67,12 @@ public static partial class Setup
         var errors = new List<string>();
         void Try(Action a) { try { a(); } catch (Exception ex) { errors.Add(ex.Message); } }
 
-        progress("Przenoszenie ustawień z UPDTABLE…");
+        progress(Lang.S("setup.progress.importOld"));
         int before = errors.Count;
         Try(ImportOldSettings);
         if (errors.Count > before) return errors[0];   // bez przeniesionych ustawień nie usuwamy ich jedynej kopii
 
-        progress("Usuwanie poprzedniego programu (UPDTABLE)…");
+        progress(Lang.S("setup.progress.removeOld"));
         // foldery support LT: zaufane dodał stary program, potrzebuje ich też TableUp — przejmujemy wpis
         Try(() =>
         {

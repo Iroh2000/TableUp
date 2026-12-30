@@ -23,16 +23,16 @@ public static class Wallpapers
     /// Obrazów nie ma w repozytorium (.gitignore: src/TableUp/tapety) — program zbudowany bez nich pokazuje tylko „bez obrazu” i własny plik.</summary>
     public static string DefaultSetting => All.Length > 0 && Exists(DefaultKey) ? Setting(DefaultKey) : "";
 
-    /// <summary>Klucz (nazwa pliku bez rozszerzenia) i nazwa w ustawieniach — kolejność jak kafelki w ⚙.</summary>
+    /// <summary>Klucz (nazwa pliku bez rozszerzenia) i nazwa w ustawieniach (klucz słownika, napis: Lang.S) — kolejność jak kafelki w ⚙.</summary>
     public static readonly (string Key, string Name)[] All = new[]
     {
-        ("1915",       "Most 1915 Çanakkale"),
-        ("goldengate", "Golden Gate we mgle"),
-        ("bosfor",     "Most Yavuz Sultan Selim"),
-        ("hongkong",   "Most Hongkong – Zhuhai – Makau"),
-        ("gateshead",  "Gateshead Millennium o zachodzie"),
-        ("newa",       "Most wantowy nad Newą"),
-        ("ferrari",    "Czerwone Ferrari"),
+        ("1915",       Lang.Key("settings.wallpaper.canakkale")),
+        ("goldengate", Lang.Key("settings.wallpaper.goldenGate")),
+        ("bosfor",     Lang.Key("settings.wallpaper.bosphorus")),
+        ("hongkong",   Lang.Key("settings.wallpaper.hongKong")),
+        ("gateshead",  Lang.Key("settings.wallpaper.gateshead")),
+        ("newa",       Lang.Key("settings.wallpaper.neva")),
+        ("ferrari",    Lang.Key("settings.wallpaper.ferrari")),
     }.Where(x => typeof(Wallpapers).Assembly.GetManifestResourceInfo("TABLEUP.tapety." + x.Item1 + ".jpg") != null).ToArray();
 
     public static bool IsBuiltin(string setting) => setting.StartsWith(Prefix, StringComparison.Ordinal);
@@ -44,7 +44,7 @@ public static class Wallpapers
 
     public static string Name(string key)
     {
-        foreach (var (k, n) in All) if (k == key) return n;
+        foreach (var (k, n) in All) if (k == key) return Lang.S(n);
         return key;
     }
 

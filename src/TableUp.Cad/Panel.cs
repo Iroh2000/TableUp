@@ -61,8 +61,8 @@ public static class Panel
                 {
                     try
                     {
-                        new NotifyWindow("TableUp — nowa wersja", Notify.UpdateText(label), AcApp.MainWindow.Handle, _view!.Dark,
-                                         Toast.Kind.Ok, Notify.RunInstaller, "Aktualizuj…").Show();
+                        new NotifyWindow(Lang.S("cad.newVersion.title"), Notify.UpdateText(label), AcApp.MainWindow.Handle, _view!.Dark,
+                                         Toast.Kind.Ok, Notify.RunInstaller, Lang.S("cad.newVersion.update")).Show();
                     }
                     catch (Exception ex) { Dwg.Log("nowa wersja: " + ex.Message); }
                 }));
@@ -151,7 +151,7 @@ public static class Panel
                 if (ico != null) { var i = new System.Drawing.Icon(ico); _ps.LightThemedIcon = i; _ps.DarkThemedIcon = i; }
             }
             catch { }
-            _ps.AddVisual("Tabele Excel", _view, true);
+            _ps.AddVisual(Lang.S("cad.panel.title"), _view, true);
             _ps.StateChanged += (_, e) =>
             {
                 if (e.NewState != Autodesk.AutoCAD.Windows.StateEventIndex.Show) return;
@@ -209,7 +209,7 @@ public static class Panel
             if (!st.Contains("TableUp.", StringComparison.Ordinal)) return;
             try { File.AppendAllText(Dwg.Tmp("tableup_error.txt"), DateTime.Now + " panel\n" + e.Exception + "\n\n"); } catch { }
             e.Handled = true;
-            _view?.SetStatus("Błąd: " + e.Exception.Message + " (szczegóły: %TEMP%\\tableup_error.txt)", true);
+            _view?.SetStatus(Lang.S("cad.panel.error", e.Exception.Message), true);
         };
     }
 }
@@ -246,8 +246,8 @@ sealed class CadPanelHost : IPanelHost
     public string? NotReady()
     {
         var doc = AcApp.DocumentManager.MdiActiveDocument;
-        if (doc == null) return "Brak otwartego rysunku.";
-        if (!doc.Editor.IsQuiescent) return "Zakończ najpierw bieżące polecenie AutoCAD (Esc).";
+        if (doc == null) return Lang.S("cad.panel.noDrawing");
+        if (!doc.Editor.IsQuiescent) return Lang.S("cad.panel.busy");
         return null;
     }
 
@@ -257,7 +257,7 @@ sealed class CadPanelHost : IPanelHost
     {
         var doc = (AcDoc)token;
         // w międzyczasie przełączono rysunek — nie piszemy do innego niż ten, z którego była lista
-        if (AcApp.DocumentManager.MdiActiveDocument != doc) throw new PanelException("Zmieniono rysunek — nic nie zapisano.");
+        if (AcApp.DocumentManager.MdiActiveDocument != doc) throw new PanelException(Lang.S("cad.panel.drawingChanged"));
         var map = _map;
         await AcApp.DocumentManager.ExecuteInCommandContextAsync(_ =>
         {

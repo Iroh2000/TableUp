@@ -41,16 +41,13 @@ public static class Notify
     public static string Text(Result r)
     {
         var parts = new List<string>();
-        if (r.Stale > 0) parts.Add(Pl(r.Stale, "tabela ma", "tabele mają", "tabel ma") + " nowe dane w Excelu");
-        if (r.Problems > 0) parts.Add(Pl(r.Problems, "tabela ma", "tabele mają", "tabel ma") + " problem z plikiem Excel");
+        if (r.Stale > 0) parts.Add(Lang.N("panel.notify.changed", r.Stale));
+        if (r.Problems > 0) parts.Add(Lang.N("panel.notify.problems", r.Problems));
         var s = string.Join(", ", parts) + ".";
         var shown = r.Names.Take(4).ToList();
-        if (shown.Count > 0) s += "\n• " + string.Join("\n• ", shown) + (r.Names.Count > shown.Count ? $"\n… i {r.Names.Count - shown.Count} więcej" : "");
+        if (shown.Count > 0) s += "\n• " + string.Join("\n• ", shown) + (r.Names.Count > shown.Count ? "\n" + Lang.S("panel.notify.more", r.Names.Count - shown.Count) : "");
         return s;
     }
-
-    static string Pl(int n, string one, string few, string many) =>
-        $"{n} " + (n == 1 ? one : n % 10 is >= 2 and <= 4 && n % 100 is < 12 or > 14 ? few : many);
 
     // ---------- nowa wersja w folderze instalacji (zwykle serwer) ----------
 
@@ -83,14 +80,13 @@ public static class Notify
     /// <summary>Sprawdzenie przy otwarciu rysunku: włączone w ustawieniach i dziś jeszcze nie było.</summary>
     public static bool UpdateDue() { Settings.Reload(); return Settings.UpdateCheck && Settings.Source != "" && Settings.UpdateChecked != Settings.Today; }
 
-    public static string UpdateText(string label) =>
-        $"Na serwerze jest nowa wersja TableUp {label} (masz {AppInfo.Label}).\nZamknij AutoCAD (zapisz rysunki) i kliknij „Aktualizuj…”.";
+    public static string UpdateText(string label) => Lang.S("panel.version.text", label, AppInfo.Label);
 
     public static void RunInstaller()
     {
         // --update-wait: instalator czeka, aż użytkownik zamknie AutoCAD, i sam aktualizuje (SetupWindow.StartWaiting)
         try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(UpdateExe, "--update-wait") { UseShellExecute = true }); }
-        catch (Exception ex) { System.Windows.MessageBox.Show("Nie można uruchomić instalatora:\n" + ex.Message, "TableUp"); }
+        catch (Exception ex) { System.Windows.MessageBox.Show(Lang.S("panel.version.installerError", ex.Message), "TableUp"); }
     }
 
     /// <summary>Motyw okienka: ustawienie użytkownika, przy "auto" — motyw CAD (0 = ciemny), a bez niego — Windows.</summary>

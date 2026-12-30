@@ -25,7 +25,7 @@ public static class ExcelOpen
         dynamic? app = null;
         try { GetActiveObject(ref clsid, IntPtr.Zero, out object o); app = o; } catch { }
         app ??= Activator.CreateInstance(Type.GetTypeFromCLSID(clsid)!);
-        if (app == null) return "Nie można uruchomić Excela.";
+        if (app == null) return Lang.S("errors.excelStart");
 
         app.Visible = true;
         dynamic? wb = null;
@@ -38,7 +38,7 @@ public static class ExcelOpen
         {
             dynamic ws;
             try { ws = wb.Worksheets[sheet]; }
-            catch { return $"W pliku nie ma arkusza „{sheet}”."; }
+            catch { return Lang.S("errors.excelNoSheet", sheet); }
             ws.Activate();
             if (range != "")
                 try

@@ -51,11 +51,11 @@ public partial class MainWindow
         int n = Users(key).Count;
         var rel = Args.RelativeTo(f, _args.DwgDir);
         var where = System.IO.Path.GetDirectoryName(rel != "" && !rel.StartsWith("..") ? rel : f);
-        FoundText.Text = $"💡 Znaleziono plik „{System.IO.Path.GetFileName(f)}”" +
-                         (string.IsNullOrEmpty(where) ? "" : $" (folder: {where})") + " — ma wszystkie potrzebne arkusze." +
-                         (n > 1 ? $" Stary plik używa {n} tabel." : "");
+        var file = System.IO.Path.GetFileName(f);
+        FoundText.Text = (string.IsNullOrEmpty(where) ? Lang.S("main.found.text", file) : Lang.S("main.found.textFolder", file, where)) +
+                         (n > 1 ? " " + Lang.N("main.found.usedBy", n) : "");
         FoundBanner.ToolTip = f;
-        FoundBtn.Content = n > 1 ? "Podłącz we wszystkich" : "Podłącz";
+        FoundBtn.Content = n > 1 ? Lang.S("main.found.connectAll") : Lang.S("main.found.connect");
         FoundOneBtn.Visibility = n > 1 ? Visibility.Visible : Visibility.Collapsed;
         FoundBanner.Visibility = Visibility.Visible;
     }
@@ -76,14 +76,14 @@ public partial class MainWindow
         {
             if (!LinkItem.SheetNames(f).Contains(it.Sheet))
             {
-                MessageBox.Show(this, $"W pliku „{System.IO.Path.GetFileName(f)}” nie ma arkusza „{it.Sheet}”.\n\nNic nie zmieniono.",
-                                "Zmiana lokalizacji pliku", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(this, Lang.S("main.move.noSheet", System.IO.Path.GetFileName(f), it.Sheet),
+                                Lang.S("main.move.title"), MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
         }
         catch (Exception ex)
         {
-            MessageBox.Show(this, "Nie można odczytać pliku:\n" + ex.Message, "TableUp", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(this, Lang.S("main.file.readFailed", ex.Message), "TableUp", MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
         it.Path = f; it.File = f; it.Rel = Args.RelativeTo(f, _args.DwgDir);
@@ -120,7 +120,7 @@ public partial class MainWindow
         try { names = LinkItem.SheetNames(newPath); }
         catch (Exception ex)
         {
-            MessageBox.Show(this, "Nie można odczytać pliku:\n" + ex.Message, "TableUp", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(this, Lang.S("main.file.readFailed", ex.Message), "TableUp", MessageBoxButton.OK, MessageBoxImage.Warning);
             return 0;
         }
         var users = Users(oldKey).Where(i => i != except).ToList();
@@ -131,14 +131,14 @@ public partial class MainWindow
             var missing = string.Join("\n", bad.Select(i => i.Sheet).Distinct().Select(s => "  • " + s));
             if (ok.Count == 0)
             {
-                MessageBox.Show(this, $"W pliku „{System.IO.Path.GetFileName(newPath)}” nie ma arkuszy używanych przez tabele:\n{missing}\n\nNic nie zmieniono.",
-                                "Zmiana lokalizacji pliku", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(this, Lang.S("main.move.noSheets", System.IO.Path.GetFileName(newPath), missing),
+                                Lang.S("main.move.title"), MessageBoxButton.OK, MessageBoxImage.Warning);
                 return 0;
             }
             if (ask && MessageBox.Show(this,
-                    $"W pliku „{System.IO.Path.GetFileName(newPath)}” brakuje arkuszy:\n{missing}\n\n" +
-                    $"{bad.Count} tabel z tymi arkuszami zostanie bez zmian.\nZmienić plik w pozostałych {ok.Count}?",
-                    "Zmiana lokalizacji pliku", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes)
+                    Lang.S("main.move.missingSheets", System.IO.Path.GetFileName(newPath), missing) + "\n\n" +
+                    Lang.N("main.move.keep", bad.Count) + "\n" + Lang.N("main.move.askRest", ok.Count),
+                    Lang.S("main.move.title"), MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes)
                 return 0;
         }
         var rel = Args.RelativeTo(newPath, _args.DwgDir);
@@ -165,7 +165,7 @@ public partial class MainWindow
         KeepEdits();
         var dlg = new Window
         {
-            Owner = this, Title = "Pliki Excel w rysunku", Width = 720, SizeToContent = SizeToContent.Height,
+            Owner = this, Title = Lang.S("main.files.title"), Width = 720, SizeToContent = SizeToContent.Height,
             WindowStartupLocation = WindowStartupLocation.CenterOwner, ResizeMode = ResizeMode.NoResize,
             Background = Brushes.White, FontFamily = FontFamily, ShowInTaskbar = false
         };
@@ -173,12 +173,11 @@ public partial class MainWindow
         var rows = new StackPanel();
         root.Children.Add(new TextBlock
         {
-            Text = "Pliki Excel używane przez tabele tego rysunku. „Zmień…” = wskaż plik w nowym miejscu lub o nowej nazwie — " +
-                   "wszystkie tabele z tego pliku dostaną nowy plik (arkusze i zakresy bez zmian). Zapis przez Zapisz / OK.",
+            Text = Lang.S("main.files.intro"),
             TextWrapping = TextWrapping.Wrap, Foreground = B("#555"), FontSize = 12.5, Margin = new Thickness(0, 0, 0, 12)
         });
         root.Children.Add(new ScrollViewer { Content = rows, MaxHeight = 520, VerticalScrollBarVisibility = ScrollBarVisibility.Auto });
-        var close = new Button { Content = "Zamknij", Style = (Style)FindResource("BtnWhite"), HorizontalAlignment = HorizontalAlignment.Right,
+        var close = new Button { Content = Lang.S("main.files.close"), Style = (Style)FindResource("BtnWhite"), HorizontalAlignment = HorizontalAlignment.Right,
                                  Margin = new Thickness(0, 14, 0, 0), Padding = new Thickness(16, 6, 16, 6), IsCancel = true };
         close.Click += (_, _) => dlg.Close();
         root.Children.Add(close);
@@ -189,12 +188,12 @@ public partial class MainWindow
             rows.Children.Clear();
             int marked = _items.Count(i => i.Orphan && i.Delete);
             if (marked > 0)
-                rows.Children.Add(new TextBlock { Text = $"🗑 {marked} łączy bez tabeli do usunięcia — zostaną usunięte po Zapisz / OK.",
+                rows.Children.Add(new TextBlock { Text = Lang.N("main.files.marked", marked),
                                                   Foreground = B("#C0392B"), FontSize = 12, Margin = new Thickness(2, 0, 0, 8) });
             var groups = _items.Where(i => i.Remove == "" && !i.Delete && !(i.IsNew && i.Path == "") && SourceKey(i) != "")
                                .GroupBy(SourceKey).OrderBy(g => g.First().Path != "").ThenBy(g => g.Key).ToList();
             if (groups.Count == 0)
-                rows.Children.Add(new TextBlock { Text = "W rysunku nie ma połączeń z plikami Excel.", Foreground = B("#888") });
+                rows.Children.Add(new TextBlock { Text = Lang.S("main.files.none"), Foreground = B("#888") });
             foreach (var g in groups)
             {
                 var first = g.First();
@@ -211,15 +210,15 @@ public partial class MainWindow
                 var info = new StackPanel();
                 info.Children.Add(new TextBlock { Text = (exists ? "✓  " : "✗  ") + System.IO.Path.GetFileName(shown), FontSize = 13.5, FontWeight = FontWeights.SemiBold,
                                                   Foreground = exists ? B("#1E7A57") : B("#C0392B"), TextTrimming = TextTrimming.CharacterEllipsis, ToolTip = shown });
-                info.Children.Add(new TextBlock { Text = System.IO.Path.GetDirectoryName(shown) + (exists ? "" : "  — nie znaleziono pliku"),
+                info.Children.Add(new TextBlock { Text = exists ? System.IO.Path.GetDirectoryName(shown) : Lang.S("main.files.notFound", System.IO.Path.GetDirectoryName(shown)),
                                                   FontSize = 11.5, Foreground = B("#8A8A96"), TextTrimming = TextTrimming.CharacterEllipsis, ToolTip = shown });
                 var names = string.Join(", ", g.Select(i => i.Title));
                 int nt = g.Count(i => !i.Orphan), no = g.Count(i => i.Orphan);
-                var cnt = (nt > 0 ? $"{nt} tabel" : "") + (nt > 0 && no > 0 ? " + " : "") + (no > 0 ? $"{no} łączy bez tabeli" : "");
+                var cnt = (nt > 0 ? Lang.N("main.tables", nt) : "") + (nt > 0 && no > 0 ? " + " : "") + (no > 0 ? Lang.N("main.orphans", no) : "");
                 info.Children.Add(new TextBlock { Text = $"{cnt}: {names}", FontSize = 11.5, Foreground = B("#555"),
                                                   TextTrimming = TextTrimming.CharacterEllipsis, ToolTip = names, Margin = new Thickness(0, 2, 0, 0) });
                 if (!string.IsNullOrEmpty(found))
-                    info.Children.Add(new TextBlock { Text = "💡 znaleziono: " + System.IO.Path.GetFileName(found) + "  (" + System.IO.Path.GetDirectoryName(found) + ")",
+                    info.Children.Add(new TextBlock { Text = Lang.S("main.files.found", System.IO.Path.GetFileName(found), System.IO.Path.GetDirectoryName(found)),
                                                       FontSize = 11.5, Foreground = B("#145C43"), TextTrimming = TextTrimming.CharacterEllipsis, ToolTip = found,
                                                       Margin = new Thickness(0, 3, 0, 0) });
                 grid.Children.Add(info);
@@ -229,20 +228,20 @@ public partial class MainWindow
                 var key = g.Key;
                 if (!string.IsNullOrEmpty(found))
                 {
-                    var use = new Button { Content = "Użyj znalezionego", Style = (Style)FindResource("BtnWhite"), Padding = new Thickness(10, 4, 10, 4),
+                    var use = new Button { Content = Lang.S("main.files.useFound"), Style = (Style)FindResource("BtnWhite"), Padding = new Thickness(10, 4, 10, 4),
                                            Margin = new Thickness(0, 0, 8, 0), Foreground = B("#145C43") };
                     use.Click += (_, _) => { ApplyRelocation(key, found!, null); Fill(); };
                     btns.Children.Add(use);
                 }
-                var change = new Button { Content = "Zmień…", Style = (Style)FindResource("BtnWhite"), Padding = new Thickness(12, 4, 12, 4) };
+                var change = new Button { Content = Lang.S("main.files.change"), Style = (Style)FindResource("BtnWhite"), Padding = new Thickness(12, 4, 12, 4) };
                 change.Click += (_, _) =>
                 {
                     var dir = System.IO.Path.GetDirectoryName(shown);
                     while (!string.IsNullOrEmpty(dir) && !System.IO.Directory.Exists(dir)) dir = System.IO.Path.GetDirectoryName(dir);
                     var od = new OpenFileDialog
                     {
-                        Title = "Nowe miejsce pliku " + System.IO.Path.GetFileName(shown),
-                        Filter = "Pliki Excel (*.xlsx;*.xlsm)|*.xlsx;*.xlsm",
+                        Title = Lang.S("main.files.newPlace", System.IO.Path.GetFileName(shown)),
+                        Filter = Lang.S("main.file.type") + " (*.xlsx;*.xlsm)|*.xlsx;*.xlsm",
                         InitialDirectory = !string.IsNullOrEmpty(dir) ? dir : _args.DwgDir
                     };
                     if (od.ShowDialog(dlg) != true || string.Equals(od.FileName, key, StringComparison.OrdinalIgnoreCase)) return;
@@ -253,9 +252,9 @@ public partial class MainWindow
                 var orphans = g.Where(i => i.Orphan).ToList();
                 if (orphans.Count > 0)
                 {
-                    var del = new Button { Content = $"🗑 Usuń {orphans.Count} łączy bez tabeli", Style = (Style)FindResource("BtnWhite"),
+                    var del = new Button { Content = Lang.N("main.files.deleteOrphans", orphans.Count), Style = (Style)FindResource("BtnWhite"),
                                            Padding = new Thickness(10, 4, 10, 4), Margin = new Thickness(8, 0, 0, 0), Foreground = B("#C0392B"),
-                                           ToolTip = "łącza DATALINK, których tabel nie ma już w rysunku (śmieci po kopiowaniu) — usunięcie przy Zapisz / OK" };
+                                           ToolTip = Lang.S("main.files.deleteOrphans.tip") };
                     del.Click += (_, _) =>
                     {
                         foreach (var o in orphans) o.Delete = true;

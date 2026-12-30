@@ -111,17 +111,18 @@ public sealed class TablesView : UserControl
     PanelTheme _t;
 
     readonly DockPanel _root = new();
+    readonly Grid _bar = new() { Margin = new Thickness(10, 0, 10, 4) };
     readonly TextBox _search = new() { FontSize = 12.5, Padding = new Thickness(6, 4, 6, 4), BorderThickness = new Thickness(1) };
-    readonly TextBlock _searchHint = new() { Text = "Szukaj tabeli, arkusza, pliku…", FontSize = 12.5, Margin = new Thickness(9, 5, 0, 0), IsHitTestVisible = false };
-    readonly Button _allBtn = new() { Content = Glyphs.Label(Glyphs.Refresh(), "Aktualizuj wszystko"), ToolTip = "zaktualizuj wszystkie tabele rysunku danymi z Excela" };
-    readonly Button _editBtn = new() { Content = "Edytor…", ToolTip = "otwórz duże okno: podgląd Excela, zakres, nowe połączenie (dwuklik na tabeli)" };
-    readonly Button _reloadBtn = new() { Content = "↻", ToolTip = "odśwież listę i sprawdź Excel" };
-    readonly Button _logBtn = new() { Content = Glyphs.Label(Glyphs.Log(), "Raport"), ToolTip = "Raport diagnostyczny — gdy coś nie działa, zapisz jeden plik z dziennikami programu do przesłania" };
-    readonly Button _newBtn = new() { Content = "+", FontWeight = FontWeights.Bold, ToolTip = "nowa tabela z Excela: wybierz plik, arkusz i zakres, potem „Wstaw do rysunku”" };
+    readonly TextBlock _searchHint = new() { Text = Lang.S("panel.search.hint"), FontSize = 12.5, Margin = new Thickness(9, 5, 0, 0), IsHitTestVisible = false };
+    readonly Button _allBtn = new() { Content = Glyphs.Label(Glyphs.Refresh(), Lang.S("panel.updateAll")), ToolTip = Lang.S("panel.updateAll.tip") };
+    readonly Button _editBtn = new() { ToolTip = Lang.S("panel.editor.tip") };
+    readonly Button _reloadBtn = new() { Content = "↻", ToolTip = Lang.S("panel.reload.tip") };
+    readonly Button _logBtn = new() { ToolTip = Lang.S("panel.report.tip") };
+    readonly Button _newBtn = new() { Content = "+", FontWeight = FontWeights.Bold, ToolTip = Lang.S("panel.new.tip") };
     readonly Button _selBtn = new() { Visibility = Visibility.Collapsed, Margin = new Thickness(10, 0, 10, 4),
-                                      ToolTip = "zaktualizuj danymi z Excela tylko tabele zaznaczone w rysunku (klik w liście zaznacza, Ctrl+klik dodaje)" };
+                                      ToolTip = Lang.S("panel.updateSelected.tip") };
     readonly Button _orphBtn = new() { Visibility = Visibility.Collapsed, Margin = new Thickness(10, 0, 10, 4),
-                                       ToolTip = "usuń wszystkie łącza DATALINK, które nie mają tabeli w rysunku (najpierw pyta)" };
+                                       ToolTip = Lang.S("panel.deleteLinks.tip") };
     readonly TextBlock _status = new() { FontSize = 11.5, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(10, 2, 10, 6) };
     readonly StackPanel _list = new();
     readonly DispatcherTimer _refresh = new(DispatcherPriority.Background);
@@ -147,16 +148,17 @@ public sealed class TablesView : UserControl
         sg.Children.Add(_search);
         sg.Children.Add(_searchHint);
         top.Children.Add(sg);
-        var bar = new Grid { Margin = new Thickness(10, 0, 10, 4) };
-        bar.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-        bar.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-        bar.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-        bar.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-        bar.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        foreach (var w in new[] { new GridLength(1, GridUnitType.Star), GridLength.Auto, GridLength.Auto, GridLength.Auto, GridLength.Auto })
+            _bar.ColumnDefinitions.Add(new ColumnDefinition { Width = w });
+        _bar.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        _bar.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         Grid.SetColumn(_newBtn, 1); Grid.SetColumn(_editBtn, 2); Grid.SetColumn(_reloadBtn, 3); Grid.SetColumn(_logBtn, 4);
-        _newBtn.Margin = _editBtn.Margin = _reloadBtn.Margin = _logBtn.Margin = new Thickness(6, 0, 0, 0);
-        bar.Children.Add(_allBtn); bar.Children.Add(_newBtn); bar.Children.Add(_editBtn); bar.Children.Add(_reloadBtn); bar.Children.Add(_logBtn);
-        top.Children.Add(bar);
+        _bar.Children.Add(_allBtn); _bar.Children.Add(_newBtn); _bar.Children.Add(_editBtn); _bar.Children.Add(_reloadBtn); _bar.Children.Add(_logBtn);
+        // napis znika z przycisku w wąskim panelu — nazwa zostaje dla czytników ekranu
+        System.Windows.Automation.AutomationProperties.SetName(_editBtn, Lang.S("panel.editor"));
+        System.Windows.Automation.AutomationProperties.SetName(_logBtn, Lang.S("panel.report"));
+        _bar.SizeChanged += (_, e) => { if (e.WidthChanged) FitBar(); };
+        top.Children.Add(_bar);
         top.Children.Add(_selBtn);
         top.Children.Add(_orphBtn);
         top.Children.Add(_status);
@@ -254,19 +256,18 @@ public sealed class TablesView : UserControl
         var dlg = new Microsoft.Win32.SaveFileDialog
         {
             FileName = Diagnostics.DefaultFileName(),
-            Filter = "Pliki tekstowe (*.txt)|*.txt",
+            Filter = Lang.S("panel.report.textFiles") + "|*.txt",
             InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory)
         };
         if (dlg.ShowDialog() != true) return;
         try
         {
             File.WriteAllText(dlg.FileName, Diagnostics.Build());
-            MessageBox.Show("Zapisano:\n" + dlg.FileName + "\n\nTen plik można wysłać osobie, która pomaga z problemem.",
-                            "TableUp", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show(Lang.S("panel.report.saved", dlg.FileName), "TableUp", MessageBoxButton.OK, MessageBoxImage.Information);
         }
         catch (Exception ex)
         {
-            MessageBox.Show("Nie można zapisać pliku:\n" + ex.Message, "TableUp", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(Lang.S("panel.report.error", ex.Message), "TableUp", MessageBoxButton.OK, MessageBoxImage.Warning);
         }
     }
 
@@ -296,8 +297,65 @@ public sealed class TablesView : UserControl
         };
         StyleButton(_allBtn, true);
         StyleButton(_selBtn, true);
+        FitBar();
         _status.Foreground = _t.Dim;
         Render();
+    }
+
+    int _barMode = -1;   // układ górnych przycisków, patrz FitBar
+
+    /// <summary>Górne przyciski w dostępnej szerokości: "Aktualizuj wszystko" zawsze z całym napisem. Gdy brakuje miejsca,
+    /// najpierw "Raport", potem "Edytor…" to sama ikona (opis w podpowiedzi), a w najwęższym panelu te przyciski schodzą
+    /// do drugiego wiersza. Szerokości zmierzone, nie na stałe — napisy zależą od języka.</summary>
+    void FitBar()
+    {
+        const double gap = 6;
+        object Edit(bool text) => text ? Lang.S("panel.editor") : EditIcon();
+        FrameworkElement Log(bool text) => text ? (FrameworkElement)Glyphs.Label(Glyphs.Log(), Lang.S("panel.report")) : Glyphs.Log();
+        // mierzymy osobną kopię treści: przycisk w oknie po zmianie Content oddaje starą szerokość aż do następnego układu okna
+        double Need(Button b, object content)
+        {
+            var c = content as FrameworkElement ?? new TextBlock { Text = content as string ?? "" };
+            System.Windows.Documents.TextElement.SetFontFamily(c, FontFamily);
+            System.Windows.Documents.TextElement.SetFontSize(c, b.FontSize);
+            c.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+            return Math.Ceiling(c.DesiredSize.Width + b.Padding.Left + b.Padding.Right + b.BorderThickness.Left + b.BorderThickness.Right);
+        }
+        double width = _bar.ActualWidth;
+        int mode = 0;   // 0 = wszystkie napisy, 1 = "Raport" jako ikona, 2 = także "Edytor…"; +3 = drugi wiersz
+        if (width > 0)
+        {
+            double all = Need(_allBtn, Glyphs.Label(Glyphs.Refresh(), Lang.S("panel.updateAll")));
+            double plus = Need(_newBtn, new Border { Width = 12 }) + Need(_reloadBtn, _reloadBtn.Content) + 4 * gap;
+            double[] rest = [plus + Need(_editBtn, Edit(true)) + Need(_logBtn, Log(true)),
+                             plus + Need(_editBtn, Edit(true)) + Need(_logBtn, Log(false)),
+                             plus + Need(_editBtn, Edit(false)) + Need(_logBtn, Log(false))];
+            mode = Array.FindIndex(rest, r => all + r <= width);
+            if (mode < 0) { mode = Array.FindIndex(rest, r => r <= width); mode = mode < 0 ? 5 : mode + 3; }
+        }
+        if (mode == _barMode) return;
+        _barMode = mode;
+        bool twoRows = mode >= 3;
+        _editBtn.Content = Edit(mode % 3 < 2);
+        _logBtn.Content = Log(mode % 3 < 1);
+        Grid.SetColumnSpan(_allBtn, twoRows ? 5 : 1);
+        foreach (var b in new[] { _newBtn, _editBtn, _reloadBtn, _logBtn })
+        {
+            Grid.SetRow(b, twoRows ? 1 : 0);
+            b.Margin = new Thickness(gap, twoRows ? 4 : 0, 0, 0);
+        }
+    }
+
+    /// <summary>Ołówek — "Edytor…" bez napisu; kolor z przycisku (także wyszarzonego), wielkość jak Glyphs.</summary>
+    static System.Windows.Shapes.Path EditIcon()
+    {
+        var p = new System.Windows.Shapes.Path
+        {
+            Data = Geometry.Parse("M1.6,12.4 L2.4,9.2 L9.8,1.8 L12.2,4.2 L4.8,11.6 Z M8,3.6 L10.4,6"), Width = 14, Height = 14, StrokeThickness = 1.4,
+            StrokeLineJoin = PenLineJoin.Round, VerticalAlignment = VerticalAlignment.Center
+        };
+        p.SetBinding(System.Windows.Shapes.Shape.StrokeProperty, new System.Windows.Data.Binding("(TextElement.Foreground)") { RelativeSource = System.Windows.Data.RelativeSource.Self });
+        return p;
     }
 
     public bool Dark => _t.Dark;
@@ -320,7 +378,7 @@ public sealed class TablesView : UserControl
         var gen = ++_gen;
         Checked = false;
         var pl = _host.LoadList();
-        if (pl == null) { _hasDoc = false; _items = new(); Render(); SetStatus("Brak otwartego rysunku."); return; }
+        if (pl == null) { _hasDoc = false; _items = new(); Render(); SetStatus(Lang.S("panel.status.noDrawing")); return; }
         _hasDoc = true;
         if (!Equals(_updatedKey, pl.Key)) { _updated.Clear(); _updatedKey = pl.Key; }
         _dwgDir = pl.DwgDir;
@@ -390,15 +448,15 @@ public sealed class TablesView : UserControl
         // "stale" = wymaga uwagi, ale nie jest zerwane: Excel zmieniony ALBO zakres urósł — inaczej "zakres" nie ruszał
         // wskaźnika na wstążce (zielone "Wszystko aktualne" mimo tabel do poprawienia).
         int tables = _items.Count(i => !i.Orphan), stale = _items.Count(i => i.Grown != "" || i.Stale), bad = _items.Count(i => i.Problem != "");
-        var s = tables == 0 ? "W rysunku nie ma tabel połączonych z Excelem." : $"Tabel: {tables}";
-        if (stale > 0) s += $" · zmienione w Excelu: {stale}";
-        if (bad > 0) s += $" · problemy: {bad}";
+        var s = tables == 0 ? Lang.S("panel.status.noTables") : Lang.S("panel.status.tables", tables);
+        if (stale > 0) s += " · " + Lang.S("panel.status.changed", stale);
+        if (bad > 0) s += " · " + Lang.S("panel.status.problems", bad);
         int orphans = _items.Count(i => i.Orphan);
-        if (orphans > 0) s += $" · bez tabeli: {orphans}";
+        if (orphans > 0) s += " · " + Lang.S("panel.status.noTable", orphans);
         _orphBtn.Visibility = orphans > 0 ? Visibility.Visible : Visibility.Collapsed;
-        _orphBtn.Content = Glyphs.Label(Glyphs.Cross(new SolidColorBrush(Color.FromRgb(0xF0, 0x55, 0x55))), $"Usuń łącza bez tabeli ({orphans})");
+        _orphBtn.Content = Glyphs.Label(Glyphs.Cross(new SolidColorBrush(Color.FromRgb(0xF0, 0x55, 0x55))), Lang.S("panel.deleteLinks", orphans));
         _orphBtn.IsEnabled = !_busy;
-        if (checking) s += " · sprawdzanie Excela…";
+        if (checking) s += " · " + Lang.S("panel.status.checking");
         SetStatus(s);
         _allBtn.IsEnabled = !_busy && tables > 0;
         _editBtn.IsEnabled = _newBtn.IsEnabled = !_busy && _hasDoc;
@@ -417,10 +475,10 @@ public sealed class TablesView : UserControl
         // nagłówek tylko gdy obie grupy niepuste — inaczej "Pozostałe" nad całą listą byłoby zbędnym szumem
         bool grouped = attn > 0 && attn < _items.Count;
         bool addedRest = false;
-        if (grouped) _list.Children.Add(_headerAttn = GroupHeader($"Wymaga uwagi ({attn})"));
+        if (grouped) _list.Children.Add(_headerAttn = GroupHeader(Lang.S("panel.group.attention", attn)));
         foreach (var it in _items)
         {
-            if (grouped && !addedRest && it.Severity > 0) { _list.Children.Add(_headerRest = GroupHeader("Pozostałe")); addedRest = true; }
+            if (grouped && !addedRest && it.Severity > 0) { _list.Children.Add(_headerRest = GroupHeader(Lang.S("panel.group.rest"))); addedRest = true; }
             var ui = MakeRow(it); _rows[it] = ui; _list.Children.Add(ui.Row); Paint(it, ui);
         }
         Filter();
@@ -468,11 +526,11 @@ public sealed class TablesView : UserControl
         };
         ui.Chip = new Border { CornerRadius = new CornerRadius(8), Padding = new Thickness(7, 1, 7, 2), Margin = new Thickness(6, 0, 0, 0), Child = ui.ChipText, VerticalAlignment = VerticalAlignment.Center };
         // ⟳ tylko przy zmienionych, ale miejsce zawsze zarezerwowane — przyciski nie "skaczą" pod myszką
-        ui.Refresh = RowButton(Glyphs.Refresh(), "zaktualizuj tę tabelę danymi z Excela", "Aktualizuj tabelę");
+        ui.Refresh = RowButton(Glyphs.Refresh(), Lang.S("panel.row.update.tip"), Lang.S("panel.row.update"));
         // to samo miejsce co lupa: łącze bez tabeli nie ma czego pokazać, ma krzyżyk "usuń"
         ui.Zoom = it.Orphan
-            ? RowButton(Glyphs.Cross(new SolidColorBrush(Color.FromRgb(0xF0, 0x55, 0x55))), "usuń to łącze DATALINK (nie ma tabeli w rysunku)", "Usuń łącze")
-            : RowButton(Glyphs.Magnifier(), "pokaż tę tabelę w rysunku (powiększ i zaznacz)", "Pokaż w rysunku");
+            ? RowButton(Glyphs.Cross(new SolidColorBrush(Color.FromRgb(0xF0, 0x55, 0x55))), Lang.S("panel.row.delete.tip"), Lang.S("panel.row.delete"))
+            : RowButton(Glyphs.Magnifier(), Lang.S("panel.row.show.tip"), Lang.S("panel.row.show"));
         ui.Refresh.Click += (_, e) => { e.Handled = true; UpdateItems(new List<LinkItem> { it }); };
         ui.Zoom.Click += (_, e) => { e.Handled = true; if (it.Orphan) DeleteOrphans(new List<LinkItem> { it }); else Zoom(it); };
         var g = new Grid();
@@ -481,8 +539,7 @@ public sealed class TablesView : UserControl
         Grid.SetColumn(ui.Name, 1); Grid.SetColumn(ui.Chip, 2); Grid.SetColumn(ui.Refresh, 3); Grid.SetColumn(ui.Zoom, 4);
         g.Children.Add(ui.Dot); g.Children.Add(ui.Name); g.Children.Add(ui.Chip); g.Children.Add(ui.Refresh); g.Children.Add(ui.Zoom);
         ui.Row = new Border { Padding = new Thickness(10, 4, 8, 4), Child = g, Background = RowBack(it), Cursor = Cursors.Arrow };
-        ui.Row.ToolTip = (it.Orphan ? "łącze DATALINK bez tabeli\n" : "") + (it.File != "" ? it.File : it.Rel) + "\narkusz: " + it.Sheet + " · zakres: " + it.Range +
-                         "\nKlik — zaznacz w rysunku (Ctrl+klik — dodaj) · dwuklik — otwórz w edytorze";
+        ui.Row.ToolTip = (it.Orphan ? Lang.S("panel.row.noTable") + "\n" : "") + Lang.S("panel.row.tip", it.File != "" ? it.File : it.Rel, it.Sheet, it.Range);
         ui.Row.MouseEnter += (_, _) => { if (!IsSel(it)) ui.Row.Background = _t.RowHover; };
         ui.Row.MouseLeave += (_, _) => ui.Row.Background = RowBack(it);
         ui.Row.MouseLeftButtonDown += (_, e) =>
@@ -512,7 +569,7 @@ public sealed class TablesView : UserControl
         int sel = _items.Count(i => !i.Orphan && _cadSel.Contains(i.Handle)), ok = SelectedForUpdate().Count;
         // nic do zaktualizowania (np. brak pliku Excel) — bez przycisku: wyłączony WPF maluje go na biało, w ciemnym motywie razi
         _selBtn.Visibility = ok > 0 ? Visibility.Visible : Visibility.Collapsed;
-        _selBtn.Content = Glyphs.Label(Glyphs.Refresh(), ok == sel ? $"Aktualizuj zaznaczone ({ok})" : $"Aktualizuj zaznaczone ({ok} z {sel})");
+        _selBtn.Content = Glyphs.Label(Glyphs.Refresh(), ok == sel ? Lang.S("panel.updateSelected", ok) : Lang.S("panel.updateSelected.part", ok, sel));
         _selBtn.IsEnabled = !_busy && ok > 0;
     }
 
@@ -553,16 +610,16 @@ public sealed class TablesView : UserControl
         Brush dot, chipBack, chipFore;
         string text, tip;
         var blue = new SolidColorBrush(Color.FromRgb(0x2B, 0x8F, 0xD6));
-        if (it.Problem != "") { dot = Brushes.IndianRed; text = it.Problem; tip = "Problem z plikiem Excel: " + it.Problem + (it.ProblemHint != "" ? "\n" + it.ProblemHint : ""); chipBack = _t.ChipBack; chipFore = Brushes.IndianRed; }
-        else if (it.Orphan) { dot = new SolidColorBrush(Color.FromRgb(0xE5, 0xB3, 0x00)); text = "bez tabeli"; tip = "Łącze DATALINK bez tabeli w rysunku — otwórz w edytorze, żeby wstawić tabelę, albo usuń krzyżykiem."; chipBack = _t.ChipBack; chipFore = dot; }
-        else if (it.Grown != "") { dot = new SolidColorBrush(Color.FromRgb(0xE5, 0xB3, 0x00)); text = $"⚠ {it.Range} → więcej"; tip = $"W Excelu tabela sięga do {it.Grown}. Otwórz w edytorze i „Dopasuj zakres”."; chipBack = _t.ChipBack; chipFore = dot; }
-        else if (it.Stale) { dot = blue; text = it.StaleCount > 0 ? $"⟳ Excel zmieniony · {it.StaleCount}" : "⟳ Excel zmieniony"; tip = "Dane w Excelu różnią się od tabeli w rysunku. Kliknij ⟳."; chipBack = _t.Dark ? new SolidColorBrush(Color.FromRgb(0x23, 0x3F, 0x5A)) : new SolidColorBrush(Color.FromRgb(0xE1, 0xEE, 0xFA)); chipFore = blue; }
-        else if (it.Updated is int n) { dot = _t.Accent; text = n < 0 ? "✓ utworzona od nowa" : n == 0 ? "✓ bez zmian" : $"✓ zaktualizowano · {n}"; tip = "Zapisano w rysunku."; chipBack = _t.Dark ? new SolidColorBrush(Color.FromRgb(0x1F, 0x4A, 0x3D)) : new SolidColorBrush(Color.FromRgb(0xE3, 0xF4, 0xEE)); chipFore = _t.Dark ? new SolidColorBrush(Color.FromRgb(0x7F, 0xD8, 0xB5)) : new SolidColorBrush(Color.FromRgb(0x16, 0x7A, 0x5B)); }
-        else { dot = _t.Accent; text = it.Range; tip = "Dane aktualne."; chipBack = _t.ChipBack; chipFore = _t.Dim; }
+        if (it.Problem != "") { dot = Brushes.IndianRed; text = it.Problem; tip = Lang.S("panel.chip.problem.tip", it.Problem) + (it.ProblemHint != "" ? "\n" + it.ProblemHint : ""); chipBack = _t.ChipBack; chipFore = Brushes.IndianRed; }
+        else if (it.Orphan) { dot = new SolidColorBrush(Color.FromRgb(0xE5, 0xB3, 0x00)); text = Lang.S("panel.chip.noTable"); tip = Lang.S("panel.chip.noTable.tip"); chipBack = _t.ChipBack; chipFore = dot; }
+        else if (it.Grown != "") { dot = new SolidColorBrush(Color.FromRgb(0xE5, 0xB3, 0x00)); text = Lang.S("panel.chip.grown", it.Range); tip = Lang.S("panel.chip.grown.tip", it.Grown); chipBack = _t.ChipBack; chipFore = dot; }
+        else if (it.Stale) { dot = blue; text = it.StaleCount > 0 ? Lang.S("panel.chip.changedCells", it.StaleCount) : Lang.S("panel.chip.changed"); tip = Lang.S("panel.chip.changed.tip"); chipBack = _t.Dark ? new SolidColorBrush(Color.FromRgb(0x23, 0x3F, 0x5A)) : new SolidColorBrush(Color.FromRgb(0xE1, 0xEE, 0xFA)); chipFore = blue; }
+        else if (it.Updated is int n) { dot = _t.Accent; text = n < 0 ? Lang.S("panel.chip.recreated") : n == 0 ? Lang.S("panel.chip.noChanges") : Lang.S("panel.chip.updated", n); tip = Lang.S("panel.chip.updated.tip"); chipBack = _t.Dark ? new SolidColorBrush(Color.FromRgb(0x1F, 0x4A, 0x3D)) : new SolidColorBrush(Color.FromRgb(0xE3, 0xF4, 0xEE)); chipFore = _t.Dark ? new SolidColorBrush(Color.FromRgb(0x7F, 0xD8, 0xB5)) : new SolidColorBrush(Color.FromRgb(0x16, 0x7A, 0x5B)); }
+        else { dot = _t.Accent; text = it.Range; tip = Lang.S("panel.chip.ok.tip"); chipBack = _t.ChipBack; chipFore = _t.Dim; }
         ui.Dot.Fill = dot;
         ui.Chip.Background = chipBack;
         if (_compact && !it.Orphan && it.Problem == "")
-            text = it.Grown != "" ? "⚠ zakres" : it.Stale ? (it.StaleCount > 0 ? $"⟳ {it.StaleCount}" : "⟳") :
+            text = it.Grown != "" ? Lang.S("panel.chip.grown.short") : it.Stale ? (it.StaleCount > 0 ? $"⟳ {it.StaleCount}" : "⟳") :
                    it.Updated is int u ? (u > 0 ? $"✓ {u}" : "✓") : text;
         // nowy TextBlock za każdym razem: Glyphs.Inline wkłada go do własnego StackPanel ("⟳ …" -> ikona + tekst)
         ui.ChipText = new TextBlock { FontSize = 11.5, Foreground = chipFore, Text = text };
@@ -593,7 +650,7 @@ public sealed class TablesView : UserControl
         _allBtn.IsEnabled = _editBtn.IsEnabled = _selBtn.IsEnabled = false;
         try
         {
-            SetStatus(list.Count > 1 ? $"Czytanie danych z Excela ({list.Count} tabel)…" : "Czytanie danych z Excela…");
+            SetStatus(list.Count > 1 ? Lang.N("panel.readingTables", list.Count) : Lang.S("panel.reading"));
             var dir = _dwgDir;
             var outFn = Path.Combine(Path.GetTempPath(), "tableup_panel_out.txt");
             var sb = new StringBuilder();
@@ -604,7 +661,7 @@ public sealed class TablesView : UserControl
                 foreach (var it in list) it.Export(sb, _books, dir);
             });
             Exporter.Save(outFn, sb);
-            SetStatus("Zapis w rysunku…");
+            SetStatus(Lang.S("panel.writing"));
             var res = await _host.Write(token, outFn, s => SetStatus(s));
             foreach (var (h, n) in res) _updated[h] = n;
         }
@@ -612,7 +669,7 @@ public sealed class TablesView : UserControl
         catch (Exception ex)
         {
             _host.Log("panel zapis: " + ex);
-            SetStatus("Błąd zapisu: " + ex.Message, true);
+            SetStatus(Lang.S("panel.error.write", ex.Message), true);
             _busy = false;
             return;
         }
@@ -630,7 +687,7 @@ public sealed class TablesView : UserControl
             _host.FocusDrawing();
         }
         catch (PanelException ex) { SetStatus(ex.Message, true); }
-        catch (Exception ex) { _host.Log("panel zoom: " + ex); SetStatus("Nie udało się pokazać tabeli: " + ex.Message, true); }
+        catch (Exception ex) { _host.Log("panel zoom: " + ex); SetStatus(Lang.S("panel.error.show", ex.Message), true); }
     }
 
     /// <summary>Czerwony krzyżyk / "Usuń łącza bez tabeli": łącza DATALINK bez tabeli znikają z rysunku
@@ -642,8 +699,8 @@ public sealed class TablesView : UserControl
         {
             if (_busy || list.Count == 0 || !Ready()) return;
             var msg = list.Count == 1
-                ? $"Usunąć łącze „{list[0].Title}”? W rysunku nie ma jego tabeli, inne tabele się nie zmienią."
-                : $"Usunąć wszystkie łącza bez tabeli ({list.Count})? W rysunku nie ma ich tabel, inne tabele się nie zmienią.";
+                ? Lang.S("panel.delete.askOne", list[0].Title)
+                : Lang.S("panel.delete.askAll", list.Count);
             var owner = Window.GetWindow(this);
             var r = owner != null ? MessageBox.Show(owner, msg, "TableUp", MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No)
                                   : MessageBox.Show(msg, "TableUp", MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No);
@@ -653,12 +710,12 @@ public sealed class TablesView : UserControl
             skipped = await _host.DeleteOrphans(list);
         }
         catch (PanelException ex) { SetStatus(ex.Message, true); _busy = false; return; }
-        catch (Exception ex) { _host.Log("panel usuwanie łącza: " + ex); SetStatus("Nie udało się usunąć łącza: " + ex.Message, true); _busy = false; return; }
+        catch (Exception ex) { _host.Log("panel usuwanie łącza: " + ex); SetStatus(Lang.S("panel.error.delete", ex.Message), true); _busy = false; return; }
         finally { _busy = false; }
         Refresh();
         if (skipped > 0)
-            SetStatus(list.Count == 1 ? "To łącze ma już tabelę w rysunku — nie usunięto."
-                                      : $"Pominięto łącza, które mają już tabelę w rysunku: {skipped}.", true);
+            SetStatus(list.Count == 1 ? Lang.S("panel.delete.hasTable")
+                                      : Lang.S("panel.delete.skipped", skipped), true);
     }
 
     /// <summary>"+": nowa tabela — duże okno od razu w trybie nowego połączenia; po zamknięciu — lista od nowa.</summary>
@@ -671,7 +728,7 @@ public sealed class TablesView : UserControl
             await _host.NewLink();
         }
         catch (PanelException ex) { SetStatus(ex.Message, true); }
-        catch (Exception ex) { _host.Log("panel nowa tabela: " + ex); SetStatus("Nie udało się otworzyć okna nowej tabeli: " + ex.Message, true); }
+        catch (Exception ex) { _host.Log("panel nowa tabela: " + ex); SetStatus(Lang.S("panel.error.new", ex.Message), true); }
         finally { _busy = false; }
         Refresh();
     }
@@ -686,7 +743,7 @@ public sealed class TablesView : UserControl
             await _host.Edit(it);
         }
         catch (PanelException ex) { SetStatus(ex.Message, true); }
-        catch (Exception ex) { _host.Log("panel edytor: " + ex); SetStatus("Nie udało się otworzyć edytora: " + ex.Message, true); }
+        catch (Exception ex) { _host.Log("panel edytor: " + ex); SetStatus(Lang.S("panel.error.editor", ex.Message), true); }
         finally { _busy = false; }
         Refresh();
     }

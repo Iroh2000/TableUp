@@ -136,10 +136,10 @@ public sealed class SheetView : FrameworkElement
         var tb = new TextBlock { FontSize = 12.5 };
         tb.Inlines.Add(new System.Windows.Documents.Run(CellRange.ColName(cell.Value.c) + (cell.Value.r + 1)) { FontWeight = FontWeights.SemiBold });
         tb.Inlines.Add(new System.Windows.Documents.LineBreak());
-        tb.Inlines.Add(new System.Windows.Documents.Run("w rysunku:  ") { Foreground = Brushes.Gray });
+        tb.Inlines.Add(new System.Windows.Documents.Run(Lang.S("main.cell.inDrawing")) { Foreground = Brushes.Gray });
         tb.Inlines.Add(new System.Windows.Documents.Run(Show(dwg)));
         tb.Inlines.Add(new System.Windows.Documents.LineBreak());
-        tb.Inlines.Add(new System.Windows.Documents.Run("w Excelu:   ") { Foreground = Brushes.Gray });
+        tb.Inlines.Add(new System.Windows.Documents.Run(Lang.S("main.cell.inExcel")) { Foreground = Brushes.Gray });
         tb.Inlines.Add(new System.Windows.Documents.Run(Show(xls)) { FontWeight = FontWeights.SemiBold });
         _tip.Content = tb;
         _tip.IsOpen = false; _tip.IsOpen = true;   // od razu przy nowej komórce, bez czekania
@@ -152,7 +152,7 @@ public sealed class SheetView : FrameworkElement
     }
 
     /// <summary>Tekst MText komórki -> do pokazania człowiekowi.</summary>
-    public static string Show(string s) => s == "" ? "(pusta)"
+    public static string Show(string s) => s == "" ? Lang.S("main.cell.empty")
         : CadCodes(s.Replace("\\P", "\n").Replace("\\{", "{").Replace("\\}", "}").Replace("\\\\", "\\"));
 
     static Brush Frozen(Color c) { var b = new SolidColorBrush(c); b.Freeze(); return b; }

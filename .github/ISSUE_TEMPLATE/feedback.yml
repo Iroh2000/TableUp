@@ -1,0 +1,21 @@
+name: Feedback or idea
+description: Tried TableUp? Tell us how it went or what is missing. Any language is fine.
+labels: [feedback]
+body:
+  - type: textarea
+    id: text
+    attributes:
+      label: Your feedback
+      description: What works well, what gets in the way, what would you add? One sentence is enough.
+    validations:
+      required: true
+  - type: input
+    id: cad
+    attributes:
+      label: AutoCAD version (optional)
+      placeholder: "AutoCAD LT 2026"
+  - type: input
+    id: tables
+    attributes:
+      label: Roughly how many Excel tables are in your drawings? (optional)
+      placeholder: "20"

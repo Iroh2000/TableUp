@@ -60,7 +60,7 @@ public sealed class ProgressWindow : Window
         _title.Text = title;
         _bar.Maximum = Math.Max(total, 1);
         _bar.Value = Math.Min(done, total);
-        _detail.Text = $"{Math.Min(done + 1, total)} z {total}" + (name != "" ? " · " + name : "");
+        _detail.Text = Lang.S("panel.progress.count", Math.Min(done + 1, total), total) + (name != "" ? " · " + name : "");
     }
 
     /// <summary>Na dole okna AutoCAD, na środku (jak pasek postępu CAD); bez uchwytu CAD — środek ekranu.</summary>
@@ -96,7 +96,7 @@ public sealed class ProgressWindow : Window
         var start = DateTime.Now;
         var last = DateTime.Now;
         string prev = "";
-        Set("Aktualizacja tabel w rysunku…", 0, total, "");
+        Set(Lang.S("panel.progress.writing"), 0, total, "");
         var t = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(150) };
         t.Tick += (_, _) =>
         {
@@ -120,7 +120,7 @@ public sealed class ProgressWindow : Window
                 last = DateTime.Now;
                 var p = s.Split('\t');
                 if (p.Length >= 2 && int.TryParse(p[0], out int i) && int.TryParse(p[1], out int n))
-                    Set("Aktualizacja tabel w rysunku…", i, n, p.Length > 2 ? Hex.Decode(p[2]) : "");
+                    Set(Lang.S("panel.progress.writing"), i, n, p.Length > 2 ? Hex.Decode(p[2]) : "");
             }
             if (!IsVisible && (DateTime.Now - start).TotalMilliseconds > 300) Show();
         };

@@ -28,7 +28,7 @@ public sealed class LinkItem
     public int StaleCount = -1;   // ile komórek się różni (-1 = nie wiadomo, porównanie po odcisku)
     public int? Updated;          // wynik ostatniego zapisu w CAD: ile komórek zmieniono (-1 = tabela utworzona od nowa)
 
-    public string Title => Name != "" ? Name : "tabela " + Handle;
+    public string Title => Name != "" ? Name : Lang.S("errors.unnamedTable", Handle);
 
     /// <summary>Ranga do sortowania listy: 0 = wymaga uwagi (problem z plikiem, łącze DATALINK bez tabeli, zakres urósł, Excel zmieniony), 1 = w porządku.</summary>
     public int Severity => Problem != "" || Orphan || Grown != "" || Stale ? 0 : 1;
@@ -140,7 +140,7 @@ public sealed class LinkItem
         try
         {
             if (SheetNames(Path).Contains(Sheet)) Problem = "";
-            else { Problem = "brak arkusza"; ProblemHint = $"W pliku nie ma arkusza „{Sheet}” (zmieniono nazwę albo usunięto). Otwórz tabelę w edytorze i wybierz arkusz."; }
+            else { Problem = Lang.S("errors.noSheet"); ProblemHint = Lang.S("errors.noSheet.action", Sheet); }
         }
         catch (Exception ex) { SetProblem(ExcelError.Describe(ex, Path)); }
         if (growth) CheckGrowth(books);
@@ -203,9 +203,9 @@ public sealed class LinkItem
         }
         try
         {
-            if (!books.Get(path).TryGetWorksheet(Sheet, out _)) { Exporter.WriteStatus(sb, Id, "error", "brak arkusza: " + Sheet); return; }
+            if (!books.Get(path).TryGetWorksheet(Sheet, out _)) { Exporter.WriteStatus(sb, Id, "error", Lang.S("errors.noSheetNamed", Sheet)); return; }
             var rg = CellRange.Parse(Range);
-            if (rg == null) { Exporter.WriteStatus(sb, Id, "error", "zły zakres: " + Range); return; }
+            if (rg == null) { Exporter.WriteStatus(sb, Id, "error", Lang.S("errors.badRange", Range)); return; }
             Exporter.WriteBlock(sb, Id, books.Model(path, Sheet), rg.Value, path, Args.RelativeTo(path, dwgDir), Name, SrcChanged || IsNew);
         }
         catch (Exception ex) { Exporter.WriteStatus(sb, Id, "error", ExcelError.Describe(ex, path).Line); }

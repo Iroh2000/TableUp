@@ -288,11 +288,11 @@ public static class CommandName
     public static string Check(string s)
     {
         s = s.Trim();
-        if (s == "") return "Wpisz nazwę komendy.";
-        if (s.Length > 30) return "Za długa nazwa (maks. 30 znaków).";
+        if (s == "") return Lang.S("settings.command.empty");
+        if (s.Length > 30) return Lang.S("settings.command.tooLong");
         if (!System.Text.RegularExpressions.Regex.IsMatch(s, "^[A-Za-z][A-Za-z0-9_]*$"))
-            return "Tylko litery łacińskie (bez ą, ę…), cyfry i _ ; na początku litera.";
-        if (Builtin.Contains(s)) return $"„{s.ToUpperInvariant()}” to już komenda AutoCAD — wybierz inną nazwę.";
+            return Lang.S("settings.command.badChars");
+        if (Builtin.Contains(s)) return Lang.S("settings.command.builtin", s.ToUpperInvariant());
         return "";
     }
 

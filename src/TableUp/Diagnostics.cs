@@ -7,6 +7,7 @@ namespace TableUp;
 /// mógł go jednym kliknięciem zapisać i przesłać, zamiast szukać plików w %TEMP% ręcznie.</summary>
 public static class Diagnostics
 {
+    // Raport zawsze po angielsku, bez słownika: czyta go osoba pomagająca, a dzienniki w środku i tak zostają, jakie są.
     static readonly string[] Names = ["tableup_log.txt", "tableup_error.txt", "tableup_timing.txt"];
 
     public static string DefaultFileName() => $"TABLEUP_raport_{DateTime.Now:yyyy-MM-dd_HHmm}.txt";
@@ -18,7 +19,7 @@ public static class Diagnostics
         try
         {
             var f = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TABLEUP", "version.txt");
-            return File.Exists(f) ? File.ReadAllText(f).Trim() : "nie zainstalowano";
+            return File.Exists(f) ? File.ReadAllText(f).Trim() : "not installed";
         }
         catch { return "?"; }
     }
@@ -26,9 +27,9 @@ public static class Diagnostics
     public static string Build()
     {
         var sb = new StringBuilder();
-        sb.AppendLine("TableUp — raport diagnostyczny");
-        sb.AppendLine($"Zapisano: {DateTime.Now:yyyy-MM-dd HH:mm:ss}");
-        sb.AppendLine($"Wersja na tym komputerze: {InstalledVersionText()}");
+        sb.AppendLine("TableUp — diagnostic report");
+        sb.AppendLine($"Saved: {DateTime.Now:yyyy-MM-dd HH:mm:ss}");
+        sb.AppendLine($"Version on this computer: {InstalledVersionText()}");
         sb.AppendLine($"System: {Environment.OSVersion.VersionString}, .NET {Environment.Version}");
         sb.AppendLine(new string('=', 60));
         foreach (var name in Names)
@@ -38,9 +39,9 @@ public static class Diagnostics
             sb.AppendLine($"--- {name} ---");
             try
             {
-                sb.AppendLine(File.Exists(f) ? File.ReadAllText(f) : "(brak pliku)");
+                sb.AppendLine(File.Exists(f) ? File.ReadAllText(f) : "(no file)");
             }
-            catch (Exception ex) { sb.AppendLine("(nie można odczytać: " + ex.Message + ")"); }
+            catch (Exception ex) { sb.AppendLine("(cannot read: " + ex.Message + ")"); }
         }
         return sb.ToString();
     }

@@ -1,0 +1,276 @@
+# Duże okno: MainWindow.xaml, MainWindow.xaml.cs, MainWindow.Relocate.cs, SheetView.cs
+
+# --- wspólne nazwy przycisków (odwołują się do nich też inne części — nie zmieniać kluczy) ---
+main.browse = Przeglądaj
+main.relocate = Zmień lokalizację pliku…
+main.fixRange = Popraw zakres
+main.fitRange = Dopasuj zakres
+main.save = Zapisz
+main.cancel = Anuluj
+
+# --- nagłówek okna ---
+main.windowTitle = TableUp — połączenia z Excelem
+main.menu.tip = pokaż / ukryj listę tabel
+main.settings.tip = ustawienia
+main.theme.tip = jasny / ciemny motyw
+main.theme.toLight = motyw ciemny — kliknij, żeby przełączyć na jasny
+main.theme.toDark = motyw jasny — kliknij, żeby przełączyć na ciemny
+main.maximize.tip = na cały ekran
+main.restore.tip = przywróć rozmiar okna
+main.close.tip = zamknij
+main.testVersion.tip = wersja testowa — tylko do sprawdzania, nie do rozsyłania
+# podtytuł: "12 aktywnych, 1 zerwana, 2 łącza bez tabeli · ⟳ 3 do aktualizacji · ✓ zaktualizowano 2 (5 komórek)"
+main.count.active[one] = {0} aktywna
+main.count.active[few] = {0} aktywne
+main.count.active[many] = {0} aktywnych
+main.count.broken[one] = {0} zerwana
+main.count.broken[few] = {0} zerwane
+main.count.broken[many] = {0} zerwanych
+main.count.stale = ⟳ {0} do aktualizacji
+main.count.updated = ✓ zaktualizowano {0} ({1})
+main.singleMode = edycja połączenia
+
+# --- liczby (mianownik) ---
+main.tables[one] = {0} tabela
+main.tables[few] = {0} tabele
+main.tables[many] = {0} tabel
+main.orphans[one] = {0} łącze bez tabeli
+main.orphans[few] = {0} łącza bez tabeli
+main.orphans[many] = {0} łączy bez tabeli
+main.cells[one] = {0} komórka
+main.cells[few] = {0} komórki
+main.cells[many] = {0} komórek
+main.rows[one] = {0} wiersz
+main.rows[few] = {0} wiersze
+main.rows[many] = {0} wierszy
+main.cols[one] = {0} kolumna
+main.cols[few] = {0} kolumny
+main.cols[many] = {0} kolumn
+
+# --- pasek nowej wersji ---
+main.update.available = Dostępna nowa wersja TableUp {0} (masz {1}). Przed aktualizacją zamknij AutoCAD.
+main.update.news = Co nowego
+main.update.run = Aktualizuj…
+main.update.run.tip = uruchom instalator nowej wersji (przed aktualizacją zamknij AutoCAD)
+main.update.hide.tip = ukryj do następnego otwarcia
+main.update.waiting = Instalator czeka: zamknij to okno i AutoCAD (zapisz rysunki) — aktualizacja zrobi się sama
+
+# --- lista tabel ---
+main.search.hint = Szukaj połączenia…
+main.newLink = Nowe połączenie
+# nazwa nowego połączenia (DATALINK) — trafia do rysunku
+main.newLink.name = Nowe połączenie {0}
+# w nazwie zastępczej "tabela nowa", gdy pole nazwy jest puste
+main.newLink.handle = nowa
+main.relocate.tip = pliki Excel używane w rysunku: wskaż nowe miejsce / nową nazwę pliku — dla wszystkich tabel naraz
+main.updateAll = Aktualizuj wszystko
+main.updateAll.tip = zaktualizuj wszystkie tabele w rysunku danymi z Excela i zamknij
+main.list.noSheet = (bez arkusza)
+main.list.orphans = ⚠ BEZ TABELI (łącza DATALINK)
+main.list.restore = przywróć
+main.list.deleteAll = 🗑 usuń wszystkie ({0})
+main.list.deleteAll.tip = łącza DATALINK bez tabeli w rysunku — śmieci po kopiowaniu tabel albo połączenia „na później”.\nUsunięcie następuje po „{@main.save}”.
+main.list.empty = Brak tabel połączonych z Excelem.
+main.list.notFound = Nic nie znaleziono.
+main.row.saveOne.tip = zapisz w rysunku teraz tylko tę tabelę (pozostałe zmiany czekają na {@main.save} / OK)
+main.row.updateOne.tip = zaktualizuj teraz tylko tę tabelę danymi z Excela
+main.row.show.tip = pokaż tę tabelę w rysunku (potem Enter wraca do okna)
+main.row.orphan.tip = łącze DATALINK bez tabeli: {0} · {1} · {2}\nkliknij, aby otworzyć — można wstawić tabelę albo usunąć łącze
+
+# --- plakietki na liście ---
+main.chip.toDelete = do usunięcia
+main.chip.toUnlink = odłączyć
+main.chip.newNoFile = nowa · wybierz plik
+main.chip.new = nowa · {0}
+main.chip.found = 💡 znaleziono plik
+main.chip.found.tip = Pliku nie ma, ale znaleziono plik z tymi samymi arkuszami:\n{0}\nOtwórz tabelę i kliknij „{@main.found.connect}”.
+main.chip.edited = zmieniono
+main.chip.shifted = ⚠ przesunięta → {0}
+main.chip.shifted.tip = Tabela w Excelu się przesunęła ({0}): teraz jest w {1}, a połączenie wskazuje {2}.\nOtwórz i kliknij „{@main.fixRange}”.
+main.chip.bigger = ⚠ {0} → więcej
+main.chip.bigger.tip = W Excelu tabela urosła: zakres {0}, a tabela zajmuje {1}.\nOtwórz i kliknij „{@main.fitRange}”.
+main.chip.smaller = ⚠ {0} → mniej
+main.chip.smaller.tip = W Excelu tabela zmalała: zakres {0}, a tabela zajmuje {1}.\nOtwórz i kliknij „{@main.fitRange}”.
+main.chip.alsoStale = Dane w Excelu też się zmieniły.
+main.chip.stale = ⟳ Excel zmieniony
+main.chip.stale.tip = Dane w Excelu różnią się od tabeli w rysunku.\nKliknij ⟳, żeby zaktualizować tę tabelę.
+main.chip.staleCount = ⟳ Excel zmieniony · {0}
+main.chip.staleCount.tip = Dane w Excelu różnią się od tabeli w rysunku ({0}).\nKliknij ⟳, żeby zaktualizować tę tabelę.
+main.chip.recreated = ✓ utworzona od nowa
+main.chip.recreated.tip = Tabela utworzona od nowa (zmiana pliku / arkusza / zakresu).
+main.chip.noChanges = ✓ bez zmian
+main.chip.noChanges.tip = Zapisano — dane były już aktualne.
+main.chip.updated = ✓ zaktualizowano · {0}
+main.chip.updated.tip[one] = Zapisano — zmieniono {0} komórkę.
+main.chip.updated.tip[few] = Zapisano — zmieniono {0} komórki.
+main.chip.updated.tip[many] = Zapisano — zmieniono {0} komórek.
+main.chip.orphan = bez tabeli
+
+# --- plik Excel ---
+main.label.name = NAZWA POŁĄCZENIA
+main.label.file = PLIK EXCEL
+main.file.none = nie wybrano pliku
+main.file.pick = Wybierz plik Excel przyciskiem „{@main.browse}”
+main.file.pickFirst = Najpierw wybierz plik Excel („{@main.browse}”).
+main.file.pickAllFirst = Najpierw wybierz plik Excel, arkusz i zakres.
+main.file.relative = ścieżka względna · {0}
+main.file.loading = Wczytywanie pliku Excel…
+main.file.reloaded = Wczytano plik Excel od nowa
+main.file.type = Pliki Excel
+main.file.openFailed = Nie można otworzyć pliku:\n{0}\n\n{1}
+main.file.readFailed = Nie można odczytać pliku:\n{0}
+main.openExcel = Otwórz w Excelu
+main.openExcel.tip = otwórz plik w Excelu na tym arkuszu i zaznacz zakres tabeli (po zapisaniu w Excelu podgląd tutaj odświeży się sam)
+main.openExcel.failed = Nie można otworzyć pliku w Excelu:\n{0}
+main.browse.tip = wybierz plik Excel (można też przeciągnąć plik myszą do okna)
+main.recent.tip = ostatnio używane pliki Excel
+main.recent.none = brak ostatnio używanych plików
+main.drop.notExcel = „{0}” — to nie jest plik .xlsx / .xlsm.
+main.drop.saveAsXlsx = Otwórz go w Excelu i zapisz jako „Skoroszyt programu Excel (*.xlsx)”.
+main.drop.onlyXlsx = TableUp czyta tylko pliki Excel .xlsx i .xlsm.
+
+# --- znaleziony plik (stary zniknął) ---
+main.found.text = 💡 Znaleziono plik „{0}” — ma wszystkie potrzebne arkusze.
+main.found.textFolder = 💡 Znaleziono plik „{0}” (folder: {1}) — ma wszystkie potrzebne arkusze.
+main.found.usedBy[one] = Starego pliku używa {0} tabeli.
+main.found.usedBy[few] = Starego pliku używa {0} tabel.
+main.found.usedBy[many] = Starego pliku używa {0} tabel.
+main.found.connect = Podłącz
+main.found.connectAll = Podłącz we wszystkich
+main.found.connectAll.tip = podłącz znaleziony plik we wszystkich tabelach, które brały dane ze starego pliku (zapis przez {@main.save} / OK)
+main.found.connectOne = Tylko w tej tabeli
+main.found.connectOne.tip = podłącz znaleziony plik tylko w tej tabeli — pozostałe tabele starego pliku bez zmian
+
+# --- zmiana lokalizacji pliku ---
+main.move.title = Zmiana lokalizacji pliku
+main.move.noSheet = W pliku „{0}” nie ma arkusza „{1}”.\n\nNic nie zmieniono.
+main.move.noSheets = W pliku „{0}” nie ma arkuszy używanych przez tabele:\n{1}\n\nNic nie zmieniono.
+main.move.missingSheets = W pliku „{0}” brakuje arkuszy:\n{1}
+main.move.keep[one] = {0} tabela z tymi arkuszami zostanie bez zmian.
+main.move.keep[few] = {0} tabele z tymi arkuszami zostaną bez zmian.
+main.move.keep[many] = {0} tabel z tymi arkuszami zostanie bez zmian.
+main.move.askRest[one] = Zmienić plik w pozostałej {0}?
+main.move.askRest[few] = Zmienić plik w pozostałych {0}?
+main.move.askRest[many] = Zmienić plik w pozostałych {0}?
+main.move.sameFile[one] = Ten sam plik ({1}) jest używany jeszcze w {0} połączeniu.
+main.move.sameFile[few] = Ten sam plik ({1}) jest używany jeszcze w {0} połączeniach.
+main.move.sameFile[many] = Ten sam plik ({1}) jest używany jeszcze w {0} połączeniach.
+main.move.askAll = Zmienić plik na „{0}” we wszystkich?\n(arkusze i zakresy zostaną bez zmian)
+
+# --- okno "Pliki Excel w rysunku" ---
+main.files.title = Pliki Excel w rysunku
+main.files.intro = Pliki Excel używane przez tabele tego rysunku. „{@main.files.change}” = wskaż plik w nowym miejscu lub o nowej nazwie — wszystkie tabele z tego pliku dostaną nowy plik (arkusze i zakresy bez zmian). Zapis przez {@main.save} / OK.
+main.files.close = Zamknij
+main.files.none = W rysunku nie ma połączeń z plikami Excel.
+main.files.notFound = {0}  — nie znaleziono pliku
+main.files.found = 💡 znaleziono: {0}  ({1})
+main.files.useFound = Użyj znalezionego
+main.files.change = Zmień…
+main.files.newPlace = Nowe miejsce pliku {0}
+main.files.marked[one] = 🗑 {0} łącze bez tabeli do usunięcia — zostanie usunięte po {@main.save} / OK.
+main.files.marked[few] = 🗑 {0} łącza bez tabeli do usunięcia — zostaną usunięte po {@main.save} / OK.
+main.files.marked[many] = 🗑 {0} łączy bez tabeli do usunięcia — zostanie usuniętych po {@main.save} / OK.
+main.files.deleteOrphans[one] = 🗑 Usuń {0} łącze bez tabeli
+main.files.deleteOrphans[few] = 🗑 Usuń {0} łącza bez tabeli
+main.files.deleteOrphans[many] = 🗑 Usuń {0} łączy bez tabeli
+main.files.deleteOrphans.tip = łącza DATALINK, których tabel nie ma już w rysunku (śmieci po kopiowaniu) — usunięcie przy {@main.save} / OK
+
+# --- arkusz, zakres, podgląd ---
+main.label.sheet = ARKUSZ
+main.label.range = ZAKRES (można wpisać ręcznie)
+main.label.preview = ZAKRES I PODGLĄD
+main.newRange = Nowy zakres
+main.newRange.button = ＋ {@main.newRange}
+main.newRange.active = wskaż pierwszą komórkę i ciągnij… (Esc)
+main.wholeSheet = Cały arkusz
+main.showRange = Pokaż zakres
+main.hint = ciągnij uchwyt w dół / w prawo, aby objąć nowe wiersze · „{@main.newRange}” = zaznacz od nowa · przeciąganie / kółko = przewijanie · Ctrl+kółko = powiększenie
+main.sheet.readFailed = Błąd odczytu arkusza „{0}”:\n\n{1}
+# "zaznaczono 5 wierszy × 1 kolumnę" (biernik)
+main.selected = zaznaczono {0} × {1}
+main.selected.cols[one] = {0} kolumnę
+main.selected.cols[few] = {0} kolumny
+main.selected.cols[many] = {0} kolumn
+main.hidden = ⚠ ukryte: {0}
+main.hidden.tip = W Excelu są ukryte (na podglądzie szare, zakreskowane).\nW tabeli w rysunku będą WIDOCZNE — tak działa też DATALINK w AutoCAD.\nJeśli mają zniknąć — usuń je w Excelu albo zmień zakres.
+
+# --- komórki zmienione w Excelu ---
+main.changes.count[one] = ⟳ W Excelu zmieniono {0} komórkę względem tabeli w rysunku
+main.changes.count[few] = ⟳ W Excelu zmieniono {0} komórki względem tabeli w rysunku
+main.changes.count[many] = ⟳ W Excelu zmieniono {0} komórek względem tabeli w rysunku
+main.changes.resized = ⟳ W Excelu zmienił się rozmiar tabeli
+main.changes.sizes = w rysunku {0} × {1}, w Excelu {2} × {3}
+main.changes.current = {0} z {1}: {2}  w rysunku: {3}  →  w Excelu: {4}
+main.changes.hover = najedź na żółtą komórkę albo użyj ‹ ›: było → jest
+main.changes.fixed = ✓ Po poprawieniu zakresu dane zgadzają się z tabelą w rysunku — zapisz („{@main.save}” / OK).
+main.changes.prev.tip = poprzednia zmieniona komórka
+main.changes.next.tip = następna zmieniona komórka
+main.changes.show = pokaż zmiany
+main.changes.show.tip = żółte podświetlenie komórek, które w Excelu są inne niż w rysunku
+# dymek nad komórką: spacje wyrównują oba wiersze
+main.cell.inDrawing = w rysunku:\s\s
+main.cell.inExcel = w Excelu:\s\s\s
+main.cell.empty = (pusta)
+
+# --- tabela przesunięta / większa / mniejsza ---
+main.shift.down[one] = o {0} wiersz w dół
+main.shift.down[few] = o {0} wiersze w dół
+main.shift.down[many] = o {0} wierszy w dół
+main.shift.up[one] = o {0} wiersz w górę
+main.shift.up[few] = o {0} wiersze w górę
+main.shift.up[many] = o {0} wierszy w górę
+main.shift.right[one] = o {0} kolumnę w prawo
+main.shift.right[few] = o {0} kolumny w prawo
+main.shift.right[many] = o {0} kolumn w prawo
+main.shift.left[one] = o {0} kolumnę w lewo
+main.shift.left[few] = o {0} kolumny w lewo
+main.shift.left[many] = o {0} kolumn w lewo
+main.shift.both = {0} i {1}
+main.banner.shifted = ⚠ Tabela w Excelu się przesunęła ({0}): teraz jest w {1}, a zakres wskazuje {2}.
+main.banner.bigger = ⚠ W Excelu tabela jest większa niż zakres: dane sięgają do {0} (teraz {1}).
+main.banner.smaller = ⚠ W Excelu tabela jest mniejsza niż zakres: zajmuje tylko {0} (teraz {1}) — na końcu są puste wiersze / kolumny.
+main.fixRange.tip = przenieś zakres tam, gdzie teraz jest tabela (zapis przez {@main.save} / OK)
+main.fitRange.tip = ustaw zakres tak, aby pasował do tabeli w Excelu (nowe albo usunięte wiersze / kolumny) (zapis przez {@main.save} / OK)
+main.updateAll.shifted = W Excelu przesunęły się tabele:\n\n{0}\n\nPrzed aktualizacją otwórz każdą i kliknij „{@main.fixRange}” — inaczej do rysunku trafią dane z sąsiednich komórek.\n\nAktualizować mimo to?
+
+# --- przyciski na dole ---
+main.delete = Usuń
+main.delete.button = 🗑  {@main.delete}
+main.delete.link = 🗑  Usuń łącze
+main.delete.undo = ↶  Nie usuwaj
+main.delete.tip = usuń tabelę z rysunku albo tylko jej połączenie z Excelem
+main.delete.title = Usuń tabelę
+main.delete.ask = „{0}”\n\nTAK — usuń tabelę z rysunku (razem z połączeniem)\nNIE — zostaw tabelę, usuń tylko połączenie z Excelem\n\nZmiana zostanie wykonana po „{@main.save}”.
+main.insert = 📍  Wstaw do rysunku
+main.insert.tip = zapisz i wstaw tabelę tego połączenia (standardowa tabela DATALINK) — CAD zapyta o punkt
+main.cancel.tip = zamknij okno (zapyta, jeśli są niezapisane zmiany)
+main.save.tip = zapisz zmiany w rysunku i pracuj dalej (okno wróci na tę samą tabelę)
+main.save.pending = {@main.save} (+{0})
+main.save.current.tip = zapisze bieżącą tabelę w rysunku — okno zostaje otwarte (Ctrl+S)
+main.save.pending.tip[one] = zapisze bieżącą tabelę oraz {0} inną zmianę w rysunku — okno zostaje otwarte (Ctrl+S)
+main.save.pending.tip[few] = zapisze bieżącą tabelę oraz {0} inne zmiany w rysunku — okno zostaje otwarte (Ctrl+S)
+main.save.pending.tip[many] = zapisze bieżącą tabelę oraz {0} innych zmian w rysunku — okno zostaje otwarte (Ctrl+S)
+main.ok.tip = zapisz wszystko i zamknij okno
+
+# --- komunikaty ---
+main.noTables = W rysunku nie ma tabel połączonych z Excelem.\nUżyj „＋ {@main.newLink}”.
+main.listFailed = Nie można odczytać listy tabel:\n{0}
+main.resultFailed = Nie można zapisać wyniku:\n{0}
+main.unsaved = Są niezapisane zmiany ({0}). Zapisać je w rysunku?
+main.settings.saved = Zapisano ustawienia
+main.settings.savedCommand = Zapisano ustawienia · komenda {0} — po ponownym uruchomieniu AutoCAD
+# po zapisie, części łączone znakiem " · "
+main.saved.tables[one] = Zapisano {0} tabelę
+main.saved.tables[few] = Zapisano {0} tabele
+main.saved.tables[many] = Zapisano {0} tabel
+main.saved.cells[one] = zmieniono {0} komórkę
+main.saved.cells[few] = zmieniono {0} komórki
+main.saved.cells[many] = zmieniono {0} komórek
+main.saved.upToDate = dane były aktualne
+main.saved.recreated[one] = {0} tabela utworzona od nowa
+main.saved.recreated[few] = {0} tabele utworzone od nowa
+main.saved.recreated[many] = {0} tabel utworzonych od nowa
+main.undo.new = Nowe połączenie — żeby je odrzucić, użyj „{@main.delete}”
+main.undo.tooLate = Zmiany tej tabeli są już zapamiętane — „{@main.cancel}” → „Nie” zamyka okno bez zapisu
+main.undo.nothing = Nie ma czego cofać
+main.undo.done = Cofnięto zmiany tabeli

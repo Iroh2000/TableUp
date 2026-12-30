@@ -31,9 +31,9 @@ ribbon.new = New table
 ribbon.new.title = New table from Excel
 ribbon.new.help = Choose an Excel file, sheet and range — a data link (DATALINK) and a table are created in the drawing.
 ribbon.edit = Edit selected
-ribbon.edit.help = Large window opened on the selected table: sheet preview, change of file, sheet and range. With nothing selected — a list of all tables.
+ribbon.edit.help = Main window opened on the selected table: sheet preview, change of file, sheet and range. With nothing selected — a list of all tables.
 ribbon.editor = Table editor
-ribbon.editor.help = Large window with a list of all tables in the drawing: Excel sheet preview, change of file, sheet and range, new links.
+ribbon.editor.help = Main window with a list of all tables in the drawing: Excel sheet preview, change of file, sheet and range, new links.
 
 # --- Excel ---
 ribbon.openExcel = Open\nin Excel

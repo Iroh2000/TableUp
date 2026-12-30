@@ -39,12 +39,12 @@ public partial class MainWindow : Window
         _listMode = args.List != "";
         InitializeComponent();
         // ikony wektorowe zamiast znaków czcionki (jeden rozmiar i grubość z ikonami listy)
-        RefreshAllBtn.Content = Glyphs.Label(Glyphs.Refresh(), "Aktualizuj wszystko");
+        RefreshAllBtn.Content = Glyphs.Label(Glyphs.Refresh(), Lang.S("main.updateAll"));
         OkBtn.Content = Glyphs.Label(Glyphs.Check(), "OK");
-        NewLinkBtn.Content = Glyphs.Label(Glyphs.Plus(), "Nowe połączenie");
+        NewLinkBtn.Content = Glyphs.Label(Glyphs.Plus(), Lang.S("main.newLink"));
         // kolorowy folder jak w Eksploratorze (Glyphs.Folder): emoji 📁 WPF rysuje jednym kolorem (na Windows 10 cienki kontur),
         // a poprzedni płaski wektor był mały i niewyraźny (uwaga użytkownika, 2026-11-25)
-        RelocateBtn.Content = Glyphs.Label(Glyphs.Folder(), "Zmień lokalizację pliku…");
+        RelocateBtn.Content = Glyphs.Label(Glyphs.Folder(), Lang.S("main.relocate"));
         SettingsBtn.Content = Glyphs.Gear(Brushes.White, 16);
         // nie Setup.ThisVersion: Setup.cs nie jest współdzielony z wtyczką (TableUp.Cad) — AppInfo czyta wersję
         // z zestawu zawierającego to okno (exe albo wtyczka, każdy ma swój <Version> w csproj); "-test" = wydanie testowe.
@@ -53,7 +53,7 @@ public partial class MainWindow : Window
         {
             VersionText.Foreground = Accent;
             VersionText.FontWeight = FontWeights.SemiBold;
-            VersionText.ToolTip = "wersja testowa — tylko do sprawdzania, nie do rozsyłania";
+            VersionText.ToolTip = Lang.S("main.testVersion.tip");
         }
         Settings.Reload();
         _skin = Skins.Current(_args.CadTheme);
@@ -316,7 +316,7 @@ public partial class MainWindow : Window
         _swMoonOn.Content = Glyphs.Moon(Brushes.White, 14);
         _swMoonOff.Content = Glyphs.Moon(dim, 14);
         SetSwitchState(_dark);
-        ThemeBtn.ToolTip = _dark ? "motyw ciemny — kliknij, żeby przełączyć na jasny" : "motyw jasny — kliknij, żeby przełączyć na ciemny";
+        ThemeBtn.ToolTip = _dark ? Lang.S("main.theme.toLight") : Lang.S("main.theme.toDark");
     }
 
     /// <summary>Przełącznik w położeniu jasny / ciemny bez animacji (zatrzymane animacje + wartości).</summary>
@@ -374,7 +374,7 @@ public partial class MainWindow : Window
         if (Settings.Separators() != oldSep) ReloadExcel(force: true);   // inne liczby w podglądzie i w porównaniu z rysunkiem
         RebuildList();
         UpdateChanges(View.Selection);
-        ShowToast(w.CommandChanged ? $"Zapisano ustawienia · komenda {CommandName.Current} — po ponownym uruchomieniu AutoCAD" : "Zapisano ustawienia", Toast.Kind.Ok);
+        ShowToast(w.CommandChanged ? Lang.S("main.settings.savedCommand", CommandName.Current) : Lang.S("main.settings.saved"), Toast.Kind.Ok);
     }
 
     /// <summary>Zmiana wielkości interfejsu: okno rośnie / maleje w tej samej proporcji (w granicach ekranu),
@@ -563,7 +563,7 @@ public partial class MainWindow : Window
         if (_listMode)
         {
             try { _items.AddRange(LinkItem.ReadList(_args.List)); }
-            catch (Exception ex) { MessageBox.Show(this, "Nie można odczytać listy tabel:\n" + ex.Message, "TableUp"); }
+            catch (Exception ex) { MessageBox.Show(this, Lang.S("main.listFailed", ex.Message), "TableUp"); }
             if (_args.Restore) Pending.Restore(_items);
             Pending.Clear();
             LinkItem.ReadCells(_args.Cells, _items);
@@ -596,7 +596,7 @@ public partial class MainWindow : Window
         if (first == null)
         {
             TitleText.Text = "TableUp";
-            EmptyText.Text = "W rysunku nie ma tabel połączonych z Excelem.\nUżyj „＋ Nowe połączenie”.";
+            EmptyText.Text = Lang.S("main.noTables");
             SetEditorEnabled(false);
             CheckGrowthInBackground();
             FindMissingInBackground();
@@ -605,7 +605,7 @@ public partial class MainWindow : Window
         }
         // Excel czytany w tle (ClosedXML: 1–3 s) — okno od razu się rysuje, zamiast stać czarne
         TitleText.Text = "TableUp — " + first.Title;
-        EmptyText.Text = "Wczytywanie pliku Excel…";
+        EmptyText.Text = Lang.S("main.file.loading");
         EmptyText.Visibility = Visibility.Visible;
         SetEditorEnabled(false);
         string path = first.Path, sheet = first.Sheet;
@@ -630,10 +630,10 @@ public partial class MainWindow : Window
         if (upd.Count == 0) return "";
         int cells = upd.Where(i => i.Updated > 0).Sum(i => i.Updated!.Value);
         int rebuilt = upd.Count(i => i.Updated < 0);
-        var s = "Zapisano " + Pl(upd.Count, "tabelę", "tabele", "tabel");
-        if (cells > 0) s += " · zmieniono " + Pl(cells, "komórkę", "komórki", "komórek");
-        else if (rebuilt == 0) s += " · dane były aktualne";
-        if (rebuilt > 0) s += " · " + Pl(rebuilt, "tabela utworzona", "tabele utworzone", "tabel utworzonych") + " od nowa";
+        var s = Lang.N("main.saved.tables", upd.Count);
+        if (cells > 0) s += " · " + Lang.N("main.saved.cells", cells);
+        else if (rebuilt == 0) s += " · " + Lang.S("main.saved.upToDate");
+        if (rebuilt > 0) s += " · " + Lang.N("main.saved.recreated", rebuilt);
         return s;
     }
 
@@ -647,7 +647,7 @@ public partial class MainWindow : Window
             // test --shot: TABLEUP_SHOTDIALOG=settings / news — zrzut okna ustawień / "Co nowego" obok zrzutu okna
             var dlg = Environment.GetEnvironmentVariable("TABLEUP_SHOTDIALOG") ?? "";
             Window? d = dlg == "settings" ? new SettingsWindow(_dark) : null;
-            if (dlg == "update") { UpdateText.Text = "Dostępna nowa wersja TableUp 1.5.1 (masz " + AppInfo.Label + "). Przed aktualizacją zamknij AutoCAD."; UpdateBar.Visibility = Visibility.Visible; }
+            if (dlg == "update") { UpdateText.Text = Lang.S("main.update.available", "1.5.1", AppInfo.Label); UpdateBar.Visibility = Visibility.Visible; }
             if (d != null)
             {
                 d.Show();
@@ -681,7 +681,7 @@ public partial class MainWindow : Window
         if (label == null) return;
         _updateExe = Notify.UpdateExe;
         _updateFrom = Settings.Source;
-        UpdateText.Text = $"Dostępna nowa wersja TableUp {label} (masz {AppInfo.Label}). Przed aktualizacją zamknij AutoCAD.";
+        UpdateText.Text = Lang.S("main.update.available", label, AppInfo.Label);
         UpdateBar.Visibility = Visibility.Visible;
         App.T("nowa wersja: " + label + " w " + _updateFrom);
     }
@@ -696,7 +696,7 @@ public partial class MainWindow : Window
         // instalator czeka na zamknięcie AutoCAD i sam aktualizuje (--update-wait); to okno trzeba zamknąć, żeby AutoCAD dało się zamknąć
         Notify.RunInstaller();
         UpdateBar.Visibility = Visibility.Collapsed;
-        ShowToast("Instalator czeka: zamknij to okno i AutoCAD (zapisz rysunki) — aktualizacja zrobi się sama", Toast.Kind.Info);
+        ShowToast(Lang.S("main.update.waiting"), Toast.Kind.Info);
     }
 
     void ShotWhenIdle()
@@ -775,14 +775,14 @@ public partial class MainWindow : Window
         var upd = tables.Where(i => i.Updated != null).ToList();
         int cells = upd.Where(i => i.Updated > 0).Sum(i => i.Updated!.Value);
         SubtitleText.Text = _listMode
-            ? $"{tables.Count - bad} aktywnych, {bad} zerwanych" + (orphans > 0 ? $", {orphans} łączy bez tabeli" : "")
-              + (stale > 0 ? $" · ⟳ {stale} do aktualizacji" : "")
-              + (upd.Count > 0 ? $" · ✓ zaktualizowano {upd.Count} ({cells} komórek)" : "")
-            : "edycja połączenia";
+            ? Lang.N("main.count.active", tables.Count - bad) + ", " + Lang.N("main.count.broken", bad)
+              + (orphans > 0 ? ", " + Lang.N("main.orphans", orphans) : "")
+              + (stale > 0 ? " · " + Lang.S("main.count.stale", stale) : "")
+              + (upd.Count > 0 ? " · " + Lang.S("main.count.updated", upd.Count, Lang.N("main.cells", cells)) : "")
+            : Lang.S("main.singleMode");
         int pending = PendingCount();
-        SaveBtn.Content = pending > 0 ? $"Zapisz (+{pending})" : "Zapisz";
-        SaveBtn.ToolTip = (pending > 0 ? $"zapisze bieżącą tabelę oraz {pending} innych zmian" : "zapisze bieżącą tabelę")
-                          + " w rysunku — okno zostaje otwarte (Ctrl+S)";
+        SaveBtn.Content = pending > 0 ? Lang.S("main.save.pending", pending) : Lang.S("main.save");
+        SaveBtn.ToolTip = pending > 0 ? Lang.N("main.save.pending.tip", pending) : Lang.S("main.save.current.tip");
         StyleSaveBtn();
     }
 
@@ -811,7 +811,7 @@ public partial class MainWindow : Window
             (i.Title + " " + i.Sheet + " " + i.Range + " " + System.IO.Path.GetFileName(i.File + i.Rel)).Contains(q, StringComparison.OrdinalIgnoreCase)).ToList();
 
         ListItems.Children.Clear();
-        foreach (var g in vis.Where(i => !i.Orphan).GroupBy(i => i.Sheet == "" ? "(bez arkusza)" : i.Sheet))
+        foreach (var g in vis.Where(i => !i.Orphan).GroupBy(i => i.Sheet == "" ? Lang.S("main.list.noSheet") : i.Sheet))
         {
             ListItems.Children.Add(GroupHeader(g.Key.ToUpperInvariant(), g.Count().ToString(), null));
             foreach (var it in g) ListItems.Children.Add(TableRow(it));
@@ -823,19 +823,19 @@ public partial class MainWindow : Window
             bool allMarked = orphans.All(o => o.Delete);
             var btn = new Button
             {
-                Content = allMarked ? "przywróć" : $"🗑 usuń wszystkie ({orphans.Count})",
+                Content = allMarked ? Lang.S("main.list.restore") : Lang.S("main.list.deleteAll", orphans.Count),
                 Style = (Style)FindResource("BtnWhite"), Padding = new Thickness(8, 1, 8, 1), FontSize = 11,
-                ToolTip = "łącza DATALINK bez tabeli w rysunku — śmieci po kopiowaniu tabel albo połączenia „na później”.\nUsunięcie następuje po „Zapisz”."
+                ToolTip = Lang.S("main.list.deleteAll.tip")
             };
             btn.Click += (_, _) => { foreach (var o in orphans) o.Delete = !allMarked; RebuildList(); UpdateCounts(); };
-            ListItems.Children.Add(GroupHeader("⚠ BEZ TABELI (łącza DATALINK)", "", btn));
+            ListItems.Children.Add(GroupHeader(Lang.S("main.list.orphans"), "", btn));
             foreach (var it in orphans) ListItems.Children.Add(OrphanRow(it));
         }
 
         if (vis.Count == 0)
             ListItems.Children.Add(new TextBlock
             {
-                Text = _items.Count == 0 ? "Brak tabel połączonych z Excelem." : "Nic nie znaleziono.",
+                Text = _items.Count == 0 ? Lang.S("main.list.empty") : Lang.S("main.list.notFound"),
                 Foreground = (Brush)FindResource("Label"), Margin = new Thickness(6, 20, 0, 0)
             });
     }
@@ -885,49 +885,46 @@ public partial class MainWindow : Window
         if (it.Remove != "")
         {
             chip.Background = Tc("#FDE7E7", "#4A2323"); chipText.Foreground = Tc("#C0392B", "#E0726B");
-            chipText.Text = it.Remove == "table" ? "do usunięcia" : "odłączyć";
+            chipText.Text = it.Remove == "table" ? Lang.S("main.chip.toDelete") : Lang.S("main.chip.toUnlink");
             name.TextDecorations = TextDecorations.Strikethrough; name.Foreground = Tc("#999999", "#6B7280");
         }
-        else if (it.IsNew) { chip.Background = Tc("#E3F4EE", "#1F4A3D"); chipText.Foreground = Tc("#167A5B", "#7FD8B5"); chipText.Text = it.Path == "" ? "nowa · wybierz plik" : "nowa · " + it.Range; }
+        else if (it.IsNew) { chip.Background = Tc("#E3F4EE", "#1F4A3D"); chipText.Foreground = Tc("#167A5B", "#7FD8B5"); chipText.Text = it.Path == "" ? Lang.S("main.chip.newNoFile") : Lang.S("main.chip.new", it.Range); }
         else if (it.Problem != "" && it.Path == "" && _found.TryGetValue(SourceKey(it), out var fnd))
         {
-            chip.Background = Tc("#E6F4EE", "#1F4A3D"); chipText.Foreground = Tc("#145C43", "#7FD8B5"); chipText.Text = "💡 znaleziono plik";
-            chip.ToolTip = "Pliku nie ma, ale znaleziono plik z tymi samymi arkuszami:\n" + fnd + "\nOtwórz tabelę i kliknij „Podłącz”.";
+            chip.Background = Tc("#E6F4EE", "#1F4A3D"); chipText.Foreground = Tc("#145C43", "#7FD8B5"); chipText.Text = Lang.S("main.chip.found");
+            chip.ToolTip = Lang.S("main.chip.found.tip", fnd);
         }
         else if (it.Problem != "")
         {
             chip.Background = Tc("#FDE7E7", "#4A2323"); chipText.Foreground = Tc("#C0392B", "#E0726B"); chipText.Text = it.Problem;
             if (it.ProblemHint != "") chip.ToolTip = it.ProblemHint;
         }
-        else if (it.Changed) { chip.Background = Tc("#FDEBDD", "#3C3328"); chipText.Foreground = Tc("#C2551F", "#D9A043"); chipText.Text = "zmieniono"; }
+        else if (it.Changed) { chip.Background = Tc("#FDEBDD", "#3C3328"); chipText.Foreground = Tc("#C2551F", "#D9A043"); chipText.Text = Lang.S("main.chip.edited"); }
         else if (it.Shifted != "")
         {
-            chip.Background = Tc("#FFF4D6", "#3C3328"); chipText.Foreground = Tc("#8A6500", "#D9A043"); chipText.Text = "⚠ przesunięta → " + it.Shifted;
-            chip.ToolTip = $"Tabela w Excelu się przesunęła ({ShiftText(it.Range, it.Shifted)}): teraz jest w {it.Shifted}, a połączenie wskazuje {it.Range}.\n" +
-                           "Otwórz i kliknij „Popraw zakres”.";
+            chip.Background = Tc("#FFF4D6", "#3C3328"); chipText.Foreground = Tc("#8A6500", "#D9A043"); chipText.Text = Lang.S("main.chip.shifted", it.Shifted);
+            chip.ToolTip = Lang.S("main.chip.shifted.tip", ShiftText(it.Range, it.Shifted), it.Shifted, it.Range);
         }
         else if (it.Grown != "")
         {
             bool bigger = IsBigger(it.Grown, it.Range);
-            chip.Background = Tc("#FFF4D6", "#3C3328"); chipText.Foreground = Tc("#8A6500", "#D9A043"); chipText.Text = "⚠ " + it.Range + (bigger ? " → więcej" : " → mniej");
-            chip.ToolTip = (bigger ? "W Excelu tabela urosła" : "W Excelu tabela zmalała") +
-                           $": zakres {it.Range}, a tabela zajmuje {it.Grown}.\nOtwórz i kliknij „Dopasuj zakres”." +
-                           (it.Stale ? "\nDane w Excelu też się zmieniły." : "");
+            chip.Background = Tc("#FFF4D6", "#3C3328"); chipText.Foreground = Tc("#8A6500", "#D9A043"); chipText.Text = bigger ? Lang.S("main.chip.bigger", it.Range) : Lang.S("main.chip.smaller", it.Range);
+            chip.ToolTip = (bigger ? Lang.S("main.chip.bigger.tip", it.Range, it.Grown) : Lang.S("main.chip.smaller.tip", it.Range, it.Grown)) +
+                           (it.Stale ? "\n" + Lang.S("main.chip.alsoStale") : "");
         }
         else if (it.Stale)
         {
             chip.Background = Tc("#E5F0FC", "#233F5A"); chipText.Foreground = Tc("#1F5F9E", "#2B8FD6");
-            chipText.Text = it.StaleCount > 0 ? $"⟳ Excel zmieniony · {it.StaleCount}" : "⟳ Excel zmieniony";
-            chip.ToolTip = "Dane w Excelu różnią się od tabeli w rysunku" +
-                           (it.StaleCount > 0 ? $" ({it.StaleCount} komórek)" : "") + ".\nKliknij ⟳, żeby zaktualizować tę tabelę.";
+            chipText.Text = it.StaleCount > 0 ? Lang.S("main.chip.staleCount", it.StaleCount) : Lang.S("main.chip.stale");
+            chip.ToolTip = it.StaleCount > 0 ? Lang.S("main.chip.staleCount.tip", Lang.N("main.cells", it.StaleCount)) : Lang.S("main.chip.stale.tip");
         }
         else if (it.Updated != null)
         {
             chip.Background = Tc("#E3F4EE", "#1F4A3D"); chipText.Foreground = Tc("#167A5B", "#7FD8B5");
-            chipText.Text = it.Updated < 0 ? "✓ utworzona od nowa" : it.Updated == 0 ? "✓ bez zmian" : $"✓ zaktualizowano · {it.Updated}";
-            chip.ToolTip = it.Updated < 0 ? "Tabela utworzona od nowa (zmiana pliku / arkusza / zakresu)."
-                         : it.Updated == 0 ? "Zapisano — dane były już aktualne."
-                         : $"Zapisano — zmieniono {it.Updated} komórek.";
+            chipText.Text = it.Updated < 0 ? Lang.S("main.chip.recreated") : it.Updated == 0 ? Lang.S("main.chip.noChanges") : Lang.S("main.chip.updated", it.Updated);
+            chip.ToolTip = it.Updated < 0 ? Lang.S("main.chip.recreated.tip")
+                         : it.Updated == 0 ? Lang.S("main.chip.noChanges.tip")
+                         : Lang.N("main.chip.updated.tip", it.Updated.Value);
         }
         else { chip.Background = Tc("#EFEFF3", "#2F3642"); chipText.Foreground = Tc("#8A8A96", "#8A93A6"); chipText.Text = it.Range; }
         chip.Child = Glyphs.Inline(chipText);   // "⟳ …" / "✓ …" -> ikona wektorowa + tekst
@@ -937,8 +934,8 @@ public partial class MainWindow : Window
         bool canRefresh = !it.IsNew && it.Remove == "" && it.Path != "" && it.Problem == "";
         var refresh = At(new Button { Content = Glyphs.Refresh(), Style = (Style)FindResource("BtnWhite"), Width = 28, Height = 24, Padding = new Thickness(0),
             Margin = new Thickness(6, 0, 0, 0), IsEnabled = canRefresh,
-            ToolTip = it.Changed ? "zapisz w rysunku teraz tylko tę tabelę (pozostałe zmiany czekają na Zapisz / OK)"
-                                 : "zaktualizuj teraz tylko tę tabelę danymi z Excela",
+            ToolTip = it.Changed ? Lang.S("main.row.saveOne.tip")
+                                 : Lang.S("main.row.updateOne.tip"),
             // tylko przy tabelach ze zmianami (w oknie albo w Excelu), na stałe — nic nie "skacze" pod myszką
             // przesunięta tabela: bez ⟳ — wpisałby do rysunku dane z sąsiednich komórek
             Visibility = (it.Changed || (it.Stale && it.Shifted == "")) && canRefresh ? Visibility.Visible : Visibility.Collapsed }, 3);
@@ -946,7 +943,7 @@ public partial class MainWindow : Window
         grid.Children.Add(refresh);
 
         var show = At(new Button { Content = Glyphs.Magnifier(), Style = (Style)FindResource("BtnWhite"), Width = 28, Height = 24, Padding = new Thickness(0),
-            Margin = new Thickness(6, 0, 0, 0), ToolTip = "pokaż tę tabelę w rysunku (potem Enter wraca do okna)", Visibility = Visibility.Hidden }, 4);   // Hidden = miejsce zarezerwowane
+            Margin = new Thickness(6, 0, 0, 0), ToolTip = Lang.S("main.row.show.tip"), Visibility = Visibility.Hidden }, 4);   // Hidden = miejsce zarezerwowane
         show.Click += (_, e) => { e.Handled = true; Finish("zoom", it, refreshAll: false, saveCurrent: false, ask: false); };
         if (it.IsNew) show.IsEnabled = false;
         grid.Children.Add(show);
@@ -962,14 +959,13 @@ public partial class MainWindow : Window
         var row = RowShell(out var grid);
         bool sel = it == _current;
         if (sel) row.Background = Tc("#ECECF3", "#3A4150");
-        row.ToolTip = "łącze DATALINK bez tabeli: " + (it.File != "" ? it.File : it.Rel) + " · " + it.Sheet + " · " + it.Range
-                      + "\nkliknij, aby otworzyć — można wstawić tabelę albo usunąć łącze";
+        row.ToolTip = Lang.S("main.row.orphan.tip", it.File != "" ? it.File : it.Rel, it.Sheet, it.Range);
         grid.Children.Add(new TextBlock { Text = "⚠", Foreground = B("#D9A400"), FontSize = 12, Margin = new Thickness(0, 0, 8, 0), VerticalAlignment = VerticalAlignment.Center });
         var name = At(new TextBlock { Text = it.Title, FontSize = 13, Foreground = it.Delete ? Tc("#AAAAAA", "#6B7280") : Tc("#555555", "#A9B0BE"), FontWeight = sel ? FontWeights.SemiBold : FontWeights.Normal,
             VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis }, 1);
         if (it.Delete) name.TextDecorations = TextDecorations.Strikethrough;
         grid.Children.Add(name);
-        string chipTxt = it.Delete ? "do usunięcia" : it.Changed ? "zmieniono" : it.Problem != "" ? it.Problem : "bez tabeli";
+        string chipTxt = it.Delete ? Lang.S("main.chip.toDelete") : it.Changed ? Lang.S("main.chip.edited") : it.Problem != "" ? it.Problem : Lang.S("main.chip.orphan");
         var chip = At(new Border { CornerRadius = new CornerRadius(8), Padding = new Thickness(7, 1, 7, 1), Margin = new Thickness(8, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center,
             Background = it.Delete || it.Problem != "" ? Tc("#FDE7E7", "#4A2323") : Tc("#FFF4D6", "#3C3328"),
             Child = new TextBlock { FontSize = 11, Text = chipTxt, Foreground = it.Delete || it.Problem != "" ? Tc("#C0392B", "#E0726B") : Tc("#9A7400", "#D9A043") } }, 2);
@@ -991,7 +987,7 @@ public partial class MainWindow : Window
         NameBox.Text = it.Name;
         _settingName = false;
         TitleText.Text = "TableUp — " + it.Title;
-        DeleteBtn.Content = it.Remove != "" || it.Delete ? "↶  Nie usuwaj" : it.Orphan ? "🗑  Usuń łącze" : "🗑  Usuń";
+        DeleteBtn.Content = it.Remove != "" || it.Delete ? Lang.S("main.delete.undo") : it.Orphan ? Lang.S("main.delete.link") : Lang.S("main.delete.button");
         InsertBtn.Visibility = _listMode && (it.Orphan || it.IsNew) && !it.Delete ? Visibility.Visible : Visibility.Collapsed;
         LoadIntoEditor(it.Path != "" ? it.Path : it.File, it.Rel, it.Sheet, it.Range);
         RebuildList();
@@ -1031,7 +1027,7 @@ public partial class MainWindow : Window
         if (_current == null) return;
         if (_current.IsNew && _current.Path == "")
         {
-            MessageBox.Show(this, "Najpierw wybierz plik Excel, arkusz i zakres.", "TableUp");
+            MessageBox.Show(this, Lang.S("main.file.pickAllFirst"), "TableUp");
             return;
         }
         Finish("insert", _current, refreshAll: false, saveCurrent: true, ask: false);
@@ -1042,9 +1038,8 @@ public partial class MainWindow : Window
         KeepEdits();   // bieżącej tabeli zakres mógł być właśnie poprawiony
         var shifted = _items.Where(i => i.Shifted != "" && i.Remove == "").ToList();
         if (shifted.Count > 0 && MessageBox.Show(this,
-                "W Excelu przesunęły się tabele:\n\n" + string.Join("\n", shifted.Take(10).Select(i => $"•  {i.Title}:  {i.Range} → {i.Shifted}")) +
-                (shifted.Count > 10 ? "\n…" : "") +
-                "\n\nPrzed aktualizacją otwórz każdą i kliknij „Popraw zakres” — inaczej do rysunku trafią dane z sąsiednich komórek.\n\nAktualizować mimo to?",
+                Lang.S("main.updateAll.shifted", string.Join("\n", shifted.Take(10).Select(i => $"•  {i.Title}:  {i.Range} → {i.Shifted}")) +
+                                                 (shifted.Count > 10 ? "\n…" : "")),
                 "TableUp", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes) return;
         Finish("none", null, refreshAll: true, saveCurrent: true, ask: false);
     }
@@ -1062,7 +1057,7 @@ public partial class MainWindow : Window
     void NewLink_Click(object sender, RoutedEventArgs e)
     {
         int n = _items.Count(i => i.IsNew) + 1;
-        var it = new LinkItem { Id = "n" + n, Name = "Nowe połączenie " + n, IsNew = true, Changed = true, Handle = "nowa" };
+        var it = new LinkItem { Id = "n" + n, Name = Lang.S("main.newLink.name", n), IsNew = true, Changed = true, Handle = Lang.S("main.newLink.handle") };
         _items.Add(it);
         SearchBox.Text = "";
         Select(it);
@@ -1079,8 +1074,8 @@ public partial class MainWindow : Window
         if (it.IsNew) { _items.Remove(it); _current = null; SelectNext(); return; }
         if (it.Orphan) { it.Delete = !it.Delete; Select(it); return; }
         var r = MessageBox.Show(this,
-            $"„{it.Title}”\n\nTAK — usuń tabelę z rysunku (razem z połączeniem)\nNIE — zostaw tabelę, usuń tylko połączenie z Excelem\n\nZmiana zostanie wykonana po „Zapisz”.",
-            "Usuń tabelę", MessageBoxButton.YesNoCancel, MessageBoxImage.Question, MessageBoxResult.Cancel);
+            Lang.S("main.delete.ask", it.Title),
+            Lang.S("main.delete.title"), MessageBoxButton.YesNoCancel, MessageBoxImage.Question, MessageBoxResult.Cancel);
         if (r == MessageBoxResult.Cancel) return;
         it.Remove = r == MessageBoxResult.Yes ? "table" : "unlink";
         SelectNext();
@@ -1127,7 +1122,7 @@ public partial class MainWindow : Window
             int n = todo.Count + del.Count + rem.Count;
             if (n > 0)
             {
-                var r = MessageBox.Show(this, $"Są niezapisane zmiany ({n}). Zapisać je w rysunku?", "TableUp",
+                var r = MessageBox.Show(this, Lang.S("main.unsaved", n), "TableUp",
                                         MessageBoxButton.YesNoCancel, MessageBoxImage.Question);
                 if (r == MessageBoxResult.Cancel) return false;
                 if (r == MessageBoxResult.No) { todo.Clear(); del.Clear(); rem.Clear(); }
@@ -1168,7 +1163,7 @@ public partial class MainWindow : Window
         var path = Args.Resolve(file, rel, _args.DwgDir);
         if (path != "") { OpenFile(path, sheet, range, quiet: true); return; }
         bool any = file != "" || rel != "";
-        FileNameText.Text = any ? System.IO.Path.GetFileName(file != "" ? file : rel) : "nie wybrano pliku";
+        FileNameText.Text = any ? System.IO.Path.GetFileName(file != "" ? file : rel) : Lang.S("main.file.none");
         if (any)
         {
             var mi = LinkItem.MissingInfo(file, rel, _args.DwgDir);
@@ -1178,7 +1173,7 @@ public partial class MainWindow : Window
         else
         {
             FilePathText.Text = "";
-            EmptyText.Text = "Wybierz plik Excel przyciskiem „Przeglądaj”";
+            EmptyText.Text = Lang.S("main.file.pick");
         }
         FilePathText.Foreground = Brushes.IndianRed;
         EmptyText.Visibility = Visibility.Visible;
@@ -1194,7 +1189,7 @@ public partial class MainWindow : Window
             _file = path;
             FileNameText.Text = System.IO.Path.GetFileName(path);
             var rel = Args.RelativeTo(path, _args.DwgDir);
-            FilePathText.Text = rel != "" ? "ścieżka względna · " + rel : path;
+            FilePathText.Text = rel != "" ? Lang.S("main.file.relative", rel) : path;
             FilePathText.Foreground = (Brush)FindResource("Label");
             EmptyText.Visibility = Visibility.Collapsed;
 
@@ -1225,7 +1220,7 @@ public partial class MainWindow : Window
                 EmptyText.Text = e.Long;
                 EmptyText.Visibility = Visibility.Visible;
             }
-            else MessageBox.Show(this, "Nie można otworzyć pliku:\n" + path + "\n\n" + e.Long, "TableUp", MessageBoxButton.OK, MessageBoxImage.Warning);
+            else MessageBox.Show(this, Lang.S("main.file.openFailed", path, e.Long), "TableUp", MessageBoxButton.OK, MessageBoxImage.Warning);
         }
     }
 
@@ -1234,7 +1229,7 @@ public partial class MainWindow : Window
     {
         if (_file == "")
         {
-            MessageBox.Show(this, "Najpierw wybierz plik Excel („Przeglądaj”).", "TableUp");
+            MessageBox.Show(this, Lang.S("main.file.pickFirst"), "TableUp");
             return;
         }
         Cursor = Cursors.Wait;
@@ -1245,7 +1240,7 @@ public partial class MainWindow : Window
         }
         catch (Exception ex)
         {
-            MessageBox.Show(this, "Nie można otworzyć pliku w Excelu:\n" + ex.Message, "TableUp", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(this, Lang.S("main.openExcel.failed", ex.Message), "TableUp", MessageBoxButton.OK, MessageBoxImage.Warning);
         }
         finally { Cursor = null; }
     }
@@ -1291,7 +1286,7 @@ public partial class MainWindow : Window
         catch (Exception ex)
         {
             App.T("odczyt arkusza: " + ex.GetType().Name + ": " + ex.Message);
-            MessageBox.Show(this, "Błąd odczytu arkusza „" + name + "”:\n\n" + ExcelError.Describe(ex, _file).Long, "TableUp", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(this, Lang.S("main.sheet.readFailed", name, ExcelError.Describe(ex, _file).Long), "TableUp", MessageBoxButton.OK, MessageBoxImage.Warning);
         }
         finally { Cursor = null; }
     }
@@ -1314,18 +1309,18 @@ public partial class MainWindow : Window
         {
             bool shifted = cur!.Shifted != "";
             GrowText.Text = shifted
-                ? $"⚠ Tabela w Excelu się przesunęła ({ShiftText(cur.Range, cur.Shifted)}): teraz jest w {cur.Shifted}, a zakres wskazuje {g!.Value}."
+                ? Lang.S("main.banner.shifted", ShiftText(cur.Range, cur.Shifted), cur.Shifted, g!.Value)
                 : IsBigger(cur.Grown, g!.Value.ToString())
-                    ? $"⚠ W Excelu tabela jest większa niż zakres: dane sięgają do {cur.Grown} (teraz {g.Value})."
-                    : $"⚠ W Excelu tabela jest mniejsza niż zakres: zajmuje tylko {cur.Grown} (teraz {g.Value}) — na końcu są puste wiersze / kolumny.";
-            GrowBtn.Content = shifted ? "Popraw zakres" : "Dopasuj zakres";
-            GrowBtn.ToolTip = shifted ? "przenieś zakres tam, gdzie teraz jest tabela (zapis przez Zapisz / OK)"
-                                      : "ustaw zakres tak, aby objął nowe wiersze / kolumny (zapis przez Zapisz / OK)";
+                    ? Lang.S("main.banner.bigger", cur.Grown, g.Value)
+                    : Lang.S("main.banner.smaller", cur.Grown, g.Value);
+            GrowBtn.Content = shifted ? Lang.S("main.fixRange") : Lang.S("main.fitRange");
+            GrowBtn.ToolTip = shifted ? Lang.S("main.fixRange.tip")
+                                      : Lang.S("main.fitRange.tip");
         }
         if (g == null) { RangeBadge.Text = "—"; InfoText.Text = ""; return; }
         RangeBadge.Text = g.Value.ToString().Replace(":", " : ");
         if (!RangeBox.IsKeyboardFocused) RangeBox.Text = g.Value.ToString();
-        InfoText.Text = $"zaznaczono {g.Value.RowCount} wierszy × {g.Value.ColCount} kolumn";
+        InfoText.Text = Lang.S("main.selected", Lang.N("main.rows", g.Value.RowCount), Lang.N("main.selected.cols", g.Value.ColCount));
         InfoText.ToolTip = null;
         // ukryte w Excelu wiersze / kolumny: DATALINK ich nie pomija — w tabeli rysunku będą widoczne
         try
@@ -1335,12 +1330,10 @@ public partial class MainWindow : Window
                 var (hr, hc) = _books.Model(_file, sh).HiddenIn(g.Value);
                 if (hr + hc > 0)
                 {
-                    InfoText.Text += " · ⚠ ukryte: " + string.Join(", ",
-                        new[] { hr > 0 ? Pl(hr, "wiersz", "wiersze", "wierszy") : "", hc > 0 ? Pl(hc, "kolumna", "kolumny", "kolumn") : "" }
-                        .Where(s => s != ""));
-                    InfoText.ToolTip = "W Excelu są ukryte (na podglądzie szare, zakreskowane).\n" +
-                                       "W tabeli w rysunku będą WIDOCZNE — tak działa też DATALINK w AutoCAD.\n" +
-                                       "Jeśli mają zniknąć — usuń je w Excelu albo zmień zakres.";
+                    InfoText.Text += " · " + Lang.S("main.hidden", string.Join(", ",
+                        new[] { hr > 0 ? Lang.N("main.rows", hr) : "", hc > 0 ? Lang.N("main.cols", hc) : "" }
+                        .Where(s => s != "")));
+                    InfoText.ToolTip = Lang.S("main.hidden.tip");
                 }
             }
         }
@@ -1398,21 +1391,21 @@ public partial class MainWindow : Window
             ChangeBar.Visibility = fixedShift ? Visibility.Visible : Visibility.Collapsed;
             if (!fixedShift) return;
             ChangePrevBtn.Visibility = ChangeNextBtn.Visibility = ChangeShowBox.Visibility = Visibility.Collapsed;
-            ChangeText.Text = "✓ Po poprawieniu zakresu dane zgadzają się z tabelą w rysunku — zapisz („Zapisz” / OK).";
+            ChangeText.Text = Lang.S("main.changes.fixed");
             return;
         }
         View.SetChanges(ChangeShowBox.IsChecked == true && n > 0 ? _chgMap : null);
         ChangeBar.Visibility = Visibility.Visible;
         ChangePrevBtn.Visibility = ChangeNextBtn.Visibility = ChangeShowBox.Visibility = n > 0 ? Visibility.Visible : Visibility.Collapsed;
-        var txt = n > 0 ? $"⟳ W Excelu zmieniono {Pl(n, "komórkę", "komórki", "komórek")} względem tabeli w rysunku"
-                        : "⟳ W Excelu zmienił się rozmiar tabeli";
-        if (resized) txt += $" · w rysunku {cur.DwgRows} × {cur.DwgCols}, w Excelu {rgv.RowCount} × {rgv.ColCount}";
+        var txt = n > 0 ? Lang.N("main.changes.count", n)
+                        : Lang.S("main.changes.resized");
+        if (resized) txt += " · " + Lang.S("main.changes.sizes", cur.DwgRows, cur.DwgCols, rgv.RowCount, rgv.ColCount);
         if (n > 0 && _chgIdx >= 0)
         {
             var k = _chgList[_chgIdx]; var (dwg, xls) = _chgMap![k];
-            txt += $" · {_chgIdx + 1} z {n}: {CellName(k)}  w rysunku: {Short(dwg)}  →  w Excelu: {Short(xls)}";
+            txt += " · " + Lang.S("main.changes.current", _chgIdx + 1, n, CellName(k), Short(dwg), Short(xls));
         }
-        else if (n > 0) txt += " · najedź na żółtą komórkę albo użyj ‹ ›: było → jest";
+        else if (n > 0) txt += " · " + Lang.S("main.changes.hover");
         ChangeText.Text = txt;
     }
 
@@ -1443,10 +1436,6 @@ public partial class MainWindow : Window
         UpdateChanges(View.Selection);
     }
 
-    /// <summary>Polska odmiana: 1 wiersz, 2–4 wiersze, 5+ wierszy (12–14 też "wierszy").</summary>
-    static string Pl(int n, string one, string few, string many) =>
-        $"{n} " + (n == 1 ? one : n % 10 is >= 2 and <= 4 && n % 100 is < 12 or > 14 ? few : many);
-
     /// <summary>Czy zakres a obejmuje więcej komórek niż b (urosła) — inaczej zmalała.</summary>
     static bool IsBigger(string a, string b)
     {
@@ -1466,10 +1455,9 @@ public partial class MainWindow : Window
         var a = CellRange.Parse(from); var b = CellRange.Parse(to);
         if (a == null || b == null) return "";
         int dr = b.Value.R1 - a.Value.R1, dc = b.Value.C1 - a.Value.C1;
-        var parts = new List<string>();
-        if (dr != 0) parts.Add("o " + Pl(Math.Abs(dr), "wiersz", "wiersze", "wierszy") + (dr > 0 ? " w dół" : " w górę"));
-        if (dc != 0) parts.Add("o " + Pl(Math.Abs(dc), "kolumnę", "kolumny", "kolumn") + (dc > 0 ? " w prawo" : " w lewo"));
-        return string.Join(" i ", parts);
+        var rows = dr > 0 ? Lang.N("main.shift.down", dr) : dr < 0 ? Lang.N("main.shift.up", -dr) : "";
+        var cols = dc > 0 ? Lang.N("main.shift.right", dc) : dc < 0 ? Lang.N("main.shift.left", -dc) : "";
+        return rows != "" && cols != "" ? Lang.S("main.shift.both", rows, cols) : rows + cols;
     }
 
     void ApplyRangeText()
@@ -1490,7 +1478,7 @@ public partial class MainWindow : Window
     {
         var dlg = new OpenFileDialog
         {
-            Filter = "Pliki Excel (*.xlsx;*.xlsm)|*.xlsx;*.xlsm",
+            Filter = Lang.S("main.file.type") + " (*.xlsx;*.xlsm)|*.xlsx;*.xlsm",
             InitialDirectory = _file != "" ? System.IO.Path.GetDirectoryName(_file) ?? "" : _args.DwgDir
         };
         if (dlg.ShowDialog(this) != true) return;
@@ -1505,7 +1493,7 @@ public partial class MainWindow : Window
             // nic nie wybrano (np. rysunek bez tabel) — nowe połączenie z tym plikiem
             if (!_listMode) return;
             int n = _items.Count(i => i.IsNew) + 1;
-            var it = new LinkItem { Id = "n" + n, Name = "Nowe połączenie " + n, IsNew = true, Changed = true, Handle = "nowa" };
+            var it = new LinkItem { Id = "n" + n, Name = Lang.S("main.newLink.name", n), IsNew = true, Changed = true, Handle = Lang.S("main.newLink.handle") };
             _items.Add(it);
             SearchBox.Text = "";
             Select(it);
@@ -1519,9 +1507,9 @@ public partial class MainWindow : Window
         var others = _items.Where(i => i != _current && i.Remove == "" && !i.Delete && SourceKey(i) == oldKey).ToList();
         if (others.Count == 0) return;
         var r = MessageBox.Show(this,
-            $"Ten sam plik ({System.IO.Path.GetFileName(oldKey)}) jest używany jeszcze w {others.Count} połączeniach.\n\n" +
-            $"Zmienić plik na „{System.IO.Path.GetFileName(file)}” we wszystkich?\n(arkusze i zakresy zostaną bez zmian)",
-            "Zmiana lokalizacji pliku", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            Lang.N("main.move.sameFile", others.Count, System.IO.Path.GetFileName(oldKey)) + "\n\n" +
+            Lang.S("main.move.askAll", System.IO.Path.GetFileName(file)),
+            Lang.S("main.move.title"), MessageBoxButton.YesNo, MessageBoxImage.Question);
         if (r != MessageBoxResult.Yes) return;
         ApplyRelocation(oldKey, file, _current);
     }
@@ -1531,7 +1519,7 @@ public partial class MainWindow : Window
     {
         var menu = new ContextMenu { PlacementTarget = RecentBtn, Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom };
         var files = Settings.Recent().Where(File.Exists).ToList();
-        if (files.Count == 0) menu.Items.Add(new MenuItem { Header = "brak ostatnio używanych plików", IsEnabled = false });
+        if (files.Count == 0) menu.Items.Add(new MenuItem { Header = Lang.S("main.recent.none"), IsEnabled = false });
         foreach (var f in files)
         {
             // ta sama nazwa w dwóch folderach (np. kopia) — dopisz folder, inaczej pozycji nie da się odróżnić
@@ -1563,8 +1551,8 @@ public partial class MainWindow : Window
         var ext = System.IO.Path.GetExtension(f).ToLowerInvariant();
         if (ext is not (".xlsx" or ".xlsm"))
         {
-            MessageBox.Show(this, $"„{System.IO.Path.GetFileName(f)}” — to nie jest plik .xlsx / .xlsm.\n\n" +
-                                  (ext is ".xls" or ".xlsb" ? "Otwórz go w Excelu i zapisz jako „Skoroszyt programu Excel (*.xlsx)”." : "TableUp czyta tylko pliki Excel .xlsx i .xlsm."),
+            MessageBox.Show(this, Lang.S("main.drop.notExcel", System.IO.Path.GetFileName(f)) + "\n\n" +
+                                  (ext is ".xls" or ".xlsb" ? Lang.S("main.drop.saveAsXlsx") : Lang.S("main.drop.onlyXlsx")),
                             "TableUp", MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
@@ -1595,7 +1583,7 @@ public partial class MainWindow : Window
         bool on = View.NewRangeMode;
         NewRangeBtn.Background = on ? Accent : (Brush)Resources["BtnBg"];
         NewRangeBtn.Foreground = on ? Brushes.White : (Brush)Resources["BtnFg"];
-        NewRangeBtn.Content = on ? "wskaż pierwszą komórkę i ciągnij… (Esc)" : "＋ Nowy zakres";
+        NewRangeBtn.Content = on ? Lang.S("main.newRange.active") : Lang.S("main.newRange.button");
     }
 
     protected override void OnPreviewKeyDown(KeyEventArgs e)
@@ -1624,7 +1612,7 @@ public partial class MainWindow : Window
         }
         else if (e.Key == Key.F5)
         {
-            if (_file != "") { ReloadExcel(force: true); ShowToast("Wczytano plik Excel od nowa", Toast.Kind.Info); }
+            if (_file != "") { ReloadExcel(force: true); ShowToast(Lang.S("main.file.reloaded"), Toast.Kind.Info); }
             e.Handled = true;
         }
         else if (ctrl && e.Key == Key.Z && !inText)
@@ -1640,15 +1628,15 @@ public partial class MainWindow : Window
     {
         var it = _current;
         if (it == null) return;
-        if (it.IsNew) { ShowToast("Nowe połączenie — żeby je odrzucić, użyj „Usuń”", Toast.Kind.Info); return; }
+        if (it.IsNew) { ShowToast(Lang.S("main.undo.new"), Toast.Kind.Info); return; }
         if (it.Changed)
         {
-            ShowToast("Zmiany tej tabeli są już zapamiętane — „Anuluj” → „Nie” zamyka okno bez zapisu", Toast.Kind.Warn);
+            ShowToast(Lang.S("main.undo.tooLate"), Toast.Kind.Warn);
             return;
         }
-        if (!CurrentDirty()) { ShowToast("Nie ma czego cofać", Toast.Kind.Info); return; }
+        if (!CurrentDirty()) { ShowToast(Lang.S("main.undo.nothing"), Toast.Kind.Info); return; }
         Select(it);   // ten sam LinkItem — KeepEdits się nie wykona, edytor wraca do wartości z rysunku
-        ShowToast("Cofnięto zmiany tabeli", Toast.Kind.Ok);
+        ShowToast(Lang.S("main.undo.done"), Toast.Kind.Ok);
     }
 
     void Fit_Click(object sender, RoutedEventArgs e) => View.FitToWindow(false);
@@ -1666,7 +1654,7 @@ public partial class MainWindow : Window
         HeaderBorder.CornerRadius = new CornerRadius(0);   // rogi nagłówka daje przycięcie RootGrid (jedno zaokrąglenie, bez jasnej kreski)
         UpdateCardClip();
         MaxBtn.Content = max ? "❐" : "▢";
-        MaxBtn.ToolTip = max ? "przywróć rozmiar okna" : "na cały ekran";
+        MaxBtn.ToolTip = max ? Lang.S("main.restore.tip") : Lang.S("main.maximize.tip");
         GripIcon.Visibility = max ? Visibility.Collapsed : Visibility.Visible;
         System.Windows.Shell.WindowChrome.GetWindowChrome(this).ResizeBorderThickness = new Thickness(max ? 0 : 22);
     }
@@ -1733,7 +1721,7 @@ public partial class MainWindow : Window
             fill(sb);
             Exporter.Save(_args.Out, sb);
         }
-        catch (Exception ex) { MessageBox.Show(this, "Nie można zapisać wyniku:\n" + ex.Message, "TableUp"); }
+        catch (Exception ex) { MessageBox.Show(this, Lang.S("main.resultFailed", ex.Message), "TableUp"); }
     }
 
     /// <summary>Tryb testowy --shot: zrzut okna do PNG.</summary>

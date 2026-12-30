@@ -1,0 +1,111 @@
+# Ustawienia (SettingsWindow.cs), sprawdzanie komendy (Settings.cs), kadr obrazu (ImageCrop.cs), kolory (Skins.cs), obrazy tła (Wallpapers.cs), "Co nowego"
+
+settings.title = TableUp — ustawienia
+settings.save = Zapisz
+settings.cancel = Anuluj
+
+# --- motyw (\s przed "Tryb" to odstęp od listy kolorów) ---
+settings.theme = MOTYW (KOLORY OKNA)
+settings.theme.color = Kolor:
+settings.theme.mode = \s\s\sTryb:
+settings.theme.light = jasny
+settings.theme.dark = ciemny
+settings.theme.auto = jak w AutoCAD
+settings.theme.hint = Każdy kolor jest w wersji jasnej i ciemnej. „Jak w AutoCAD” — jasny albo ciemny tak jak AutoCAD. Przełącznik słońce / księżyc w nagłówku zmienia tylko jasny ↔ ciemny. Podgląd Excela zostaje jasny jak w Excelu.
+
+settings.color.violet = Fioletowy
+settings.color.graphite = Grafit
+settings.color.navy = Nocny granat
+settings.color.forest = Leśny
+settings.color.sea = Morski
+settings.color.sand = Piaskowy
+settings.color.raspberry = Malinowy
+
+# --- obraz w tle ---
+settings.image = OBRAZ W TLE (TAPETA)
+settings.image.none = bez obrazu
+# {0} = nazwa pliku
+settings.image.own = własny: {0}
+settings.image.pick = Wybierz obraz…
+settings.image.pick.title = Obraz w tle okna TableUp
+settings.image.pick.filter = Obrazy (*.png;*.jpg;*.jpeg;*.bmp)
+settings.image.place = Gdzie:
+settings.image.place.header = w nagłówku
+settings.image.place.window = w tle całego okna (za mgłą)
+settings.image.place.both = w nagłówku i w tle okna
+settings.image.fog = Mgła tła:
+settings.image.fog.light = lekka
+settings.image.fog.medium = średnia
+settings.image.fog.strong = mocna
+settings.image.cropHeader = Kadr nagłówka…
+settings.image.cropWindow = Kadr tła okna…
+settings.image.hint = Obrazy wbudowane w program albo własny plik (.png / .jpg). W nagłówku obraz jest po lewej przykryty kolorem motywu, żeby tytuł był czytelny; w tle okna — za mgłą w kolorze tła (pola, przyciski i podgląd Excela zostają na wierzchu). „Kadr…” — ramką wybierasz, którą część obrazu widać. Program zapamiętuje kopię obrazu — oryginał można potem przenieść albo usunąć.
+settings.image.pickFirst = Najpierw wybierz obraz (kafelek albo „{@settings.image.pick}”).
+# {0} = komunikat błędu z Windows
+settings.image.saveError = Nie można zapisać obrazu:\n{0}
+
+settings.wallpaper.canakkale = Most 1915 Çanakkale
+settings.wallpaper.goldenGate = Golden Gate we mgle
+settings.wallpaper.bosphorus = Most Yavuz Sultan Selim
+settings.wallpaper.hongKong = Most Hongkong – Zhuhai – Makau
+settings.wallpaper.gateshead = Gateshead Millennium o zachodzie
+settings.wallpaper.neva = Most wantowy nad Newą
+settings.wallpaper.ferrari = Czerwone Ferrari
+
+# --- okno "Kadr"; {0} = settings.crop.header albo settings.crop.window ---
+settings.crop.title = TableUp — kadr obrazu: {0}
+settings.crop.header = nagłówek okna
+settings.crop.window = tło całego okna
+settings.crop.hint = Przesuń ramkę myszą tam, gdzie ma być widoczna część obrazu. Kółko myszy albo suwak — większy / mniejszy fragment (ramka ma proporcje miejsca w oknie: {0}).
+settings.crop.zoom = Powiększenie:
+settings.crop.center = Środek
+
+# --- wielkość interfejsu ---
+settings.scale = WIELKOŚĆ INTERFEJSU
+settings.scale.hint = Większe napisy i przyciski (jak powiększenie w przeglądarce), np. na dużym monitorze. Duże okno zmienia się od razu i samo rośnie / maleje w tej samej proporcji; panel — od następnego otwarcia.
+
+# --- liczby ---
+settings.numbers = LICZBY W TABELACH
+settings.numbers.decimal = Znak dziesiętny:
+settings.numbers.dot = kropka: 1 234.5
+settings.numbers.comma = przecinek: 1 234,5
+# {0} = separator tysięcy, {1} = znak dziesiętny z tego komputera
+settings.numbers.windows = jak w Windows: 1{0}234{1}5
+settings.numbers.hint = Tak liczby są zapisywane w rysunku. „Jak w Windows” pisze tak samo jak zwykły DATALINK. Po zmianie tabele z ułamkami pokażą się jako zmienione — „{@ribbon.updateAll.title}” zapisze je na nowo. W zespole najlepiej ustawić wszędzie tak samo.
+
+# --- praca ---
+settings.work = PRACA
+settings.work.changes = podświetlaj komórki zmienione w Excelu (żółte)
+settings.work.notify = po otwarciu rysunku powiadamiaj o zmianach w Excelu i brakujących plikach
+settings.work.update = sprawdzaj, czy w folderze instalacji (np. na serwerze) jest nowsza wersja
+settings.work.source = Folder instalacji (tu szukamy nowej wersji): {0}
+settings.work.sourceUnknown = Folder instalacji nieznany — zainstaluj program ponownie z folderu, w którym pojawiają się nowe wersje (np. na serwerze), żeby sprawdzanie wersji działało.
+
+# --- dodatkowe foldery ---
+settings.folders = DODATKOWE FOLDERY DO SZUKANIA PRZENIESIONYCH PLIKÓW EXCEL
+settings.folders.add = Dodaj folder…
+settings.folders.add.title = Folder, w którym szukać przeniesionych plików Excel
+settings.folders.remove = Usuń
+settings.folders.hint = Gdy plik Excel zniknie (przeniesiony, zmieniona nazwa), program szuka go obok starego miejsca, obok rysunku — i w tych folderach (do 3 poziomów w głąb).
+
+# --- komenda i wersja ---
+settings.command = KOMENDA I WERSJA
+settings.command.name = Komenda w AutoCAD:
+settings.command.hint = Krótka komenda otwierająca TableUp (zawsze działa też pełna nazwa TableUp).
+settings.command.restart = Nowa komenda zadziała po ponownym uruchomieniu AutoCAD.
+# {0} = nasza komenda, {1} = komenda AutoCAD z pliku pgp
+settings.command.pgp = W Twoich skrótach AutoCAD (pgp) {0} = {1}. TableUp ma pierwszeństwo, a {1} trzeba będzie wpisywać pełną nazwą.
+settings.command.errorTitle = TableUp — komenda
+settings.command.empty = Wpisz nazwę komendy.
+settings.command.tooLong = Za długa nazwa (maks. 30 znaków).
+settings.command.badChars = Tylko litery łacińskie (bez ą, ę…), cyfry i _ ; na początku litera.
+settings.command.builtin = „{0}” to już komenda AutoCAD — wybierz inną nazwę.
+settings.version = Wersja {0}
+settings.version.test = Wersja {0} (testowa)
+
+# --- okno "Co nowego" ---
+settings.whatsNew = Co nowego
+settings.whatsNew.title = TableUp — co nowego
+settings.whatsNew.titleSince = TableUp — co nowego od wersji {0}
+settings.whatsNew.version = Wersja {0}
+settings.whatsNew.missing = Brak opisu zmian (plik ZMIANY.txt).

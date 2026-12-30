@@ -1,0 +1,104 @@
+# Instalator (SetupWindow.cs, Setup.cs, Setup.Old.cs)
+
+# --- napisy stałe okna ---
+setup.windowTitle = TableUp — instalacja
+# {0} = numer wersji
+setup.subtitle = tabele Excel w AutoCAD · wersja {0}
+setup.subtitleTest = tabele Excel w AutoCAD · wersja {0}  (WERSJA TESTOWA)
+# wydanie testowe w treści okna; {0} = np. 1.5.0 TEST
+setup.testLabel = {0} (wersja testowa)
+setup.command.head = KOMENDA W AUTOCAD
+setup.mode.head = PEŁNY AUTOCAD
+setup.mode.builtIn = Wbudowany w AutoCAD (zalecane) — okno działa wewnątrz AutoCAD, szybszy zapis
+setup.mode.window = Osobne okno — tak jak w AutoCAD LT
+
+# --- przyciski ---
+setup.close = Zamknij
+setup.cancel = Anuluj
+setup.install = Zainstaluj
+setup.reinstall = Zainstaluj ponownie
+setup.installOlder = Zainstaluj starszą
+setup.update = Aktualizuj
+setup.cancelUpdate = Anuluj aktualizację
+setup.uninstall = Usuń
+setup.retry = Spróbuj ponownie
+
+# --- komenda w AutoCAD: {0} = wpisana komenda, {1} = co uruchamia dotąd w pgp ---
+setup.command.hint = W AutoCAD wpiszesz {0} i otworzy się okno TableUp. Domyślnie: {1}.
+setup.command.conflict = ⚠ W Twoich skrótach AutoCAD (pgp) {0} = {1}. Po instalacji {0} otworzy TableUp, a {1} trzeba będzie wpisywać pełną nazwą. Wybierz inną nazwę albo zostaw świadomie.
+setup.command.conflictAsk = W Twoich skrótach AutoCAD (pgp) „{0}” uruchamia {1}.\n\nPo instalacji „{0}” otworzy TableUp, a {1} będzie trzeba wpisywać pełną nazwą.\n\nZostawić „{0}”?
+
+# --- brak obsługiwanego AutoCAD ---
+setup.unsupported.title = Wymagany nowszy AutoCAD
+setup.unsupported.requires = TableUp działa w AutoCAD LT 2024 lub nowszym (od tej wersji LT obsługuje programy LISP) i w pełnym AutoCAD 2015 lub nowszym.
+setup.unsupported.found = Na tym komputerze: {0}.
+setup.unsupported.notFound = Na tym komputerze nie znaleziono AutoCAD.
+setup.unsupported.advice = Zaktualizuj AutoCAD (np. z konta Autodesk) i uruchom instalację ponownie.
+
+# --- pierwsza instalacja; target: {0} = wersja, {1} = lista programów AutoCAD ---
+setup.install.title = Instalacja TableUp
+setup.install.target = Zostanie zainstalowany TableUp {0} dla: {1}.
+setup.install.replacesOld = Zastąpi poprzedni program UPDTABLE: ustawienia zostaną przeniesione, a stary program usunięty. Zamiast {0} wpiszesz nową komendę.
+setup.install.everyDrawing = Komenda działa w każdym rysunku od razu po uruchomieniu AutoCAD — bez przeciągania plików.
+setup.install.noAdmin = Prawa administratora nie są potrzebne.
+setup.install.noProfile = ⚠ AutoCAD nie był jeszcze uruchamiany na tym koncie — uruchom go raz, zamknij i dopiero wtedy instaluj.
+setup.pluginMissing = ⚠ Obok TableUp.exe brakuje folderu „cad” / „cad48”. Pełny AutoCAD dostanie tylko osobne okno — bez karty TableUp na wstążce. Skopiuj cały folder TableUp i uruchom instalację z niego.
+
+# --- ta sama wersja już jest; {0} = wersja, {1} = komenda ---
+setup.installed.title = TableUp jest zainstalowany
+setup.installed.text = Na tym komputerze jest TableUp {0} (aktualna wersja).\nKomenda w AutoCAD: {1}.
+setup.installed.canRemove = Możesz usunąć program z komputera.
+setup.installed.canReinstall = Możesz usunąć program albo zainstalować ponownie — np. żeby zmienić komendę albo gdy przestała działać.
+
+# --- inna wersja; {0} = zainstalowana, {1} = ta z instalatora ---
+setup.update.title = Dostępna nowa wersja
+setup.update.text = Zainstalowana wersja: {0}\nNowa wersja: {1}\n\nZaktualizować TableUp na tym komputerze?
+setup.older.title = Zainstalowana jest nowsza wersja
+setup.older.text = Na komputerze jest TableUp {0}, a tutaj starsza wersja {1}.\n\nMożesz usunąć program albo zainstalować tę starszą wersję.
+
+# --- aktualizacja z programu: czekanie na zamknięcie AutoCAD ---
+setup.wait.title = Aktualizacja czeka na zamknięcie AutoCAD
+setup.wait.text = Zainstalowana wersja: {0}\nNowa wersja: {1}\n\nZapisz rysunki i zamknij AutoCAD. Nowa wersja zainstaluje się sama — nie trzeba nic więcej klikać.\nPotem uruchom AutoCAD jak zwykle.
+setup.wait.cad = ⏳ Czekam: AutoCAD jest uruchomiony…
+setup.wait.window = ⏳ Czekam: okno TableUp jest otwarte — zamknij je.
+setup.wait.soon = AutoCAD zamknięty — za chwilę aktualizacja…
+
+# --- pytania i ostrzeżenia ---
+setup.closeCad = Zamknij AutoCAD (zapisz rysunki) i kliknij jeszcze raz.\n\nAutoCAD przy zamykaniu zapisuje swoje ustawienia i nadpisałby zmiany instalatora.
+setup.closeOld = Otwarte jest okno poprzedniego programu (UPDTABLE). Zamknij je i kliknij jeszcze raz.
+setup.uninstall.ask = Usunąć TableUp z tego komputera?\n\nRysunki zostają bez zmian — tabele są zwykłymi łączami DATALINK.
+
+# --- przebieg ({0} = nazwa pliku) ---
+setup.progress.copy = Kopiowanie {0}…
+setup.progress.cadSettings = Ustawienia AutoCAD…
+setup.progress.plugin = Kopiowanie wtyczki AutoCAD…
+setup.progress.register = Rejestracja programu…
+setup.progress.removeFiles = Usuwanie plików…
+setup.progress.importOld = Przenoszenie ustawień z UPDTABLE…
+setup.progress.removeOld = Usuwanie poprzedniego programu (UPDTABLE)…
+
+# --- wynik ---
+setup.done.title = Gotowe
+# {0} = wersja
+setup.done.text = TableUp {0} jest zainstalowany.
+setup.done.startCad = Możesz uruchomić AutoCAD.
+setup.done.typeCommand = Uruchom AutoCAD, otwórz rysunek i wpisz {0}.
+setup.done.oldRemoved = Poprzedni program UPDTABLE został usunięty.
+# {0} = stara komenda, {1} = nowa
+setup.done.oldRemovedCommand = Poprzedni program UPDTABLE został usunięty. Zamiast {0} wpisuj {1}.
+# {0} = opis błędu z Windows
+setup.done.oldNotRemoved = ⚠ Nie udało się całkiem usunąć poprzedniego programu UPDTABLE: {0}\nUsuń go w Ustawieniach Windows -> Aplikacje albo uruchom ten instalator jeszcze raz.
+setup.removed.title = Usunięto
+setup.removed.text = TableUp został usunięty z tego komputera.
+setup.error.title = Błąd
+setup.error.copy = Nie można skopiować plików — prawdopodobnie okno TableUp jest otwarte. Zamknij je i spróbuj ponownie.\n\n{0}
+setup.error.missingFile = Brak pliku w folderze instalacyjnym: {0}
+
+# --- raport diagnostyczny ---
+setup.report.link = Zapisz raport diagnostyczny (do wysłania, gdy coś nie działa)
+setup.report.fileType = Pliki tekstowe (*.txt)
+setup.report.saved = Zapisano:\n{0}\n\nTen plik można wysłać osobie, która pomaga z problemem.
+setup.report.saveError = Nie można zapisać pliku:\n{0}
+
+# nazwa na liście "Aplikacje" w Windows
+setup.appsEntry = TableUp — tabele Excel w AutoCAD

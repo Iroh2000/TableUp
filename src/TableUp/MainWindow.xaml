@@ -2,7 +2,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:TableUp"
-        Title="TableUp — połączenia z Excelem" Width="1280" Height="880" MinWidth="700" MinHeight="520"
+        Title="{local:Tr main.windowTitle}" Width="1280" Height="880" MinWidth="700" MinHeight="520"
         WindowStartupLocation="CenterScreen" FontFamily="Segoe UI" FontSize="13"
         WindowStyle="None" AllowsTransparency="True" Background="#01FFFFFF" ResizeMode="CanResize"
         UseLayoutRounding="True" SnapsToDevicePixels="True" Icon="Assets/app.ico"
@@ -163,7 +163,7 @@
             <Border x:Name="HeaderBorder" Background="{StaticResource Purple}" CornerRadius="18,18,0,0" Padding="18,14" MouseLeftButtonDown="Header_MouseDown">
                 <Grid>
                     <StackPanel Orientation="Horizontal">
-                        <Button x:Name="MenuBtn" Content="☰" ToolTip="pokaż / ukryj listę tabel" Click="Menu_Click"
+                        <Button x:Name="MenuBtn" Content="☰" ToolTip="{local:Tr main.menu.tip}" Click="Menu_Click"
                                 Style="{StaticResource BtnBase}" Background="#4C45A0" Foreground="White" FontSize="15" Padding="10,5" Margin="0,0,12,0" VerticalAlignment="Center"/>
                         <Image Source="Assets/icon_3x3.png" Width="36" Height="36" Margin="0,0,12,0" VerticalAlignment="Center"
                                RenderOptions.BitmapScalingMode="HighQuality"/>
@@ -173,14 +173,14 @@
                         </StackPanel>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-                        <Button x:Name="SettingsBtn" Click="Settings_Click" ToolTip="ustawienia"
+                        <Button x:Name="SettingsBtn" Click="Settings_Click" ToolTip="{local:Tr main.settings.tip}"
                                 Style="{StaticResource BtnBase}" Background="#4C45A0" Foreground="White" FontSize="14" Padding="10,5" Margin="0,0,8,0"/>
                         <!-- przełącznik jasny / ciemny: pigułka z suwakiem (ThemeSwitch w kodzie) -->
-                        <Button x:Name="ThemeBtn" Click="Theme_Click" ToolTip="jasny / ciemny motyw"
+                        <Button x:Name="ThemeBtn" Click="Theme_Click" ToolTip="{local:Tr main.theme.tip}"
                                 Style="{StaticResource BtnBase}" Background="Transparent" Padding="0" Margin="0,0,10,0" VerticalAlignment="Center"/>
-                        <Button x:Name="MaxBtn" Content="▢" Click="Max_Click" ToolTip="na cały ekran"
+                        <Button x:Name="MaxBtn" Content="▢" Click="Max_Click" ToolTip="{local:Tr main.maximize.tip}"
                                 Style="{StaticResource BtnBase}" Background="#4C45A0" Foreground="White" FontSize="13" Padding="10,5" Margin="0,0,8,0"/>
-                        <Button x:Name="CloseBtn" Content="✕" Click="Close_Click" ToolTip="zamknij"
+                        <Button x:Name="CloseBtn" Content="✕" Click="Close_Click" ToolTip="{local:Tr main.close.tip}"
                                 Style="{StaticResource BtnBase}" Background="#4C45A0" Foreground="White" FontSize="13" Padding="10,5"/>
                     </StackPanel>
                 </Grid>
@@ -195,10 +195,10 @@
                 <Border x:Name="UpdateBar" Grid.ColumnSpan="2" BorderThickness="0,0,0,1" Padding="18,7" Visibility="Collapsed">
                     <DockPanel>
                         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                            <Button Content="Co nowego" Style="{StaticResource BtnWhite}" Padding="10,3" FontSize="12" Margin="0,0,8,0" Click="UpdateNews_Click"/>
-                            <Button Content="Aktualizuj…" Style="{StaticResource BtnWhite}" Padding="10,3" FontSize="12" Margin="0,0,8,0" Click="UpdateRun_Click"
-                                    ToolTip="uruchom instalator nowej wersji z serwera (przed aktualizacją zamknij AutoCAD)"/>
-                            <Button Content="✕" Style="{StaticResource BtnWhite}" Padding="8,3" FontSize="11" Click="UpdateHide_Click" ToolTip="ukryj do następnego otwarcia"/>
+                            <Button Content="{local:Tr main.update.news}" Style="{StaticResource BtnWhite}" Padding="10,3" FontSize="12" Margin="0,0,8,0" Click="UpdateNews_Click"/>
+                            <Button Content="{local:Tr main.update.run}" Style="{StaticResource BtnWhite}" Padding="10,3" FontSize="12" Margin="0,0,8,0" Click="UpdateRun_Click"
+                                    ToolTip="{local:Tr main.update.run.tip}"/>
+                            <Button Content="✕" Style="{StaticResource BtnWhite}" Padding="8,3" FontSize="11" Click="UpdateHide_Click" ToolTip="{local:Tr main.update.hide.tip}"/>
                         </StackPanel>
                         <TextBlock x:Name="UpdateText" VerticalAlignment="Center" FontSize="12.5" TextWrapping="Wrap"/>
                     </DockPanel>
@@ -223,7 +223,7 @@
                                 <TextBox x:Name="SearchBox" Margin="20,0,0,0" Height="36" BorderThickness="0" Background="Transparent" FontSize="13"
                                          Foreground="{DynamicResource BtnFg}" CaretBrush="{DynamicResource BtnFg}"
                                          VerticalContentAlignment="Center" TextChanged="SearchBox_TextChanged"/>
-                                <TextBlock x:Name="SearchHint" Text="Szukaj połączenia..." Margin="22,0,0,0" VerticalAlignment="Center"
+                                <TextBlock x:Name="SearchHint" Text="{local:Tr main.search.hint}" Margin="22,0,0,0" VerticalAlignment="Center"
                                            Foreground="{DynamicResource Label}" FontSize="13" IsHitTestVisible="False"/>
                             </Grid>
                         </Border>
@@ -234,9 +234,9 @@
                             <Border BorderBrush="{DynamicResource Border1}" BorderThickness="0,1,0,0" Margin="-14,0,-14,10"/>
                             <Button x:Name="NewLinkBtn" Style="{StaticResource BtnWhite}" Click="NewLink_Click" Margin="0,0,0,8"/>
                             <Button x:Name="RelocateBtn" Style="{StaticResource BtnWhite}" Click="Relocate_Click" Margin="0,0,0,8"
-                                    ToolTip="pliki Excel używane w rysunku: wskaż nowe miejsce / nową nazwę pliku — dla wszystkich tabel naraz"/>
-                            <Button x:Name="RefreshAllBtn" Content="Aktualizuj wszystko" Style="{StaticResource BtnWhite}" Click="RefreshAll_Click"
-                                    ToolTip="zaktualizuj wszystkie tabele w rysunku danymi z Excela i zamknij"/>
+                                    ToolTip="{local:Tr main.relocate.tip}"/>
+                            <Button x:Name="RefreshAllBtn" Content="{local:Tr main.updateAll}" Style="{StaticResource BtnWhite}" Click="RefreshAll_Click"
+                                    ToolTip="{local:Tr main.updateAll.tip}"/>
                         </StackPanel>
                     </Grid>
                 </Border>
@@ -254,9 +254,9 @@
 
                     <!-- plik -->
                     <StackPanel>
-                        <TextBlock Text="NAZWA POŁĄCZENIA" Style="{StaticResource SectionLabel}"/>
+                        <TextBlock Text="{local:Tr main.label.name}" Style="{StaticResource SectionLabel}"/>
                         <TextBox x:Name="NameBox" Style="{StaticResource FieldBox}" Height="34" Margin="0,0,0,14" TextChanged="NameBox_TextChanged"/>
-                        <TextBlock Text="PLIK EXCEL" Style="{StaticResource SectionLabel}"/>
+                        <TextBlock Text="{local:Tr main.label.file}" Style="{StaticResource SectionLabel}"/>
                         <Border Background="{DynamicResource Field}" CornerRadius="10" Padding="12,8">
                             <Grid>
                                 <Grid.ColumnDefinitions>
@@ -265,15 +265,15 @@
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
                                 <Border Width="14" Height="14" CornerRadius="3" Background="#107C41" VerticalAlignment="Center" Margin="0,0,10,0"/>
-                                <TextBlock x:Name="FileNameText" Grid.Column="1" Text="nie wybrano pliku" VerticalAlignment="Center"
+                                <TextBlock x:Name="FileNameText" Grid.Column="1" Text="{local:Tr main.file.none}" VerticalAlignment="Center"
                                            Foreground="{DynamicResource TextSub}" FontSize="13.5" TextTrimming="CharacterEllipsis"/>
                                 <StackPanel Grid.Column="2" Orientation="Horizontal">
-                                    <Button x:Name="OpenExcelBtn" Content="Otwórz w Excelu" Style="{StaticResource BtnWhite}" Padding="12,6" Margin="0,0,8,0"
-                                            Click="OpenExcel_Click" ToolTip="otwórz plik w Excelu na tym arkuszu i zaznacz zakres tabeli (po zapisaniu w Excelu podgląd tutaj odświeży się sam)"/>
-                                    <Button x:Name="BrowseBtn" Content="Przeglądaj" Style="{StaticResource BtnWhite}" Padding="12,6" Click="Browse_Click"
-                                            ToolTip="wybierz plik Excel (można też przeciągnąć plik myszą do okna)"/>
+                                    <Button x:Name="OpenExcelBtn" Content="{local:Tr main.openExcel}" Style="{StaticResource BtnWhite}" Padding="12,6" Margin="0,0,8,0"
+                                            Click="OpenExcel_Click" ToolTip="{local:Tr main.openExcel.tip}"/>
+                                    <Button x:Name="BrowseBtn" Content="{local:Tr main.browse}" Style="{StaticResource BtnWhite}" Padding="12,6" Click="Browse_Click"
+                                            ToolTip="{local:Tr main.browse.tip}"/>
                                     <Button x:Name="RecentBtn" Content="▾" Style="{StaticResource BtnWhite}" Padding="8,6" Margin="4,0,0,0" Click="Recent_Click"
-                                            ToolTip="ostatnio używane pliki Excel"/>
+                                            ToolTip="{local:Tr main.recent.tip}"/>
                                 </StackPanel>
                             </Grid>
                         </Border>
@@ -284,10 +284,10 @@
                             <Grid>
                                 <TextBlock x:Name="FoundText" VerticalAlignment="Center" Foreground="#145C43" FontSize="12.5" TextWrapping="Wrap" Margin="0,0,190,0"/>
                                 <StackPanel HorizontalAlignment="Right" VerticalAlignment="Center" Width="176">
-                                    <Button x:Name="FoundBtn" Content="Podłącz we wszystkich" Style="{StaticResource BtnWhite}" Padding="10,3" FontSize="12"
-                                            Click="UseFound_Click" ToolTip="podłącz znaleziony plik we wszystkich tabelach, które brały dane ze starego pliku (zapis przez Zapisz / OK)"/>
-                                    <Button x:Name="FoundOneBtn" Content="Tylko w tej tabeli" Style="{StaticResource BtnWhite}" Padding="10,3" FontSize="12" Margin="0,5,0,0"
-                                            Click="UseFoundOne_Click" ToolTip="podłącz znaleziony plik tylko w tej tabeli — pozostałe tabele starego pliku bez zmian"/>
+                                    <Button x:Name="FoundBtn" Content="{local:Tr main.found.connectAll}" Style="{StaticResource BtnWhite}" Padding="10,3" FontSize="12"
+                                            Click="UseFound_Click" ToolTip="{local:Tr main.found.connectAll.tip}"/>
+                                    <Button x:Name="FoundOneBtn" Content="{local:Tr main.found.connectOne}" Style="{StaticResource BtnWhite}" Padding="10,3" FontSize="12" Margin="0,5,0,0"
+                                            Click="UseFoundOne_Click" ToolTip="{local:Tr main.found.connectOne.tip}"/>
                                 </StackPanel>
                             </Grid>
                         </Border>
@@ -301,23 +301,23 @@
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
                         <StackPanel>
-                            <TextBlock Text="ARKUSZ" Style="{StaticResource SectionLabel}"/>
+                            <TextBlock Text="{local:Tr main.label.sheet}" Style="{StaticResource SectionLabel}"/>
                             <ComboBox x:Name="SheetBox" Height="36" FontSize="13.5" Padding="10,0" SelectionChanged="SheetBox_SelectionChanged"
                                       Style="{StaticResource ThemedCombo}"/>
                         </StackPanel>
                         <StackPanel Grid.Column="2">
-                            <TextBlock Text="ZAKRES (można wpisać ręcznie)" Style="{StaticResource SectionLabel}"/>
+                            <TextBlock Text="{local:Tr main.label.range}" Style="{StaticResource SectionLabel}"/>
                             <TextBox x:Name="RangeBox" Style="{StaticResource FieldBox}" Height="36" KeyDown="RangeBox_KeyDown" LostFocus="RangeBox_LostFocus"/>
                         </StackPanel>
                     </Grid>
 
                     <!-- etykieta podglądu -->
                     <Grid Grid.Row="2" Margin="0,16,0,8">
-                        <TextBlock Text="ZAKRES I PODGLĄD" Style="{StaticResource SectionLabel}" VerticalAlignment="Center" Margin="0"/>
+                        <TextBlock Text="{local:Tr main.label.preview}" Style="{StaticResource SectionLabel}" VerticalAlignment="Center" Margin="0"/>
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                            <Button x:Name="NewRangeBtn" Content="＋ Nowy zakres" Style="{StaticResource BtnWhite}" Padding="10,3" FontSize="12" Margin="0,0,14,0" Click="NewRange_Click"/>
-                            <Button Content="Cały arkusz" Style="{StaticResource BtnWhite}" Padding="10,3" FontSize="12" Margin="0,0,6,0" Click="Whole_Click"/>
-                            <Button Content="Pokaż zakres" Style="{StaticResource BtnWhite}" Padding="10,3" FontSize="12" Margin="0,0,10,0" Click="Fit_Click"/>
+                            <Button x:Name="NewRangeBtn" Content="{local:Tr main.newRange.button}" Style="{StaticResource BtnWhite}" Padding="10,3" FontSize="12" Margin="0,0,14,0" Click="NewRange_Click"/>
+                            <Button Content="{local:Tr main.wholeSheet}" Style="{StaticResource BtnWhite}" Padding="10,3" FontSize="12" Margin="0,0,6,0" Click="Whole_Click"/>
+                            <Button Content="{local:Tr main.showRange}" Style="{StaticResource BtnWhite}" Padding="10,3" FontSize="12" Margin="0,0,10,0" Click="Fit_Click"/>
                             <Border Background="#E0592A" CornerRadius="10" Padding="12,3" VerticalAlignment="Center">
                                 <TextBlock x:Name="RangeBadge" Text="—" Foreground="White" FontWeight="SemiBold" FontSize="12.5"/>
                             </Border>
@@ -328,7 +328,7 @@
                     <Border Grid.Row="3" BorderBrush="{DynamicResource Border1}" BorderThickness="1" CornerRadius="10" Background="{DynamicResource PreviewBg}" ClipToBounds="True">
                         <Grid>
                             <local:SheetView x:Name="View"/>
-                            <TextBlock x:Name="EmptyText" Text="Wybierz plik Excel przyciskiem „Przeglądaj”" Foreground="{DynamicResource Label}" TextWrapping="Wrap" TextAlignment="Center"
+                            <TextBlock x:Name="EmptyText" Text="{local:Tr main.file.pick}" Foreground="{DynamicResource Label}" TextWrapping="Wrap" TextAlignment="Center"
                                        HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14" IsHitTestVisible="False" Margin="20" MaxWidth="560"/>
                         </Grid>
                     </Border>
@@ -339,11 +339,11 @@
                         <DockPanel>
                             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
                                 <Button x:Name="ChangePrevBtn" Content="‹" Style="{StaticResource BtnWhite}" Padding="10,0,10,2" FontSize="15" Margin="8,0,4,0"
-                                        Click="ChangePrev_Click" ToolTip="poprzednia zmieniona komórka"/>
+                                        Click="ChangePrev_Click" ToolTip="{local:Tr main.changes.prev.tip}"/>
                                 <Button x:Name="ChangeNextBtn" Content="›" Style="{StaticResource BtnWhite}" Padding="10,0,10,2" FontSize="15" Margin="0,0,12,0"
-                                        Click="ChangeNext_Click" ToolTip="następna zmieniona komórka"/>
-                                <CheckBox x:Name="ChangeShowBox" Content="pokaż zmiany" IsChecked="True" VerticalAlignment="Center" FontSize="12"
-                                          Click="ChangeShow_Click" ToolTip="żółte podświetlenie komórek, które w Excelu są inne niż w rysunku"/>
+                                        Click="ChangeNext_Click" ToolTip="{local:Tr main.changes.next.tip}"/>
+                                <CheckBox x:Name="ChangeShowBox" Content="{local:Tr main.changes.show}" IsChecked="True" VerticalAlignment="Center" FontSize="12"
+                                          Click="ChangeShow_Click" ToolTip="{local:Tr main.changes.show.tip}"/>
                             </StackPanel>
                             <TextBlock x:Name="ChangeText" VerticalAlignment="Center" FontSize="12.5" TextWrapping="Wrap"/>
                         </DockPanel>
@@ -352,31 +352,31 @@
                             Padding="12,6" Margin="0,8,0,0" Visibility="Collapsed">
                         <Grid>
                             <TextBlock x:Name="GrowText" VerticalAlignment="Center" Foreground="#7A5B00" FontSize="12.5" TextWrapping="Wrap" Margin="0,0,150,0"/>
-                            <Button x:Name="GrowBtn" Content="Dopasuj zakres" HorizontalAlignment="Right" VerticalAlignment="Center" Style="{StaticResource BtnWhite}" Padding="10,3" FontSize="12"
+                            <Button x:Name="GrowBtn" Content="{local:Tr main.fitRange}" HorizontalAlignment="Right" VerticalAlignment="Center" Style="{StaticResource BtnWhite}" Padding="10,3" FontSize="12"
                                     Click="Grow_Click"/>
                         </Grid>
                     </Border>
                     <TextBlock x:Name="HintText" Foreground="{DynamicResource Label}" FontSize="11.5" Margin="2,8,0,0" TextWrapping="Wrap"
-                               Text="ciągnij uchwyt w dół / w prawo, aby objąć nowe wiersze · „Nowy zakres” = zaznacz od nowa · przeciąganie / kółko = przewijanie · Ctrl+kółko = powiększenie"/>
+                               Text="{local:Tr main.hint}"/>
                     </StackPanel>
 
                     <!-- przyciski -->
                     <Grid Grid.Row="5" Margin="0,14,0,0">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <Button x:Name="DeleteBtn" Content="🗑  Usuń" Style="{StaticResource BtnWhite}" Foreground="#C0392B" Margin="0,0,10,0" Click="Delete_Click"
-                                    ToolTip="usuń tabelę z rysunku albo tylko jej połączenie z Excelem"/>
-                            <Button x:Name="InsertBtn" Content="📍  Wstaw do rysunku" Style="{StaticResource BtnWhite}" Foreground="#167A5B" Margin="0,0,14,0" Click="Insert_Click"
-                                    Visibility="Collapsed" ToolTip="zapisz i wstaw tabelę tego połączenia (standardowa tabela DATALINK) — CAD zapyta o punkt"/>
+                            <Button x:Name="DeleteBtn" Content="{local:Tr main.delete.button}" Style="{StaticResource BtnWhite}" Foreground="#C0392B" Margin="0,0,10,0" Click="Delete_Click"
+                                    ToolTip="{local:Tr main.delete.tip}"/>
+                            <Button x:Name="InsertBtn" Content="{local:Tr main.insert}" Style="{StaticResource BtnWhite}" Foreground="#167A5B" Margin="0,0,14,0" Click="Insert_Click"
+                                    Visibility="Collapsed" ToolTip="{local:Tr main.insert.tip}"/>
                             <TextBlock x:Name="InfoText" VerticalAlignment="Center" Foreground="{DynamicResource TextSub}" FontSize="12.5"/>
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                             <TextBlock x:Name="VersionText" VerticalAlignment="Center" Foreground="{DynamicResource Label}" FontSize="11" Margin="0,0,16,0"/>
-                            <Button x:Name="CancelBtn" Content="Anuluj" Style="{StaticResource BtnWhite}" Margin="0,0,10,0" Click="Close_Click"
-                                    ToolTip="zamknij okno (zapyta, jeśli są niezapisane zmiany)"/>
-                            <Button x:Name="SaveBtn" Content="Zapisz" Style="{StaticResource BtnWhite}" Margin="0,0,10,0" Click="Save_Click"
-                                    ToolTip="zapisz zmiany w rysunku i pracuj dalej (okno wróci na tę samą tabelę)"/>
+                            <Button x:Name="CancelBtn" Content="{local:Tr main.cancel}" Style="{StaticResource BtnWhite}" Margin="0,0,10,0" Click="Close_Click"
+                                    ToolTip="{local:Tr main.cancel.tip}"/>
+                            <Button x:Name="SaveBtn" Content="{local:Tr main.save}" Style="{StaticResource BtnWhite}" Margin="0,0,10,0" Click="Save_Click"
+                                    ToolTip="{local:Tr main.save.tip}"/>
                             <Button x:Name="OkBtn" Content="✓  OK" Style="{StaticResource BtnGreen}" Padding="22,8" Click="Ok_Click"
-                                    ToolTip="zapisz wszystko i zamknij okno"/>
+                                    ToolTip="{local:Tr main.ok.tip}"/>
                         </StackPanel>
                     </Grid>
                 </Grid>

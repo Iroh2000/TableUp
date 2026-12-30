@@ -61,7 +61,7 @@ public static partial class Setup
 
     static string Pretty(string label) =>
         label.IndexOf("test", StringComparison.OrdinalIgnoreCase) >= 0
-            ? label.Substring(0, label.IndexOf('-')) + " " + label.Substring(label.IndexOf('-') + 1).ToUpperInvariant() + " (wersja testowa)"   // 1.5.0-test-skorki -> 1.5.0 TEST-SKORKI
+            ? Lang.S("setup.testLabel", label.Substring(0, label.IndexOf('-')) + " " + label.Substring(label.IndexOf('-') + 1).ToUpperInvariant())   // 1.5.0-test-skorki -> 1.5.0 TEST-SKORKI
             : label;
 
     public static string Show(Version v) => v.Build > 0 ? $"{v.Major}.{v.Minor}.{v.Build}" : $"{v.Major}.{v.Minor}";
@@ -214,15 +214,15 @@ public static partial class Setup
         if (!RunningFromInstallDir) File.WriteAllText(Path.Combine(InstallDir, "source.txt"), SourceDir);
         foreach (var f in Files)
         {
-            progress($"Kopiowanie {f}…");
+            progress(Lang.S("setup.progress.copy", f));
             var src = Path.Combine(SourceDir, f);
-            if (!File.Exists(src)) throw new FileNotFoundException("Brak pliku w folderze instalacyjnym: " + src);
+            if (!File.Exists(src)) throw new FileNotFoundException(Lang.S("setup.error.missingFile", src));
             File.Copy(src, Path.Combine(InstallDir, f), true);
         }
         File.WriteAllText(Path.Combine(InstallDir, "version.txt"), Show(ThisVersion));
         File.WriteAllText(Path.Combine(InstallDir, "label.txt"), AppInfo.Label);   // np. "1.5.0-test" — do pokazania (InstalledLabel)
 
-        progress("Ustawienia AutoCAD…");
+        progress(Lang.S("setup.progress.cadSettings"));
         var lsp = Path.Combine(InstallDir, "tableup.lsp");
         foreach (var pk in ProfileKeys())
         {
@@ -253,7 +253,7 @@ public static partial class Setup
             File.WriteAllText(ModeFile, plugin ? "cad" : "window");
             try { File.Delete(Path.Combine(InstallDir, "ribbon_shown.txt")); } catch { }   // karta TABLEUP raz aktywna po instalacji
             bool p8 = plugin && Has8(), p48 = plugin && Has48();
-            if (plugin) progress("Kopiowanie wtyczki AutoCAD…");
+            if (plugin) progress(Lang.S("setup.progress.plugin"));
             if (p8) CopyPlugin(PluginDir, BundleContents);
             if (p48) CopyPlugin(PluginDir48, Path.Combine(BundleContents, Sub48));
             // pasek narzędzi dla R20-R23 (2015-2020, zawsze LISP, bez wtyczki) — ten sam plik co dla wtyczki 2021+;
@@ -272,11 +272,11 @@ public static partial class Setup
         }
 
         RefreshMenus();
-        progress("Rejestracja programu…");
+        progress(Lang.S("setup.progress.register"));
         using (var k = Registry.CurrentUser.CreateSubKey(UninstallKey))
         {
             var exe = Path.Combine(InstallDir, "TableUp.exe");
-            k.SetValue("DisplayName", "TableUp — tabele Excel w AutoCAD");
+            k.SetValue("DisplayName", Lang.S("setup.appsEntry"));
             k.SetValue("DisplayVersion", Show(ThisVersion));
             k.SetValue("Publisher", "TableUp");
             k.SetValue("DisplayIcon", exe);
@@ -324,7 +324,7 @@ public static partial class Setup
 
     public static void Uninstall(Action<string> progress)
     {
-        progress("Ustawienia AutoCAD…");
+        progress(Lang.S("setup.progress.cadSettings"));
         var lsp = Path.Combine(InstallDir, "tableup.lsp");
         foreach (var pk in ProfileKeys())
         {
@@ -353,7 +353,7 @@ public static partial class Setup
         catch { }
         try { Registry.CurrentUser.DeleteSubKeyTree(UninstallKey, false); } catch { }
 
-        progress("Usuwanie plików…");
+        progress(Lang.S("setup.progress.removeFiles"));
         if (RunningFromInstallDir)
         {
             // uruchomione z "Aplikacje i funkcje": exe nie usunie sam siebie — usuwa go cmd po zamknięciu programu

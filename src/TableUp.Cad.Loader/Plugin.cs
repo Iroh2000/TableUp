@@ -32,7 +32,7 @@ public sealed class Plugin : IExtensionApplication
             FirstRunToolbar.Init();
             // stan tabel w tle dla wskaźnika na wstążce — po starcie, gdy AutoCAD już stoi (nie spowalnia wczytywania)
             AcApp.Idle += StartMonitor;
-            AcApp.DocumentManager.MdiActiveDocument?.Editor.WriteMessage($"\nTABLEUP wczytany. Komendy: {Short} (= TableUp), TABLEUPALL\n");
+            AcApp.DocumentManager.MdiActiveDocument?.Editor.WriteMessage("\n" + Lang.S("loader.loaded", Short) + "\n");
         }
         catch (System.Exception ex)
         {
@@ -103,9 +103,9 @@ public sealed class Plugin : IExtensionApplication
         try
         {
             if (File.Exists(f)) System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(f) { UseShellExecute = true });
-            else AcApp.ShowAlertDialog("Nie znaleziono instrukcji:\n" + f);
+            else AcApp.ShowAlertDialog(Lang.S("loader.help.notFound", f));
         }
-        catch (System.Exception ex) { AcApp.ShowAlertDialog("Nie można otworzyć instrukcji:\n" + ex.Message); }
+        catch (System.Exception ex) { AcApp.ShowAlertDialog(Lang.S("loader.help.error", ex.Message)); }
     }
 
     [CommandMethod("TABLEUP", "TABLEUPABOUT", CommandFlags.Modal)]
@@ -113,10 +113,7 @@ public sealed class Plugin : IExtensionApplication
     {
         string inst = "?";
         try { inst = File.ReadAllText(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TABLEUP", "version.txt")).Trim(); } catch { }
-        AcApp.ShowAlertDialog($"TableUp {inst} — tabele Excel w AutoCAD\n\n" +
-                              "Szybka aktualizacja tabel z Excela na zwykłych łączach danych (DATALINK) —\n" +
-                              "rysunki działają też na komputerach bez TABLEUP.\n\n" +
-                              $"Wtyczka: {typeof(Plugin).Assembly.GetName().Version}\nFolder: {Dir}\nKomenda: {Short}");
+        AcApp.ShowAlertDialog(Lang.S("loader.about", inst, typeof(Plugin).Assembly.GetName().Version, Dir, Short));
     }
 
     /// <summary>Gdy coś nie działa u kolegi: jeden plik z dziennikami (%TEMP%\tableup_log/error/timing.txt)
@@ -127,16 +124,16 @@ public sealed class Plugin : IExtensionApplication
         var dlg = new Microsoft.Win32.SaveFileDialog
         {
             FileName = Diagnostics.DefaultFileName(),
-            Filter = "Pliki tekstowe (*.txt)|*.txt",
+            Filter = Lang.S("loader.report.filter") + "|*.txt",
             InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory)
         };
         if (dlg.ShowDialog() != true) return;
         try
         {
             File.WriteAllText(dlg.FileName, Diagnostics.Build());
-            AcApp.ShowAlertDialog("Zapisano:\n" + dlg.FileName + "\n\nTen plik można wysłać osobie, która pomaga z problemem.");
+            AcApp.ShowAlertDialog(Lang.S("loader.report.saved", dlg.FileName));
         }
-        catch (System.Exception ex) { AcApp.ShowAlertDialog("Nie można zapisać pliku:\n" + ex.Message); }
+        catch (System.Exception ex) { AcApp.ShowAlertDialog(Lang.S("loader.report.error", ex.Message)); }
     }
 
     [CommandMethod("TABLEUP", "TABLEUPALL", CommandFlags.Modal)]
@@ -168,7 +165,7 @@ public sealed class Plugin : IExtensionApplication
             {
                 var e = ex is TargetInvocationException { InnerException: { } inner } ? inner : ex;
                 try { File.AppendAllText(Path.Combine(Path.GetTempPath(), "tableup_error.txt"), DateTime.Now + "\n" + e + "\n\n"); } catch { }
-                AcApp.DocumentManager.MdiActiveDocument?.Editor.WriteMessage($"\nTABLEUP — błąd: {e.Message}\nSzczegóły: %TEMP%\\tableup_error.txt");
+                AcApp.DocumentManager.MdiActiveDocument?.Editor.WriteMessage("\n" + Lang.S("loader.error", e.Message));
             }
         }
 
@@ -208,7 +205,7 @@ public sealed class Plugin : IExtensionApplication
             {
                 var e = ex is TargetInvocationException { InnerException: { } inner } ? inner : ex;
                 try { File.AppendAllText(Path.Combine(Path.GetTempPath(), "tableup_error.txt"), DateTime.Now + "\n" + e + "\n\n"); } catch { }
-                AcApp.DocumentManager.MdiActiveDocument?.Editor.WriteMessage($"\nTABLEUP — błąd: {e.Message}\nSzczegóły: %TEMP%\\tableup_error.txt");
+                AcApp.DocumentManager.MdiActiveDocument?.Editor.WriteMessage("\n" + Lang.S("loader.error", e.Message));
             }
         }
     }

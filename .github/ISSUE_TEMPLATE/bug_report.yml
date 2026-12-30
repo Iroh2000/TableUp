@@ -1,0 +1,40 @@
+name: Something does not work
+description: Tell us what went wrong. Any language is fine.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting this. **Everything you post here is public**, so please do not attach drawings, workbooks or reports with confidential data.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead? A screenshot helps a lot.
+    validations:
+      required: true
+  - type: dropdown
+    id: cad
+    attributes:
+      label: AutoCAD
+      options:
+        - AutoCAD LT 2024 or newer
+        - AutoCAD 2025 or newer
+        - AutoCAD 2021-2024
+        - AutoCAD 2015-2020
+        - Other or not sure
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: TableUp version
+      description: Shown at the bottom of the main window.
+      placeholder: "1.6.0"
+  - type: textarea
+    id: report
+    attributes:
+      label: Report (optional)
+      description: |
+        The Report button in the table panel saves a text file. It contains file names, folder paths and table texts, which may include your user name.
+        Read it first and paste only the part that shows the problem.
