@@ -44,13 +44,9 @@ settings.image.pickFirst = Choose an image first (click one above or use “{@se
 # {0} = komunikat błędu z Windows
 settings.image.saveError = Could not save the image:\n{0}
 
-settings.wallpaper.canakkale = 1915 Çanakkale Bridge
-settings.wallpaper.goldenGate = Golden Gate Bridge in fog
-settings.wallpaper.bosphorus = Yavuz Sultan Selim Bridge
-settings.wallpaper.hongKong = Hong Kong–Zhuhai–Macau Bridge
-settings.wallpaper.gateshead = Gateshead Millennium Bridge at sunset
-settings.wallpaper.neva = Cable-stayed bridge over the Neva
-settings.wallpaper.ferrari = Red Ferrari
+settings.wallpaper.goldenGate = Golden Gate Bridge at sunset
+settings.wallpaper.archBridge = Arch bridge at dusk
+settings.wallpaper.steelFrame = Steel frame with a crane
 
 # --- okno "Kadr"; {0} = settings.crop.header albo settings.crop.window ---
 settings.crop.title = TableUp — crop image: {0}

@@ -226,7 +226,7 @@ public static partial class Setup
             progress(Lang.S("setup.progress.copy", f));
             var src = Path.Combine(SourceDir, f);
             if (!File.Exists(src)) throw new FileNotFoundException(Lang.S("setup.error.missingFile", src));
-            File.Copy(f.EndsWith(".cuix") ? MenuSource(src) : src, Path.Combine(InstallDir, f), true);
+            CopyClean(f.EndsWith(".cuix") ? MenuSource(src) : src, Path.Combine(InstallDir, f));
         }
         File.WriteAllText(Path.Combine(InstallDir, "version.txt"), Show(ThisVersion));
         File.WriteAllText(Path.Combine(InstallDir, "label.txt"), AppInfo.Label);   // np. "1.5.0-test" — do pokazania (InstalledLabel)
@@ -271,7 +271,7 @@ public static partial class Setup
             bool cui20 = File.Exists(cui20Src);
             cui20Src = MenuSource(cui20Src);
             WriteBundle(p8, p48, cui20);
-            if (cui20 && !p8) File.Copy(cui20Src, Path.Combine(BundleContents, "TABLEUP.cuix"), true);
+            if (cui20 && !p8) CopyClean(cui20Src, Path.Combine(BundleContents, "TABLEUP.cuix"));
             foreach (var pk in FullProfileKeys())
             {
                 AddTrusted(pk, InstallDir);
@@ -318,7 +318,7 @@ public static partial class Setup
         var cui = MenuSource(Path.Combine(SourceDir, PluginDir, "TABLEUP.cuix"));
         foreach (var d in dirs)
         {
-            try { var copy = Path.Combine(d, "TABLEUP.cuix"); if (File.Exists(copy) && File.Exists(cui)) File.Copy(cui, copy, true); } catch { }
+            try { var copy = Path.Combine(d, "TABLEUP.cuix"); if (File.Exists(copy) && File.Exists(cui)) CopyClean(cui, copy); } catch { }
             try { foreach (var f in Directory.GetFiles(d, "TABLEUP*.mnr")) File.Delete(f); } catch { }
         }
     }
@@ -328,7 +328,15 @@ public static partial class Setup
         Directory.CreateDirectory(dst);
         foreach (var f in Directory.GetFiles(Path.Combine(SourceDir, srcDir)))
             if (!f.EndsWith("_en.cuix", StringComparison.OrdinalIgnoreCase))
-                File.Copy(f.EndsWith(".cuix", StringComparison.OrdinalIgnoreCase) ? MenuSource(f) : f, Path.Combine(dst, Path.GetFileName(f)), true);
+                CopyClean(f.EndsWith(".cuix", StringComparison.OrdinalIgnoreCase) ? MenuSource(f) : f, Path.Combine(dst, Path.GetFileName(f)));
+    }
+
+    /// <summary>Kopiuje plik programu bez znacznika „pobrano z internetu” (strumień Zone.Identifier): File.Copy przenosi go z rozpakowanego zip,
+    /// a .NET Framework w AutoCAD 2021-2024 nie wczytuje oznaczonych dll. Dotyczy tylko plików, które użytkownik właśnie instaluje.</summary>
+    static void CopyClean(string src, string dst)
+    {
+        File.Copy(src, dst, true);
+        try { File.Delete(dst + ":Zone.Identifier"); } catch { }   // brak znacznika albo dysk bez strumieni (FAT) — nic do zrobienia
     }
 
     // ---------- usuwanie ----------

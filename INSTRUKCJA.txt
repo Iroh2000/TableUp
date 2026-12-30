@@ -116,7 +116,7 @@ USTAWIENIA (ikona ⚙ w nagłówku dużego okna)
 - Język: automatycznie / polski / angielski. Automatycznie — polski, jeśli Windows albo AutoCAD jest po polsku, w innym razie angielski.
 - Motyw: kolor okna (Fioletowy, Grafit, Nocny granat, Leśny, Morski, Piaskowy, Malinowy) i tryb
   jasny / ciemny / „jak w AutoCAD”. Przełącznik słońce / księżyc w nagłówku zmienia sam tryb.
-- Obraz w tle (tapeta): własny plik (.png / .jpg).
+- Obraz w tle (tapeta): jedno z trzech zdjęć w programie albo własny plik (.png / .jpg).
   „Gdzie” — w nagłówku, w tle całego okna (za mgłą) albo w obu miejscach; „Mgła” — jak mocno obraz jest przykryty;
   „Kadr…” — ramką wybierasz, którą część obrazu widać. „bez obrazu” — same kolory.
 - Wielkość interfejsu 90–150 % (jak powiększenie w przeglądarce) — na dużym monitorze.

@@ -12,9 +12,6 @@ test/
 *.dwl
 *.dwl2
 
-# obrazy tła tylko do własnych testów (cudze zdjęcia — nie do publikacji)
-src/TableUp/tapety/
-
 # raporty awarii AutoCAD
 ErrorReports/
 

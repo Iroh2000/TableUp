@@ -116,7 +116,7 @@ SETTINGS (⚙ icon at the top of the main window)
 - Language: automatic / Polish / English. Automatic means Polish if Windows or AutoCAD is in Polish, otherwise English.
 - Theme: window color (Purple, Graphite, Midnight blue, Forest, Teal, Sand, Raspberry) and mode:
   light / dark / “same as AutoCAD”. The sun / moon switch at the top of the window changes only the mode.
-- Background image: your own file (.png / .jpg).
+- Background image: one of the three included photos or your own file (.png / .jpg).
   “Where”: in the header, behind the whole window (faded), or both. “Fade”: how strongly the image is covered.
   “Crop header…” and “Crop background…”: use a frame to choose which part of the image is visible. “no image”: colors only.
 - Interface size 90–150 % (like zoom in a web browser), useful on a large monitor.

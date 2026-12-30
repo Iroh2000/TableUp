@@ -44,13 +44,9 @@ settings.image.pickFirst = Najpierw wybierz obraz (kafelek albo „{@settings.im
 # {0} = komunikat błędu z Windows
 settings.image.saveError = Nie można zapisać obrazu:\n{0}
 
-settings.wallpaper.canakkale = Most 1915 Çanakkale
-settings.wallpaper.goldenGate = Golden Gate we mgle
-settings.wallpaper.bosphorus = Most Yavuz Sultan Selim
-settings.wallpaper.hongKong = Most Hongkong – Zhuhai – Makau
-settings.wallpaper.gateshead = Gateshead Millennium o zachodzie
-settings.wallpaper.neva = Most wantowy nad Newą
-settings.wallpaper.ferrari = Czerwone Ferrari
+settings.wallpaper.goldenGate = Golden Gate o zachodzie słońca
+settings.wallpaper.archBridge = Most łukowy o zmierzchu
+settings.wallpaper.steelFrame = Stalowa konstrukcja z żurawiem
 
 # --- okno "Kadr"; {0} = settings.crop.header albo settings.crop.window ---
 settings.crop.title = TableUp — kadr obrazu: {0}

@@ -1,6 +1,10 @@
 TableUp — co nowego
 (okno „Co nowego” po aktualizacji pokazuje sekcje nowsze niż poprzednio zainstalowana wersja)
 
+== 1.6.1 ==
+- W programie są trzy obrazy tła do wyboru w ustawieniach (⚙). Własny obraz i „bez obrazu” działają jak dotąd.
+- Instalacja z pobranego pliku zip: Windows nie blokuje już plików wtyczki w AutoCAD 2021–2024.
+
 == 1.6.0 ==
 - Program po polsku albo po angielsku: wybór w ustawieniach (⚙) i w instalatorze. „Automatycznie” — polski, gdy polski jest Windows
   albo AutoCAD, w pozostałych przypadkach angielski.

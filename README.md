@@ -49,13 +49,14 @@ That is about 85 times faster in this test. Measured in AutoCAD 2021 on one comp
 - Windows 10 or 11, 64-bit
 - Excel files in `.xlsx` or `.xlsm` format (`.xls` and `.xlsb` are not supported)
 
-Version 1.6.0 was tested on AutoCAD 2015 and AutoCAD 2021, an earlier version on AutoCAD LT 2027. It has not been tested on AutoCAD 2025 or newer yet.
+Version 1.6 was tested on AutoCAD 2015 and AutoCAD 2021. On AutoCAD LT only an earlier version was tested (LT 2027), and AutoCAD 2025 or newer has not been tested yet. If you use one of these, [your feedback](../../issues/new/choose) is especially welcome.
 
 ## Installation
 
-1. Close AutoCAD.
-2. Run `TableUp.exe` from the complete release folder and click **Install**. Administrator rights are not needed.
-3. Start AutoCAD, open a drawing and type `TU`.
+1. Download the zip file from [Releases](../../releases/latest) and extract the whole folder.
+2. Close AutoCAD.
+3. Run `TableUp.exe` from the extracted folder and click **Install**. Administrator rights are not needed.
+4. Start AutoCAD, open a drawing and type `TU`.
 
 The program is not digitally signed, so Windows may show a SmartScreen warning.
 

@@ -17,22 +17,18 @@ public static class Wallpapers
     public const string Prefix = "wbudowany:";
 
     /// <summary>Obraz pokazywany od razu po instalacji (gdy w settings.txt nie ma jeszcze klucza headerimage).</summary>
-    public const string DefaultKey = "1915";
+    public const string DefaultKey = "goldengate";
 
     /// <summary>Zapis domyślny dla świeżej instalacji; "" (bez obrazu), gdy w tej wersji nie ma obrazów wbudowanych.
-    /// Obrazów nie ma w repozytorium (.gitignore: src/TableUp/tapety) — program zbudowany bez nich pokazuje tylko „bez obrazu” i własny plik.</summary>
+    /// Tylko zdjęcia CC0 (autorzy: THIRD-PARTY-NOTICES.md); program zbudowany bez folderu tapety pokazuje tylko „bez obrazu” i własny plik.</summary>
     public static string DefaultSetting => All.Length > 0 && Exists(DefaultKey) ? Setting(DefaultKey) : "";
 
     /// <summary>Klucz (nazwa pliku bez rozszerzenia) i nazwa w ustawieniach (klucz słownika, napis: Lang.S) — kolejność jak kafelki w ⚙.</summary>
     public static readonly (string Key, string Name)[] All = new[]
     {
-        ("1915",       Lang.Key("settings.wallpaper.canakkale")),
         ("goldengate", Lang.Key("settings.wallpaper.goldenGate")),
-        ("bosfor",     Lang.Key("settings.wallpaper.bosphorus")),
-        ("hongkong",   Lang.Key("settings.wallpaper.hongKong")),
-        ("gateshead",  Lang.Key("settings.wallpaper.gateshead")),
-        ("newa",       Lang.Key("settings.wallpaper.neva")),
-        ("ferrari",    Lang.Key("settings.wallpaper.ferrari")),
+        ("archbridge", Lang.Key("settings.wallpaper.archBridge")),
+        ("steelframe", Lang.Key("settings.wallpaper.steelFrame")),
     }.Where(x => typeof(Wallpapers).Assembly.GetManifestResourceInfo("TABLEUP.tapety." + x.Item1 + ".jpg") != null).ToArray();
 
     public static bool IsBuiltin(string setting) => setting.StartsWith(Prefix, StringComparison.Ordinal);
