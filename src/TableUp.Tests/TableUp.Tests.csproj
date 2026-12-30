@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- nie ProjectReference: TableUp.csproj jest self-contained/single-file (NETSDK1151) — wystarczy sam Hex.cs -->
+    <Compile Include="..\TableUp\Hex.cs" />
+    <Compile Include="..\TableUp\ExcelNumber.cs" />
+    <Compile Include="..\TableUp\ShiftFinder.cs" />
+    <Compile Include="..\TableUp\Migration.cs" />
+    <PackageReference Include="System.Text.Encoding.CodePages" Version="8.0.0" />
+  </ItemGroup>
+
+</Project>

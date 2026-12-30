@@ -1,0 +1,40 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <!-- wersja: instalator porównuje ją z zainstalowaną (aktualizacja) — zwiększać przy każdym wydaniu -->
+    <Version>1.5.7</Version>
+    <!-- publish: jeden plik app\TableUp.exe, bez .NET na komputerze; bez kompresji = szybszy start -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <DebugType>none</DebugType>
+    <PublishReadyToRun>true</PublishReadyToRun>
+    <!-- ikona exe (Eksplorator, Aplikacje): 16-32 px ikona_mala.svg, 40-256 px ikona.svg — icons\make_icons.py -->
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\app.ico" />
+    <Resource Include="Assets\icon_3x3.png" />
+    <Resource Include="Assets\icon_2x2.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- wbudowane obrazy tła (Wallpapers.cs): LogicalName taki sam tu i we wtyczce, żeby wspólny kod je znalazł -->
+    <Compile Remove="tapety\**" />
+    <EmbeddedResource Include="tapety\*.jpg" LogicalName="TABLEUP.tapety.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ClosedXML" Version="0.105.1" />
+    <!-- stare strony kodowe (np. 1250/1251) do odkodowania pól z LISP-a — patrz Hex.cs -->
+    <PackageReference Include="System.Text.Encoding.CodePages" Version="8.0.0" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,27 @@
+# wyniki kompilacji — odtwarzane z src (dotnet publish)
+src/**/bin/
+src/**/obj/
+app/
+
+# pliki testowe użytkownika (rysunki, Excel) i kopie zapasowe AutoCAD
+test/
+*.dwg
+*.xlsx
+*.xlsm
+*.bak
+*.dwl
+*.dwl2
+
+# obrazy tła tylko do własnych testów (cudze zdjęcia — nie do publikacji)
+src/TableUp/tapety/
+
+# raporty awarii AutoCAD
+ErrorReports/
+
+# gotowy folder do skopiowania na serwer (make_release.bat)
+release/
+release_test*/
+
+# dzienniki z innych komputerów (zawierają nazwy użytkowników) — nie do repozytorium
+tableup_log*.txt
+

@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Narzędzie deweloperskie (nie wchodzi do wydania): tworzy TABLEUP.cuix (pasek narzędzi dla widoku klasycznego w pełnym AutoCAD).
+       Działa bez uruchomionego CAD: uruchomić exe, a kompilować z AcCui z NuGet. Biblioteka AcCui.dll jest brana z zainstalowanego
+       AutoCAD. Wynik zapisać w src\TableUp.Cad.Loader\Cui. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <PlatformTarget>x64</PlatformTarget>
+    <RollForward>LatestMajor</RollForward>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AutoCAD.NET" Version="25.0.1" ExcludeAssets="runtime" PrivateAssets="all" />
+    <ProjectReference Include="..\..\TableUp.Cad.Loader\TableUp.Cad.Loader.csproj" />
+  </ItemGroup>
+
+</Project>

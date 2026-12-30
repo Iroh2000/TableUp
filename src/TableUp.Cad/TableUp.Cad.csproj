@@ -1,0 +1,81 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Wtyczka do pełnego AutoCAD: to samo okno co TableUp.exe, ale w procesie AutoCAD; zapis tabel przez .NET API zamiast LISP.
+       Ładuje ją TableUp.Cad.Loader we własnym AssemblyLoadContext (AutoCAD 2026 ma swój starszy ClosedXML). -->
+  <PropertyGroup>
+    <!-- net8: AutoCAD 2025+ (R25); net48: AutoCAD 2021–2024 (R24) -->
+    <TargetFrameworks>net8.0-windows;net48</TargetFrameworks>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <EnableDynamicLoading Condition="'$(TargetFramework)' != 'net48'">true</EnableDynamicLoading>
+    <Version>1.5.7</Version>
+    <RootNamespace>TableUp</RootNamespace>
+    <DebugType>none</DebugType>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <!-- "przestarzałe" metody Table.* = te same wywołania co vla-* w LISP (te same skutki) i są też w AutoCAD 2021–2024 -->
+    <NoWarn>$(NoWarn);CS0618</NoWarn>
+  </PropertyGroup>
+
+  <!-- wspólne pliki z TableUp.exe (bez instalatora i App) — jedno okno dla LT i pełnego AutoCAD -->
+  <ItemGroup>
+    <Compile Include="..\TableUp\Args.cs" Link="Shared\Args.cs" />
+    <Compile Include="..\TableUp\Hex.cs" Link="Shared\Hex.cs" />
+    <Compile Include="..\TableUp\ExcelOpen.cs" Link="Shared\ExcelOpen.cs" />
+    <Compile Include="..\TableUp\Glyphs.cs" Link="Shared\Glyphs.cs" />
+    <Compile Include="..\TableUp\Exporter.cs" Link="Shared\Exporter.cs" />
+    <Compile Include="..\TableUp\Links.cs" Link="Shared\Links.cs" />
+    <Compile Include="..\TableUp\ShiftFinder.cs" Link="Shared\ShiftFinder.cs" />
+    <Compile Include="..\TableUp\ExcelError.cs" Link="Shared\ExcelError.cs" />
+    <Compile Include="..\TableUp\Pending.cs" Link="Shared\Pending.cs" />
+    <Compile Include="..\TableUp\PanelView.cs" Link="Shared\PanelView.cs" />
+    <Compile Include="..\TableUp\Diagnostics.cs" Link="Shared\Diagnostics.cs" />
+    <Compile Include="..\TableUp\ProgressWindow.cs" Link="Shared\ProgressWindow.cs" />
+    <Compile Include="..\TableUp\Relocate.cs" Link="Shared\Relocate.cs" />
+    <Compile Include="..\TableUp\Settings.cs" Link="Shared\Settings.cs" />
+    <Compile Include="..\TableUp\SettingsWindow.cs" Link="Shared\SettingsWindow.cs" />
+    <Compile Include="..\TableUp\Toast.cs" Link="Shared\Toast.cs" />
+    <Compile Include="..\TableUp\Notify.cs" Link="Shared\Notify.cs" />
+    <Compile Include="..\TableUp\Skins.cs" Link="Shared\Skins.cs" />
+    <Compile Include="..\TableUp\ImageCrop.cs" Link="Shared\ImageCrop.cs" />
+    <Compile Include="..\TableUp\ExcelNumber.cs" Link="Shared\ExcelNumber.cs" />
+    <Compile Include="..\TableUp\SheetModel.cs" Link="Shared\SheetModel.cs" />
+    <Compile Include="..\TableUp\SheetView.cs" Link="Shared\SheetView.cs" />
+    <Compile Include="..\TableUp\MainWindow.xaml.cs" Link="Shared\MainWindow.xaml.cs" DependentUpon="MainWindow.xaml" />
+    <Compile Include="..\TableUp\MainWindow.Relocate.cs" Link="Shared\MainWindow.Relocate.cs" />
+    <Page Include="..\TableUp\MainWindow.xaml" Link="MainWindow.xaml" />
+    <Resource Include="..\TableUp\Assets\app.ico" Link="Assets\app.ico" />
+    <Resource Include="..\TableUp\Assets\icon_3x3.png" Link="Assets\icon_3x3.png" />
+    <Resource Include="..\TableUp\Assets\icon_2x2.png" Link="Assets\icon_2x2.png" />
+    <Compile Include="..\TableUp\Wallpapers.cs" Link="Shared\Wallpapers.cs" />
+    <!-- te same wbudowane obrazy tła co w exe (Wallpapers.cs) — LogicalName niezależny od nazwy zestawu -->
+    <EmbeddedResource Include="..\TableUp\tapety\*.jpg" LogicalName="TABLEUP.tapety.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ClosedXML" Version="0.105.1" />
+    <!-- stare strony kodowe — patrz Hex.cs (w tym projekcie w praktyce nieużywane, ale Links.cs/Args.cs są wspólne) -->
+    <PackageReference Include="System.Text.Encoding.CodePages" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' != 'net48'">
+    <!-- PaletteSet AutoCAD stoi na WinForms; bez UseWindowsForms — bez globalnych using (konflikty nazw z WPF we wspólnym oknie) -->
+    <FrameworkReference Include="Microsoft.WindowsDesktop.App.WindowsForms" />
+    <!-- API AutoCAD 2025+ (R25, .NET 8); biblioteki daje sam AutoCAD — nie kopiujemy -->
+    <PackageReference Include="AutoCAD.NET" Version="25.0.1" ExcludeAssets="runtime" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="Microsoft.CSharp" />
+    <Using Remove="System.Net.Http" />
+    <!-- API AutoCAD 2021–2024 (R24, .NET Framework 4.8) -->
+    <PackageReference Include="AutoCAD.NET" Version="24.0.0" ExcludeAssets="runtime" PrivateAssets="all" />
+    <!-- atrybuty i typy języka (init, zakresy, nullable), których nie ma w .NET Framework -->
+    <PackageReference Include="PolySharp" Version="1.14.1" PrivateAssets="all" />
+  </ItemGroup>
+
+</Project>

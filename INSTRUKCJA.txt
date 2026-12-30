@@ -1,0 +1,142 @@
+﻿TableUp — tabele Excel w AutoCAD
+==================================
+
+Szybka aktualizacja tabel w rysunku z plików Excel (zamiast wolnego okna DATALINK).
+Wymagany AutoCAD LT 2024 lub nowszy albo pełny AutoCAD 2015 lub nowszy (szczegóły niżej).
+Instalator sam rozpozna, który AutoCAD jest na komputerze. Prawa administratora NIE są potrzebne.
+
+
+OBSŁUGIWANE WERSJE I PLIKI
+--------------------------
+AutoCAD:
+- AutoCAD LT 2024 lub nowszy. Starsze LT (2023 i wcześniejsze) nie mają AutoLISP — TableUp tam nie zadziała.
+- Pełny AutoCAD 2015 lub nowszy:
+    2015–2020 — osobne okno, przyciski na pasku narzędzi TableUp (bez karty na wstążce),
+    2021 i nowsze — do wyboru „Wbudowany w AutoCAD” (z kartą na wstążce) albo „Osobne okno”.
+- Windows 10 lub 11, 64-bitowy.
+
+Pliki Excel:
+- Czytane są pliki .xlsx i .xlsm (Excel 2007 i nowszy — tak zapisuje domyślnie).
+- NIE są czytane: stary format .xls (Excel 97–2003) i .xlsb (skoroszyt binarny).
+  Program pokaże wtedy np. „stary format .xls” albo „jest tylko wersja .xls”.
+  Co zrobić: otwórz plik w Excelu i zapisz jako .xlsx pod tą samą nazwą w tym samym folderze
+  („Plik -> Zapisz jako -> Skoroszyt programu Excel (*.xlsx)”). Jeśli tabela w rysunku była
+  połączona z plikiem .xlsx, podłączy się sama.
+- Uwaga na stare rysunki: AutoCAD potrafi łączyć tabele także z plikami .xls, więc starsze rysunki
+  mogą wskazywać na .xls. Rysunek działa normalnie (zwykłe okno DATALINK też), ale TableUp
+  takiej tabeli nie zaktualizuje. Zapisz plik jako .xlsx, a potem w oknie TableUp kliknij
+  „Zmień lokalizację pliku…” i wskaż nowy plik .xlsx.
+- Nie przeszkadza:
+    plik otwarty w Excelu (czytana jest ostatnia ZAPISANA wersja — najpierw Ctrl+S w Excelu),
+    ochrona arkusza, ochrona struktury skoroszytu, hasło tylko do zapisu.
+- Przeszkadza: hasło do otwierania pliku. Program pokaże „plik chroniony hasłem” — usuń hasło w Excelu
+  („Plik -> Informacje -> Chroń skoroszyt -> Szyfruj przy użyciu hasła”, pole puste).
+- Ukryte wiersze i kolumny Excela trafiają do tabeli tak samo jak w zwykłym DATALINK
+  (w podglądzie TableUp są szare i zakreskowane).
+
+
+INSTALACJA
+----------
+1. Zamknij AutoCAD (zapisz rysunki).
+2. Kliknij dwukrotnie TableUp.exe w tym folderze.
+3. Opcjonalnie wpisz własną nazwę komendy (domyślnie TU) i kliknij „Zainstaluj”.
+   W pełnym AutoCAD 2021 lub nowszym możesz wybrać: „Wbudowany w AutoCAD” (zalecane)
+   albo „Osobne okno” (tak jak w AutoCAD LT). Działają tak samo; wbudowany zapisuje szybciej.
+4. Uruchom AutoCAD, otwórz rysunek i wpisz komendę (np. TU).
+
+Jeśli na komputerze jest poprzedni program UPDTABLE: instalator przeniesie jego ustawienia i sam go usunie.
+Zamiast komendy UT używaj TU.
+
+Jeśli Windows pokaże niebieskie okno „System Windows ochronił ten komputer”:
+kliknij „Więcej informacji” -> „Uruchom mimo to” (program nie ma podpisu cyfrowego).
+
+
+AKTUALIZACJA
+------------
+Gdy na serwerze pojawi się nowa wersja: zamknij AutoCAD, kliknij dwukrotnie TableUp.exe
+z serwera i wybierz „Aktualizuj”.
+
+Program sam mówi o nowej wersji: zielony pasek u góry okna i raz dziennie okienko po otwarciu rysunku.
+Kliknięcie „Aktualizuj…” uruchamia instalator z serwera — poczeka, aż zamkniesz AutoCAD, i zainstaluje sam
+(AutoCAD nigdy nie jest zamykany bez Ciebie, więc niezapisane rysunki są bezpieczne).
+
+Żeby to działało, trzeba spełnić dwa warunki:
+- program instaluje się PROSTO Z SERWERA (nie z kopii na Pulpicie) — zapamiętuje ten folder i tam szuka nowości;
+- nowa wersja trafia do TEGO SAMEGO folderu na serwerze (nie do nowego, np. TABLEUP_1.6).
+Jeśli nowszej wersji nie widać, zainstaluj raz ponownie z serwera — folder zostanie zapamiętany.
+Po aktualizacji przy pierwszym otwarciu okna pokaże się „Co nowego”.
+
+
+USUWANIE
+--------
+Zamknij AutoCAD, kliknij dwukrotnie TableUp.exe i wybierz „Usuń”
+(albo: Ustawienia Windows -> Aplikacje -> „TableUp — tabele Excel w AutoCAD” -> Odinstaluj).
+Rysunki zostają bez zmian — tabele są zwykłymi łączami DATALINK i działają także bez TableUp.
+
+
+PRACA
+-----
+- W AutoCAD LT: karta „TableUp” na wstążce. W widoku klasycznym (bez wstążki) te same przyciski są
+  na pasku narzędzi TableUp — można go przeciągnąć i zadokować w dowolnym miejscu.
+- „Aktualizuj wybrane” — zaznacz w rysunku jedną lub kilka tabel i kliknij: od razu dostają dane z Excela, bez okna.
+- TU (albo Twoja komenda) — panel z listą tabel połączonych z Excelem. Kilka zaznaczonych tabel: od razu ich aktualizacja.
+  Jedna tabela zaznaczona przed komendą: duże okno od razu na niej.
+- Czerwony krzyżyk w panelu — usuwa łącze, które nie ma tabeli w rysunku (najpierw pyta). Takie łącza są na górze listy.
+  „Usuń łącza bez tabeli (N)” — usuwa wszystkie takie łącza naraz (U w AutoCAD cofa całość).
+- „+” w panelu — nowa tabela: od razu okno wyboru pliku Excel, arkusza i zakresu, potem „Wstaw do rysunku”.
+- „Edytor tabel” (drugi przycisk na pasku i karcie) — od razu duże okno z listą wszystkich tabel rysunku (komenda TABLEUPLIST).
+- AutoCAD LT: nie widać karty TableUp na wstążce (choć pasek narzędzi jest) — otwórz rysunek przy włączonej wstążce,
+  karta pojawi się sama. Jeśli nadal jej nie ma: wpisz TABLEUPRIBBON.
+- Zapisz — zapisuje zmiany w rysunku, okno zostaje otwarte. OK — zapisuje i zamyka.
+- ⟳ przy tabeli — zapisuje teraz tylko tę jedną tabelę.
+- ⌖ przy tabeli — pokazuje tabelę w rysunku (Enter wraca do okna).
+- Żółte ostrzeżenie — tabela w Excelu urosła lub zmalała; „Dopasuj zakres” poprawia zakres.
+- „Tabela w Excelu się przesunęła” (np. ktoś wstawił wiersz nad tabelą) — kliknij „Popraw zakres”, potem „Zapisz”.
+  Na liście taka tabela ma żółty znacznik „przesunięta”. Panel (LT) tego jeszcze nie rozpoznaje.
+- Niebieski pasek „W Excelu zmieniono N komórek” — w podglądzie te komórki są żółte. Najedź na komórkę: widać,
+  co jest w rysunku, a co w Excelu. ‹ › przechodzą po kolejnych zmianach. Po „Zapisz” podświetlenie znika.
+- „Otwórz w Excelu” — otwiera plik na arkuszu tabeli z zaznaczonym zakresem.
+  Po poprawkach zapisz plik w Excelu (Ctrl+S) — podgląd w oknie TableUp odświeży się sam.
+- „Zmień lokalizację pliku…” — gdy plik Excel przeniesiono lub zmieniono jego nazwę.
+- „Aktualizuj wszystko” — aktualizuje wszystkie tabele danymi z Excela.
+- TABLEUPALL — to samo bez otwierania okna.
+
+
+USTAWIENIA (ikona ⚙ w nagłówku dużego okna)
+-------------------------------------------
+- Motyw: kolor okna (Fioletowy, Grafit, Nocny granat, Leśny, Morski, Piaskowy, Malinowy) i tryb
+  jasny / ciemny / „jak w AutoCAD”. Przełącznik słońce / księżyc w nagłówku zmienia sam tryb.
+- Obraz w tle (tapeta): własny plik (.png / .jpg).
+  „Gdzie” — w nagłówku, w tle całego okna (za mgłą) albo w obu miejscach; „Mgła” — jak mocno obraz jest przykryty;
+  „Kadr…” — ramką wybierasz, którą część obrazu widać. „bez obrazu” — same kolory.
+- Wielkość interfejsu 90–150 % (jak powiększenie w przeglądarce) — na dużym monitorze.
+- Podświetlanie komórek zmienionych w Excelu, powiadomienia po otwarciu rysunku, sprawdzanie nowej wersji.
+- Dodatkowe foldery, w których program ma szukać przeniesionych plików Excel.
+- Komenda w AutoCAD (domyślnie TU) — działa po ponownym uruchomieniu AutoCAD.
+
+Skróty klawiszowe w dużym oknie: Ctrl+S — Zapisz, Ctrl+F — szukaj, F5 — wczytaj Excel od nowa,
+Ctrl+Z — cofnij niezapisane zmiany bieżącej tabeli, Esc — zamknij.
+Plik Excel można też przeciągnąć myszą prosto do okna, a strzałka ▾ przy „Przeglądaj” pokazuje ostatnie pliki.
+
+
+GDY COŚ NIE DZIAŁA
+------------------
+Najprościej: w panelu TableUp kliknij przycisk „Raport” — program zapisze jeden plik z dziennikami
+(domyślnie na Pulpicie). Prześlij go osobie odpowiedzialnej za TableUp i opisz, co się stało.
+Jeśli AutoCAD się nie otwiera: kliknij dwukrotnie TableUp.exe — na dole okna instalatora jest link
+„Zapisz raport diagnostyczny”.
+
+Można też otworzyć sam dziennik pracy tableup_log.txt:
+
+1. Naciśnij klawisze Win + R (otworzy się okno „Uruchamianie”).
+2. Wklej i naciśnij Enter:
+
+      %TEMP%\tableup_log.txt
+
+Plik otworzy się w Notatniku. Najnowsze wpisy są NA KOŃCU pliku (Ctrl + End).
+Prześlij cały plik osobie odpowiedzialnej za TableUp i opisz, co się stało.
+
+Jeśli pliku nie ma — program nie został wczytany w AutoCAD
+(najczęściej: AutoCAD był otwarty podczas instalacji). Zainstaluj ponownie przy zamkniętym AutoCAD.
+
+Przy błędzie programu powstaje też plik %TEMP%\tableup_error.txt — prześlij go razem z dziennikiem.

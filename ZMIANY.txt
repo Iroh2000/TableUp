@@ -1,0 +1,63 @@
+TableUp — co nowego
+(okno „Co nowego” po aktualizacji pokazuje sekcje nowsze niż poprzednio zainstalowana wersja)
+
+== 1.5.7 ==
+- Instalator TableUp zastępuje poprzedni program UPDTABLE: przenosi ustawienia i usuwa stary program,
+  żeby w AutoCAD nie działały oba naraz. Zamiast UT wpisuj TU.
+
+== 1.5.6 ==
+- „Aktualizuj wszystko” nie pisze już „zaktualizowano · 1” przy tabelach, w których nic się nie zmieniło.
+
+== 1.5.5 ==
+- Panel i powiadomienie przy otwieraniu rysunku nie pokazują już „Excel zmieniony”,
+  gdy dane w tabeli są takie same jak w Excelu — teraz zgadzają się z dużym oknem.
+
+== 1.5.4 ==
+- Duże okno: „Excel zmieniony” pojawia się tylko wtedy, gdy naprawdę różnią się komórki —
+  widać ich liczbę, a zmienione komórki są podświetlone.
+
+== 1.5.3 ==
+- AutoCAD 2015–2020: znak „ø” (także np. „²”) nie zamienia się już przy aktualizacji w inną literę („ø12” → „ř12”)
+  i takie tabele nie są błędnie oznaczane jako „Excel zmieniony”.
+  Jeśli w którejś tabeli pojawiło się „ř”, wystarczy ją raz zaktualizować („Aktualizuj wszystko”).
+
+== 1.5.2 ==
+- Okno rozpoznaje, że tabela w Excelu się przesunęła (np. wstawiono wiersz nad nią) — zamiast
+  „zmieniły się prawie wszystkie komórki” pokazuje „przesunięta” i przycisk „Popraw zakres”.
+  Przy takiej tabeli nie ma ⟳, a „Aktualizuj wszystko” najpierw ostrzega.
+
+== 1.5.1 ==
+- Poprawka zaokrąglania: liczby „na pół” (np. 32.25 przy jednym miejscu po przecinku)
+  pokazywały się jako 32.2 zamiast 32.3 jak w Excelu — i tabela była błędnie oznaczana
+  jako „Excel zmieniony”, a po zapisie do rysunku trafiała zła cyfra.
+  Teraz podgląd i zapis zaokrąglają dokładnie tak samo jak Excel.
+  Jeśli w rysunku jest już zła cyfra — wystarczy raz „Aktualizuj”.
+
+== 1.5.0 ==
+- Ustawienia (⚙ w nagłówku okna): motyw jasny / ciemny / jak w AutoCAD, wielkość interfejsu,
+  podświetlanie zmienionych komórek, powiadomienia, sprawdzanie aktualizacji, dodatkowe foldery
+  do szukania przeniesionych plików Excel.
+- Motyw „jak w AutoCAD” — okno samo dopasowuje się do jasnego / ciemnego AutoCAD.
+- Motywy kolorystyczne okna (Grafit, Nocny granat, Leśny, Morski, Piaskowy, Malinowy) — w ustawieniach.
+- Obraz w tle okna: własny plik .png / .jpg wybierany w ustawieniach —
+  można ustawić, gdzie obraz ma być (nagłówek / tło okna / oba), siłę mgły i kadr ramką.
+- Skróty klawiszowe: Ctrl+S — Zapisz, Ctrl+F — szukaj, F5 — wczytaj Excel od nowa,
+  Ctrl+Z — cofnij niezapisane zmiany bieżącej tabeli, Esc — zamknij.
+- Plik Excel można przeciągnąć myszą do okna (zmiana pliku albo nowe połączenie).
+- Przy „Przeglądaj” strzałka ▾ — ostatnio używane pliki Excel.
+- Po zapisie krótki komunikat w oknie: ile tabel i komórek zapisano.
+- Powiadomienie po otwarciu rysunku, gdy tabele mają zmiany w Excelu albo brakuje pliku — także przy zamkniętym panelu.
+- Informacja o nowej wersji na serwerze: przy otwarciu okna (zielony pasek) i raz dziennie przy otwarciu rysunku (okienko „Aktualizuj…”).
+- Komendę (np. TU) można zmienić w ustawieniach — działa po ponownym uruchomieniu AutoCAD.
+- Okienko powiadomienia można przeciągnąć myszą — następne pojawi się w tym samym miejscu.
+- Okno pamięta rozmiar i położenie także po ponownym uruchomieniu komputera.
+- Wyszukiwanie w panelu także po nazwie pliku Excel i arkusza.
+
+== 1.4.15 ==
+- AutoCAD 2015–2020: znak średnicy „∅” nie znika już z tabel; polskie litery w komunikatach linii poleceń.
+
+== 1.4.14 ==
+- Zrozumiałe komunikaty, gdy pliku Excel nie da się odczytać (hasło, stary .xls, plik uszkodzony, dysk sieciowy niedostępny…).
+
+== 1.4.13 ==
+- Duże okno pokazuje, które komórki zmieniły się w Excelu (żółte podświetlenie, ‹ › między zmianami).

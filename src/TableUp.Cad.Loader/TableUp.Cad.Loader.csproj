@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- To ładuje AutoCAD (NETLOAD / autoloader). Tylko komendy; reszta (okno, Excel) w TableUp.Cad.dll,
+       wczytywanym we własnym AssemblyLoadContext — z naszymi wersjami ClosedXML / OpenXml, niezależnie od AutoCAD. -->
+  <PropertyGroup>
+    <!-- net8: AutoCAD 2025+ (R25); net48: AutoCAD 2021–2024 (R24) -->
+    <TargetFrameworks>net8.0-windows;net48</TargetFrameworks>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- wstążka (Autodesk.Windows) i ikony rysowane w WPF -->
+    <UseWPF>true</UseWPF>
+    <Version>1.5.7</Version>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+
+  <!-- widok klasyczny: pasek narzędzi + menu (częściowy CUIx z tools/MakeCui) i ikony — do folderu wtyczki -->
+  <ItemGroup>
+    <None Include="Cui\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Link="%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <!-- TABLEUPLOG (wstążka "Pomoc"): ten sam plik co dla TableUp.exe/instalatora/panelu — nie zależy od Setup.cs
+       ani ClosedXML, więc bez ALC (ładowany od razu z TableUp.Cad.Loader.dll, nie z TableUp.Cad.dll) -->
+  <ItemGroup>
+    <Compile Include="..\TableUp\Diagnostics.cs" Link="Shared\Diagnostics.cs" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' != 'net48'">
+    <PackageReference Include="AutoCAD.NET" Version="25.0.1" ExcludeAssets="runtime" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
+    <Using Remove="System.Net.Http" />
+    <PackageReference Include="AutoCAD.NET" Version="24.0.0" ExcludeAssets="runtime" PrivateAssets="all" />
+    <PackageReference Include="PolySharp" Version="1.14.1" PrivateAssets="all" />
+  </ItemGroup>
+
+</Project>
