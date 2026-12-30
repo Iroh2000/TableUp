@@ -196,7 +196,10 @@ public static partial class Setup
     /// <returns>"" albo co się nie udało przy usuwaniu poprzedniego programu (TableUp jest wtedy zainstalowany)</returns>
     public static string Install(Action<string> progress, string command, bool plugin)
     {
+        // pierwsza instalacja (także bez poprzedniego programu): pasek narzędzi przy wstążce schowany — FirstRunToolbar we wtyczce
+        bool fresh = InstalledVersion() == null && !OldInstalled();
         Directory.CreateDirectory(InstallDir);
+        if (fresh) File.WriteAllText(Path.Combine(InstallDir, "hide_toolbar.txt"), "");
         File.WriteAllText(CommandFile, command.Trim().ToUpperInvariant());
         // aktualizacja: zapamiętaj, z której wersji — okno "Co nowego" pokaże zmiany od niej (Settings.UpdatedFrom)
         var before = InstalledVersion();
@@ -262,6 +265,7 @@ public static partial class Setup
             }
         }
 
+        RefreshMenus();
         progress("Rejestracja programu…");
         using (var k = Registry.CurrentUser.CreateSubKey(UninstallKey))
         {
@@ -277,6 +281,30 @@ public static partial class Setup
             k.SetValue("EstimatedSize", (int)(new FileInfo(exe).Length / 1024), RegistryValueKind.DWord);
         }
         return RemoveOld(progress);   // UPDTABLE -> TableUp (Setup.Old.cs)
+    }
+
+    /// <summary>TABLEUP*.mnr — ikony menu skompilowane przez AutoCAD obok pliku cuix. AutoCAD 2015 po podmianie cuix dalej bierze
+    /// stare ikony z tego pliku (sprawdzone 2026-12-30), więc go usuwamy; AutoCAD tworzy nowy przy starcie. Sam mnr nie wystarcza:
+    /// AutoCAD wczytuje najpierw swoją kopię cuix z folderu Support (i z niej robi ikony), a dopiero potem podmienia ją na tę z pakietu —
+    /// dlatego istniejącą kopię podmieniamy tu od razu. Tylko nasze pliki.</summary>
+    static void RefreshMenus()
+    {
+        var root = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Autodesk");
+        var dirs = new List<string> { InstallDir };   // LT wczytuje cuix prosto z folderu instalacji
+        try
+        {
+            if (Directory.Exists(root))
+                foreach (var cad in Directory.GetDirectories(root, "AutoCAD *"))
+                    foreach (var rel in Directory.GetDirectories(cad, "R*"))
+                        dirs.AddRange(Directory.GetDirectories(rel).Select(l => Path.Combine(l, "Support")).Where(Directory.Exists));
+        }
+        catch { }
+        var cui = Path.Combine(SourceDir, PluginDir, "TABLEUP.cuix");
+        foreach (var d in dirs)
+        {
+            try { var copy = Path.Combine(d, "TABLEUP.cuix"); if (File.Exists(copy) && File.Exists(cui)) File.Copy(cui, copy, true); } catch { }
+            try { foreach (var f in Directory.GetFiles(d, "TABLEUP*.mnr")) File.Delete(f); } catch { }
+        }
     }
 
     static void CopyPlugin(string srcDir, string dst)

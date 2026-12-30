@@ -29,6 +29,7 @@ public sealed class Plugin : IExtensionApplication
             if (Short != "TABLEUP")
                 Autodesk.AutoCAD.Internal.Utils.AddCommand("TABLEUP", Short, Short, CommandFlags.Modal | CommandFlags.UsePickSet, () => Core.Call("Main"));
             Ribbon.Init();
+            FirstRunToolbar.Init();
             // stan tabel w tle dla wskaźnika na wstążce — po starcie, gdy AutoCAD już stoi (nie spowalnia wczytywania)
             AcApp.Idle += StartMonitor;
             AcApp.DocumentManager.MdiActiveDocument?.Editor.WriteMessage($"\nTABLEUP wczytany. Komendy: {Short} (= TableUp), TABLEUPALL\n");

@@ -11,9 +11,8 @@ namespace TableUp.Loader;
 /// </summary>
 static class CuiIcons
 {
-    static readonly Color Paper = Color.FromRgb(0xF4, 0xF6, 0xF9), Line = Color.FromRgb(0x4A, 0x53, 0x63), Edge = Color.FromRgb(0x9A, 0xA3, 0xB2),
-                          Head = Color.FromRgb(0x2F, 0xC4, 0x93), Sheet = Color.FromRgb(0x1F, 0xA8, 0x73), Blue = Color.FromRgb(0x3F, 0xA9, 0xF5),
-                          Orange = Color.FromRgb(0xF0, 0x96, 0x2A), Yellow = Color.FromRgb(0xF5, 0xBE, 0x2E), Dark = Color.FromRgb(0x2A, 0x31, 0x3D);
+    static readonly Color Head = Color.FromRgb(0x2F, 0xC4, 0x93), Sheet = Color.FromRgb(0x1F, 0xA8, 0x73), Violet = Color.FromRgb(0x7F, 0x6F, 0xE6),
+                          Lavender = Color.FromRgb(0xA9, 0xA2, 0xEC), Dark = Color.FromRgb(0x2A, 0x24, 0x66);
 
     public static void Save(string dir)
     {
@@ -45,37 +44,31 @@ static class CuiIcons
         dc.DrawGeometry(fill is Color f ? B(f) : null, pen, g);
     }
 
-    /// <summary>Tabela: zielony nagłówek i kratka; cols, rows — liczba pól pod nagłówkiem.</summary>
-    static void Table(DrawingContext dc, double k, int x, int y, int w, int h, int cols = 3, int rows = 2)
+    static void Panel(DrawingContext dc, double k)
     {
-        Box(dc, k, x, y, w, h, Edge);
-        Box(dc, k, x + 1, y + 1, w - 2, h - 2, Paper);
-        Box(dc, k, x + 1, y + 1, w - 2, 3, Head);
-        for (int i = 1; i < cols; i++) Box(dc, k, x + Math.Round((w - 1.0) * i / cols), y + 1, 1, h - 2, Line);
-        for (int i = 0; i < rows; i++) Box(dc, k, x + 1, y + 4 + Math.Round((h - 5.0) * i / rows), w - 2, 1, Line);
+        Box(dc, k, 0, 1, 4, 4, Head);
+        Box(dc, k, 5, 1, 11, 4, Head);
+        Box(dc, k, 0, 6, 4, 4, Lavender);
+        Box(dc, k, 5, 6, 11, 4, Lavender);
+        Box(dc, k, 0, 11, 4, 4, Lavender);
+        Box(dc, k, 5, 11, 11, 4, Violet);
     }
-
-    static void Panel(DrawingContext dc, double k) => Table(dc, k, 0, 1, 16, 14);
 
     /// <summary>Okno: pasek tytułu, po lewej lista (wiersze), po prawej tabela — "duże okno z listą wszystkich tabel".</summary>
     static void List(DrawingContext dc, double k)
     {
-        Box(dc, k, 0, 1, 16, 14, Edge);
-        Box(dc, k, 1, 2, 14, 12, Paper);
-        Box(dc, k, 1, 2, 14, 2, Dark);
-        Box(dc, k, 2, 6, 4, 2, Blue);
-        Box(dc, k, 2, 9, 4, 1, Line);
-        Box(dc, k, 2, 11, 4, 1, Line);
-        Box(dc, k, 7, 5, 1, 9, Edge);
-        Box(dc, k, 9, 6, 5, 2, Head);
-        Box(dc, k, 9, 9, 5, 1, Line);
-        Box(dc, k, 9, 11, 5, 1, Line);
-        Box(dc, k, 11, 8, 1, 5, Line);
+        Box(dc, k, 0, 1, 16, 3, Violet);
+        Box(dc, k, 0, 5, 5, 3, Head);
+        Box(dc, k, 0, 9, 5, 2, Lavender);
+        Box(dc, k, 0, 12, 5, 3, Lavender);
+        Box(dc, k, 6, 5, 10, 10, Lavender);
     }
 
     static void New(DrawingContext dc, double k)
     {
-        Table(dc, k, 0, 0, 13, 12, 2);
+        Box(dc, k, 0, 0, 6, 6, Lavender);
+        Box(dc, k, 7, 0, 6, 6, Lavender);
+        Box(dc, k, 0, 7, 6, 6, Lavender);
         dc.DrawEllipse(B(Sheet), new Pen(B(Dark), 1 * k), new Point(11 * k, 11 * k), 4.5 * k, 4.5 * k);
         Box(dc, k, 8, 10, 6, 2, Colors.White);
         Box(dc, k, 10, 8, 2, 6, Colors.White);
@@ -83,47 +76,50 @@ static class CuiIcons
 
     static void Edit(DrawingContext dc, double k)
     {
-        Table(dc, k, 0, 0, 13, 12, 2);
-        Path(dc, k, "M 12.5,4.5 L 15.5,7.5 L 7.5,15.5 L 3.5,15.5 L 4.5,12.5 Z", Dark, Orange, 1);
+        Box(dc, k, 0, 0, 6, 4, Lavender);
+        Box(dc, k, 7, 0, 6, 4, Lavender);
+        Box(dc, k, 0, 5, 6, 4, Lavender);
+        Box(dc, k, 0, 10, 3, 4, Lavender);
+        Path(dc, k, "M 12.5,4.5 L 15.5,7.5 L 7.5,15.5 L 3.5,15.5 L 4.5,12.5 Z", Dark, Head, 1);
     }
 
-    /// <summary>Duże kółko ze strzałkami wokół małej tabeli: "wszystko od nowa".</summary>
+    /// <summary>Znak programu (lecąca tabela ze strzałką): "wszystkie tabele" — główny przycisk, jak na wstążce.</summary>
     static void All(DrawingContext dc, double k)
     {
-        Path(dc, k, "M 14,8 A 6,6 0 0 1 3.5,12", Blue);
-        Path(dc, k, "M 2,8 A 6,6 0 0 1 12.5,4", Blue);
-        Path(dc, k, "M 11,0.5 L 15,4.5 L 10,6 Z", null, Blue);
-        Path(dc, k, "M 5,15.5 L 1,11.5 L 6,10 Z", null, Blue);
-        Box(dc, k, 5, 5, 6, 6, Paper);
-        Box(dc, k, 5, 5, 6, 2, Head);
-        Box(dc, k, 8, 7, 1, 4, Line);
+        // znak programu narysowany pod 16 px: rzędy przesunięte o całe piksele, strzałka z przezroczystym odstępem od komórek
+        var arrow = Geometry.Parse("M 12,0.3 L 16,5.2 H 14 C 14,11.2 10.4,15.6 3.2,16 C 7.8,14.2 10.2,10.6 10.2,5.2 H 8 Z");
+        var hole = Geometry.Combine(arrow, arrow.GetWidenedPathGeometry(new Pen(Brushes.Black, 1.9)), GeometryCombineMode.Union, null);
+        foreach (var (x, y, w, c) in new[] { (4, 1, 4, Head), (9, 1, 4, Head), (2, 6, 4, Lavender), (7, 6, 5, Lavender), (0, 11, 4, Violet), (5, 11, 5, Violet) })
+        {
+            var cell = Geometry.Combine(new RectangleGeometry(new Rect(x, y, w, 4)), hole, GeometryCombineMode.Exclude, new ScaleTransform(k, k));
+            dc.DrawGeometry(B(c), null, cell);
+        }
+        var a = arrow.Clone();
+        a.Transform = new ScaleTransform(k, k);
+        dc.DrawGeometry(new LinearGradientBrush(Violet, Head, new Point(0, 1), new Point(0.75, 0.45)), null, a);
     }
 
-    /// <summary>Tabela z zaznaczonym na niebiesko wierszem i strzałką: "tylko ta".</summary>
+    /// <summary>Jeden wiersz zaznaczony i strzałka w kolorze zaznaczenia: "tylko zaznaczone".</summary>
     static void Sel(DrawingContext dc, double k)
     {
-        Table(dc, k, 0, 0, 13, 12, 2);
-        Box(dc, k, 1, 5, 11, 3, Blue);
-        dc.DrawEllipse(B(Dark), null, new Point(11 * k, 11 * k), 5 * k, 5 * k);
-        Path(dc, k, "M 14,11 A 3,3 0 1 1 11,8", Blue, null, 1.6);
-        Path(dc, k, "M 10,5.5 L 13,8 L 10,10.5 Z", null, Blue);
+        Box(dc, k, 0, 1, 13, 4, Lavender);
+        Box(dc, k, 0, 6, 13, 4, Head);
+        Box(dc, k, 0, 11, 13, 4, Lavender);
+        Path(dc, k, "M 11.5,1.5 L 15.5,6.5 H 13.5 V 15.5 H 9.5 V 6.5 H 7.5 Z", Dark, Head, 1);
     }
 
     /// <summary>Zielony arkusz z kratką (bez logo producenta).</summary>
     static void Excel(DrawingContext dc, double k)
     {
-        Path(dc, k, "M 2,0 H 11 L 14,3 V 16 H 2 Z", null, Sheet);
-        Path(dc, k, "M 11,0 V 3 H 14 Z", null, Color.FromRgb(0xA5, 0xE3, 0xCB));
-        Box(dc, k, 4, 5, 8, 9, Colors.White);
-        Box(dc, k, 4, 8, 8, 1, Sheet);
-        Box(dc, k, 4, 11, 8, 1, Sheet);
-        Box(dc, k, 7, 5, 1, 9, Sheet);
+        Path(dc, k, "M 1,0 H 9 L 12,3 V 16 H 1 Z", null, Sheet);
+        foreach (var y in new[] { 5, 8, 11 }) { Box(dc, k, 3, y, 3, 2, Colors.White); Box(dc, k, 7, y, 3, 2, Colors.White); }
+        Path(dc, k, "M 7.5,8.5 H 11.5 V 5.5 L 15.5,9.5 L 11.5,13.5 V 10.5 H 7.5 Z", Dark, Lavender, 1);
     }
 
-    /// <summary>Żółty folder ze strzałką: "plik jest gdzie indziej".</summary>
+    /// <summary>Lawendowy folder ze strzałką: "plik jest gdzie indziej".</summary>
     static void Relink(DrawingContext dc, double k)
     {
-        Path(dc, k, "M 0,2 H 6 L 8,4 H 16 V 15 H 0 Z", null, Yellow);
+        Path(dc, k, "M 0,2 H 6 L 8,4 H 16 V 15 H 0 Z", null, Lavender);
         Box(dc, k, 3, 8, 7, 2, Dark);
         Path(dc, k, "M 9,5.5 L 13,9 L 9,12.5 Z", null, Dark);
     }

@@ -4,7 +4,19 @@
 
 Fast updating of Excel tables in AutoCAD and AutoCAD LT drawings: a replacement for the slow built-in DATALINK window.
 
+![Updating 30 Excel tables: AutoCAD DATALINK 142.7 s, TableUp 1.7 s](docs/img/speed.gif)
+
 > The program interface and the user manual are currently in Polish. An English interface is planned.
+
+## Screenshots
+
+The table panel and the ribbon tab in AutoCAD 2021. Two of the four tables have changed in Excel:
+
+![Table panel and ribbon tab in AutoCAD](docs/img/autocad-panel.png)
+
+The main window. Cells that changed in Excel are highlighted:
+
+![Main window with changed cells highlighted](docs/img/window.png)
 
 ## What it does
 
@@ -16,6 +28,15 @@ Fast updating of Excel tables in AutoCAD and AutoCAD LT drawings: a replacement 
 - Reconnects tables when the Excel file was moved or renamed.
 
 TableUp works on ordinary AutoCAD data links. Drawings stay fully usable on computers that do not have it installed.
+
+## Speed
+
+| Updating 30 linked tables | Time |
+|---|---|
+| AutoCAD `DATALINKUPDATE` | 142.7 s |
+| TableUp, update all | 1.7 s |
+
+That is about 85 times faster in this test. Measured in AutoCAD 2021 on one computer: 30 tables of 30 rows and 6 columns, data changed in every table, median of 3 runs on fresh copies of the same drawing. `DATALINKUPDATE` took 144 s with all add-ins disabled, so TableUp does not slow it down. Your times will depend on the drawing and the computer.
 
 ## Requirements
 

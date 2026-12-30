@@ -73,7 +73,13 @@ public static class Settings
     /// <summary>Obraz w tle okna: "wbudowany:&lt;klucz&gt;" (obrazy zaszyte w programie — Wallpapers.cs),
     /// ścieżka własnego pliku (kopia w %LOCALAPPDATA%\TABLEUP\header.*) albo "" = bez obrazu.
     /// Świeża instalacja (brak klucza w settings.txt): obraz wbudowany, żeby program od razu wyglądał jak trzeba.</summary>
-    public static string HeaderImage { get => Get("headerimage", Wallpapers.DefaultSetting); set => Set("headerimage", value); }
+    /// W pliku "bez obrazu" to NoImage: pusta wartość znaczy "nie ustawiono" (Get) i wracał obraz domyślny.
+    public static string HeaderImage
+    {
+        get { var v = Get("headerimage", Wallpapers.DefaultSetting); return v == NoImage ? "" : v; }
+        set => Set("headerimage", value == "" ? NoImage : value);
+    }
+    const string NoImage = "brak";
 
     /// <summary>Gdzie obraz: "header" (nagłówek), "window" (tło całego okna, za mgłą), "both".</summary>
     public static string ImageMode { get => Get("imagemode", "window"); set => Set("imagemode", value); }

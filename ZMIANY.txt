@@ -1,6 +1,16 @@
 TableUp — co nowego
 (okno „Co nowego” po aktualizacji pokazuje sekcje nowsze niż poprzednio zainstalowana wersja)
 
+== 1.5.9 ==
+- Pasek narzędzi TableUp ma nowe ikony w stylu wstążki; kolejność przycisków bez zmian.
+- Pełny AutoCAD 2021 i nowsze: po pierwszej instalacji pasek jest schowany, bo te same przyciski są na wstążce.
+  Kto już go używa, ma go dalej.
+
+== 1.5.8 ==
+- Nowa karta TableUp na wstążce (pełny AutoCAD 2021 i nowsze): cztery grupy, w każdej jeden duży przycisk, nowe ikony.
+  Pierwszy mały przycisk pokazuje stan tabel, np. „Zmienione w Excelu: 3” — kliknięcie otwiera tabele, które wymagają uwagi.
+- Ustawienia: „bez obrazu” jest zapamiętywane (wracał obraz domyślny).
+
 == 1.5.7 ==
 - Instalator TableUp zastępuje poprzedni program UPDTABLE: przenosi ustawienia i usuwa stary program,
   żeby w AutoCAD nie działały oba naraz. Zamiast UT wpisuj TU.

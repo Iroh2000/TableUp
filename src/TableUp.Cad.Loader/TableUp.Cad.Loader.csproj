@@ -10,7 +10,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <!-- wstążka (Autodesk.Windows) i ikony rysowane w WPF -->
     <UseWPF>true</UseWPF>
-    <Version>1.5.7</Version>
+    <Version>1.5.9</Version>
     <DebugType>none</DebugType>
   </PropertyGroup>
 
