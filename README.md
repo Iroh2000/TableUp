@@ -8,6 +8,8 @@ Fast updating of Excel tables in AutoCAD and AutoCAD LT drawings: a replacement 
 
 On that page, under **Assets**, choose the file named `TableUp-….zip`. The “Source code” files and the green **Code** button do not contain the program.
 
+[How to install](#installation)
+
 ![Updating 30 Excel tables: AutoCAD DATALINK 142.7 s, TableUp 1.7 s](docs/img/speed.gif)
 
 The interface is available in English and Polish.
@@ -62,7 +64,7 @@ Version 1.6 was tested on AutoCAD 2015 and AutoCAD 2021. On AutoCAD LT only an e
 3. Run `TableUp.exe` from the extracted folder and click **Install**. Administrator rights are not needed.
 4. Start AutoCAD, open a drawing and type `TU`.
 
-The program is not digitally signed, so Windows may show a SmartScreen warning.
+The program is not digitally signed, so Windows may show a blue “Windows protected your PC” window. If you downloaded the file from this page, click **More info**, then **Run anyway**.
 
 To uninstall, run `TableUp.exe` again and click **Uninstall**.
 
